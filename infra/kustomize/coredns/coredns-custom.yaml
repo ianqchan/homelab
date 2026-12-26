@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: coredns-custom
+  namespace: kube-system
+  labels:
+    app.kubernetes.io/name: coredns
+    homelab.quanianitis.com/component: cluster-dns
+data:
+  # k3s mounts this ConfigMap at /etc/coredns/custom and its Corefile runs
+  # `import /etc/coredns/custom/*.override` immediately *before* the built-in
+  # `forward . /etc/resolv.conf`. CoreDNS chains plugins in file order and
+  # `forward` answers the query itself, so this stanza wins and the built-in
+  # one is never reached.
+  #
+  # The built-in forward is unusable here: the coredns pod is dnsPolicy Default,
+  # so it inherits the node's tailscale-written /etc/resolv.conf, whose only
+  # nameserver is the IPv6 MagicDNS address fd7a:115c:a1e0::53. The cluster is
+  # single-stack IPv4 (service CIDR 10.43.0.0/16, no IPv6 pod CIDR), so that
+  # address is unreachable from pods and every external lookup returned
+  # SERVFAIL ("server misbehaving"). That broke every kustomize overlay that
+  # pulls its chart at build time (plane, cilium, external-secrets,
+  # nfs-csi-driver, kuberay-operator, 1password-connect).
+  homelab.override: |
+    forward . 1.1.1.1 9.9.9.9 {
+      policy sequential
+    }
+  # Tailnet names are not in public DNS, so keep them on the IPv4 MagicDNS
+  # resolver, which pods can reach. Most-specific zone wins over the `.:53`
+  # block, so this also stops short names leaking to third-party resolvers via
+  # the ndots search list (which ends in tail5c002f.ts.net).
+  tailnet.server: |
+    ts.net:53 {
+      errors
+      cache 30
+      forward . 100.100.100.100
+    }

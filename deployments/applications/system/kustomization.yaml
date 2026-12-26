@@ -4,6 +4,9 @@ kind: Kustomization
 namespace: argocd
 
 resources:
+  # Must stay first: the other system apps are fetched from GitHub by path, and
+  # that lookup is what this ConfigMap repairs.
+  - coredns.yaml
   - cilium.yaml
   # - nvidia-device-plugin.yaml  # disabled: no GPU on node quanianitis (nvidia.com/gpu)
   - nfs-csi-driver.yaml
