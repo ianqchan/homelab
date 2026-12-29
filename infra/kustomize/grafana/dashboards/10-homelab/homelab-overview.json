@@ -1,0 +1,2140 @@
+{
+ "annotations": {
+  "list": [
+   {
+    "builtIn": 1,
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "enable": true,
+    "hide": true,
+    "iconColor": "rgba(0, 211, 255, 1)",
+    "name": "Annotations & Alerts",
+    "type": "dashboard"
+   }
+  ]
+ },
+ "description": "Cluster-wide summary. Website counts come from Gateway API objects via kube-state-metrics customResourceState; this cluster has no Ingress objects.",
+ "editable": true,
+ "fiscalYearStartMonth": 0,
+ "graphTooltip": 1,
+ "id": null,
+ "links": [],
+ "liveNow": false,
+ "panels": [
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "id": 2,
+   "panels": [],
+   "title": "Websites and routing",
+   "type": "row"
+  },
+  {
+   "type": "stat",
+   "title": "HTTP websites (Gateway API HTTPRoutes)",
+   "description": "Counted from the HTTPRoute objects themselves, via kube-state-metrics customResourceState (gatewayapi_httproute_info). This is what actually serves traffic in this cluster: every public site is an HTTPRoute on the Envoy Gateway, not an Ingress.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 3,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(gatewayapi_httproute_info) or vector(0)",
+     "legendFormat": "HTTPRoutes",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "blue",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 4,
+    "x": 0,
+    "y": 1
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Ingress objects",
+   "description": "ZERO IS EXPECTED, NOT A FAULT. This homelab moved to the Gateway API; nothing uses networking.k8s.io/Ingress. kube-state-metrics emits no kube_ingress_info series when there are no Ingress objects, hence the explicit `or vector(0)` so the panel reads 0 instead of \"No data\".",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 4,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(kube_ingress_info) or vector(0)",
+     "legendFormat": "Ingresses",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 0
+       },
+       {
+        "color": "yellow",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 4,
+    "x": 0,
+    "y": 7
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Gateways",
+   "description": "count(gatewayapi_gateway_info).",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 5,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(gatewayapi_gateway_info) or vector(0)",
+     "legendFormat": "Gateways",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 4,
+    "x": 0,
+    "y": 13
+   }
+  },
+  {
+   "type": "stat",
+   "title": "GatewayClasses",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 6,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(gatewayapi_gatewayclass_info) or vector(0)",
+     "legendFormat": "classes",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 4,
+    "x": 0,
+    "y": 19
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Routes currently taking traffic",
+   "description": "Envoy only counts a cluster once it has forwarded something for it. Lower than the HTTPRoute total means some sites are configured but unused.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 7,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(envoy_cluster_upstream_rq_total{envoy_cluster_name=~\"httproute/.+\"})",
+     "legendFormat": "active routes",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 4,
+    "x": 0,
+    "y": 25
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Requests served (1h)",
+   "description": "Total upstream requests Envoy forwarded across every routed website in the last hour.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 8,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(increase(envoy_cluster_upstream_rq_total{envoy_cluster_name=~\"httproute/.+\"}[1h]))",
+     "legendFormat": "requests",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 6,
+    "w": 4,
+    "x": 0,
+    "y": 31
+   }
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 37
+   },
+   "id": 3,
+   "panels": [],
+   "title": "Every website",
+   "type": "row"
+  },
+  {
+   "type": "table",
+   "title": "HTTPRoute inventory",
+   "description": "One row per HTTPRoute, straight from the Kubernetes API via kube-state-metrics. The hostname is the last path segment of the matching Envoy cluster where that route has taken traffic.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 10,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count by (namespace, name) (gatewayapi_httproute_info)",
+     "legendFormat": "route",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "transformations": [],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "filterable": false,
+      "inspect": false,
+      "minWidth": 90
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "sortBy": [],
+    "footer": {
+     "show": false,
+     "reducer": [],
+     "countRows": false,
+     "fields": ""
+    }
+   },
+   "gridPos": {
+    "h": 11,
+    "w": 12,
+    "x": 0,
+    "y": 38
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Requests / sec per website",
+   "description": "Series are Envoy upstream clusters named httproute/<namespace>/<route>/rule/<n>. A route that never appears has had no traffic since Envoy started.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 11,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (envoy_cluster_name) (rate(envoy_cluster_upstream_rq_total{envoy_cluster_name=~\"httproute/.+\"}[$__rate_interval]))",
+     "legendFormat": "{envoy_cluster_name}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 11,
+    "w": 12,
+    "x": 0,
+    "y": 49
+   }
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 60
+   },
+   "id": 4,
+   "panels": [],
+   "title": "Cluster",
+   "type": "row"
+  },
+  {
+   "type": "stat",
+   "title": "Nodes ready",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 13,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(kube_node_status_condition{condition=\"Ready\",status=\"true\"})",
+     "legendFormat": "ready",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 1
+       },
+       {
+        "color": "green",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 61
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Namespaces",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 14,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(kube_namespace_created)",
+     "legendFormat": "namespaces",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 66
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Pods",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 15,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(kube_pod_info)",
+     "legendFormat": "pods",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 71
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Containers running",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 16,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(container_last_seen{job=\"kubelet\",image!=\"\"})",
+     "legendFormat": "containers",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 76
+   }
+  },
+  {
+   "type": "stat",
+   "title": "PersistentVolumeClaims",
+   "description": "Bound is the only healthy phase.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 17,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(kube_persistentvolumeclaim_info)",
+     "legendFormat": "claims",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 81
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Claims not Bound",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 18,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(kube_persistentvolumeclaim_status_condition{type=\"Ready\",status=\"false\"}) or vector(0)",
+     "legendFormat": "not ready",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 0
+       },
+       {
+        "color": "red",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 86
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "CPU: usage vs capacity",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 19,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(rate(container_cpu_usage_seconds_total{job=\"kubelet\",container!=\"\"}[5m]))",
+     "legendFormat": "pods",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(kube_node_status_allocatable{resource=\"cpu\"})",
+     "legendFormat": "allocatable",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(machine_cpu_cores)",
+     "legendFormat": "cores",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 91
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Memory: usage vs capacity",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 20,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\",container!=\"\"})",
+     "legendFormat": "pods",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(kube_node_status_allocatable{resource=\"memory\"})",
+     "legendFormat": "allocatable",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 99
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Node filesystem",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 21,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "node_filesystem_avail_bytes{job=\"node-exporter\",fstype!~\"tmpfs|overlay\"}",
+     "legendFormat": "avail {mountpoint}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "node_filesystem_size_bytes{job=\"node-exporter\",fstype!~\"tmpfs|overlay\"}",
+     "legendFormat": "size {mountpoint}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 107
+   }
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 115
+   },
+   "id": 5,
+   "panels": [],
+   "title": "Monitoring itself",
+   "type": "row"
+  },
+  {
+   "type": "stat",
+   "title": "Scrape targets up",
+   "description": "If this drops below the target total, one of the dashboards on the left is going to be quietly blank rather than visibly broken.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 23,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(up{job!~\"prometheus-kps|kps-prometheus\"})",
+     "legendFormat": "up",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "red",
+        "value": 15
+       },
+       {
+        "color": "yellow",
+        "value": 18
+       },
+       {
+        "color": "green",
+        "value": 19
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 116
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Scrape targets down",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 24,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(up == 0) or vector(0)",
+     "legendFormat": "down",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 0
+       },
+       {
+        "color": "red",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 121
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Prometheus config reload failures",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 25,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(increase(prometheus_config_failed_reloads_total[1h])) or vector(0)",
+     "legendFormat": "failed reloads",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 0
+       },
+       {
+        "color": "red",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 126
+   }
+  },
+  {
+   "type": "stat",
+   "title": "TSDB size",
+   "description": "Head block plus on-disk blocks, against the 6 GB retentionSize cap.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 26,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(prometheus_tsdb_storage_blocks_bytes)",
+     "legendFormat": "bytes",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 131
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Active series",
+   "description": "The number that decides whether this node still has memory headroom.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 27,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(prometheus_tsdb_head_series)",
+     "legendFormat": "series",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 136
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Prometheus restarts 7d",
+   "description": "An OOM here means the retention or cardinality settings in infra/kustomize/kube-prometheus-stack/values.yaml are too generous for this node.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 28,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"monitoring\",pod=~\"prometheus-kps.*\"}[7d]))",
+     "legendFormat": "restarts",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 0
+       },
+       {
+        "color": "red",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 141
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Series count over time",
+   "description": "Watch for a step: a single high-cardinality metric can arrive with a new app and triple this.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 29,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(prometheus_tsdb_head_series)",
+     "legendFormat": "head series",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 146
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Prometheus memory vs the 1400Mi limit",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 30,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "process_resident_memory_bytes{job=\"kps-prometheus\"}",
+     "legendFormat": "rss",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(kube_pod_container_resource_limits{namespace=\"monitoring\",pod=~\"prometheus-kps.*\",resource=\"memory\"})",
+     "legendFormat": "limit",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 154
+   }
+  }
+ ],
+ "refresh": "1m",
+ "schemaVersion": 39,
+ "tags": [
+  "homelab",
+  "overview"
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "datasource",
+    "type": "datasource",
+    "query": "prometheus",
+    "current": {
+     "selected": false,
+     "text": "Prometheus",
+     "value": "homelab-prometheus"
+    },
+    "hide": 0,
+    "includeAll": false,
+    "label": "Data source",
+    "multi": false,
+    "options": [],
+    "refresh": 1,
+    "regex": "",
+    "skipUrlSync": false
+   },
+   {
+    "name": "interval",
+    "type": "interval",
+    "query": "30s,1m,5m,15m,30m,1h",
+    "current": {
+     "selected": true,
+     "text": "1m",
+     "value": "1m"
+    },
+    "hide": 0,
+    "label": "Resolution",
+    "options": [
+     {
+      "selected": true,
+      "text": "1m",
+      "value": "1m"
+     }
+    ],
+    "skipUrlSync": false,
+    "val": "",
+    "text": "1m"
+   }
+  ]
+ },
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "timepicker": {},
+ "timezone": "browser",
+ "title": "Homelab Overview",
+ "uid": "homelab-overview",
+ "version": 1,
+ "weekStart": ""
+}

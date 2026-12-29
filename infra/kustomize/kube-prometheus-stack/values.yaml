@@ -1,0 +1,251 @@
+# kube-prometheus-stack for the single-node k3s homelab.
+#
+# Replaces infra/kustomize/prometheus (plain server chart, no Prometheus
+# Operator, therefore no ServiceMonitor support at all). Migration intent is
+# documented in deployments/applications/system/prometheus-kps.yaml.
+#
+# Sized for one 16 GiB node that already runs Longhorn, Cilium, ArgoCD and ten
+# app namespaces with ~4 GiB free. Everything that costs cardinality is at 60s,
+# not the chart defaults of 10-30s.
+
+fullnameOverride: kps
+
+grafana:
+  # Grafana is a separate app (infra/kustomize/grafana) with its own OIDC-free
+  # setup and its own dashboard sidecar. Do not install a second one.
+  enabled: false
+  # ...but do ship this stack's standard Kubernetes dashboards into it. These
+  # render as ConfigMaps labelled grafana_dashboard="1", which the standalone
+  # Grafana's dashboard sidecar picks up. Verified: 21 dashboards.
+  forceDeployDashboards: true
+  defaultDashboardsEnabled: true
+  defaultDashboardsTimezone: Europe/Jakarta
+  defaultDashboardsEditable: false
+  defaultDashboardsInterval: 1m
+
+alertmanager:
+  # Matches the previous stack. No receivers are configured, so enabling this
+  # would only burn memory on rules that fire into nowhere.
+  enabled: false
+
+prometheusOperator:
+  enabled: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+  prometheusConfigReloader:
+    resources:
+      requests:
+        cpu: 10m
+        memory: 32Mi
+      limits:
+        memory: 64Mi
+
+# Kept off: the existing node-exporter DaemonSet (release "node-exporter",
+# Service node-exporter-prometheus-node-exporter, port 9100) is scraped by a
+# hand-authored ServiceMonitor in monitors.yaml. Running a second DaemonSet on
+# the same node would collide on hostPort 9100 and lose the job="node-exporter"
+# label that existing panels filter on.
+nodeExporter:
+  enabled: false
+
+kubeStateMetrics:
+  enabled: true
+
+kube-state-metrics:
+  # The operator only scrapes what a monitor declares; the subchart's own monitor
+  # is off by default, which is exactly how the previous stack ended up deploying
+  # kube-state-metrics twice and scraping it zero times.
+  serviceMonitor:
+    enabled: true
+    interval: 60s
+    # Only the metric families the dashboards actually use. The default collectors
+    # are the largest single cardinality source in this stack, and the node has
+    # about 4 GiB free.
+    labelValue: "1"
+  collectors:
+    - pods
+    - services
+    - deployments
+    - daemonsets
+    - statefulsets
+    - replicasets
+    - nodes
+    - namespaces
+    - persistentvolumes
+    - persistentvolumeclaims
+    - configmaps
+    - secrets
+    - jobs
+    - cronjobs
+    - ingresses
+    - limitranges
+    - resourcequotas
+    - horizontalpodautoscalers
+  resources:
+    requests:
+      cpu: 20m
+      memory: 96Mi
+    limits:
+      memory: 256Mi
+  # Counts Gateway API objects as Prometheus metrics. kube-state-metrics has no
+  # built-in collectors for gateway.networking.k8s.io, so the "how many HTTP
+  # websites are there" panels depend on this block plus the RBAC rule below.
+  customResourceState:
+    enabled: true
+    create: true
+    key: config.yaml
+    config:
+      # NOTE: do not add Ingress here. CRState resolves GVKs through
+      # apiextensions discovery, which only knows CRDs; a built-in resource logs
+      # `no matching CRD found for configured GVK, skipping` and emits nothing.
+      # Ingress counts come from kube-state-metrics' built-in `ingresses`
+      # collector instead (kube_ingress_info), which produces no series at all
+      # when there are zero Ingress objects - so those panels use `or vector(0)`.
+      # Schema is from kube-state-metrics v2.21.0
+      # pkg/customresourcestate/config.go: spec.resources[] is a FLAT list, each
+      # entry carrying groupVersionKind + metricNamePrefix + metrics[]. The
+      # group/versions/resources nesting some other operators use is silently
+      # ignored here, which yields an empty GVK and this in the KSM log:
+      #   failed to resolve GVK err="group is required in the defined GVK /" gvk="__"
+      # Metric name = metricNamePrefix + "_" + metrics[].name.
+      spec:
+        resources:
+          - groupVersionKind:
+              group: gateway.networking.k8s.io
+              version: v1
+              kind: HTTPRoute
+            metricNamePrefix: gatewayapi_httproute
+            metrics:
+              - name: info
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath:
+                      name: [metadata, name]
+                      namespace: [metadata, namespace]
+          - groupVersionKind:
+              group: gateway.networking.k8s.io
+              version: v1
+              kind: Gateway
+            metricNamePrefix: gatewayapi_gateway
+            metrics:
+              - name: info
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath:
+                      name: [metadata, name]
+                      namespace: [metadata, namespace]
+          - groupVersionKind:
+              group: gateway.networking.k8s.io
+              version: v1
+              kind: GatewayClass
+            metricNamePrefix: gatewayapi_gatewayclass
+            metrics:
+              - name: info
+                each:
+                  type: Info
+                  info:
+                    labelsFromPath:
+                      name: [metadata, name]
+  rbac:
+    namespaced: false
+    extraRules:
+      - apiGroups: [gateway.networking.k8s.io]
+        resources:
+          - gateways
+          - gatewayclasses
+          - httproutes
+          - grpcroutes
+          - tlsroutes
+          - tcproutes
+          - udproutes
+          - referencegrants
+        verbs: [list, watch]
+
+# k3s runs the control plane as static pods bound to 127.0.0.1, and this cluster
+# was installed with --disable-kube-proxy. Leaving these on produces a handful of
+# permanently-down targets and empty panels.
+kubeApiServer:
+  enabled: true
+kubelet:
+  enabled: true
+  serviceMonitor:
+    https: true
+    cAdvisor: true
+    probes: false
+    # 10s (chart default) is 6x the write load a single node needs.
+    cAdvisorInterval: 60s
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false
+coreDns:
+  enabled: true
+
+kubernetesServiceMonitors:
+  enabled: true
+
+prometheus:
+  service:
+    type: NodePort
+    # 30090 belongs to the old prometheus-server while both run. Move back to
+    # 30090 in the commit that removes infra/kustomize/prometheus.
+    port: 9090
+    nodePort: 30091
+  # Boolean, not {enabled: true}. templates/prometheus/service.yaml renders this
+  # straight into a label: self-monitor: {{ .Values.prometheus.serviceMonitor.selfMonitor | quote }}
+  # A map there becomes the label value "map[enabled:true]", which the API server
+  # rejects, and the whole Prometheus Service (including its NodePort) silently
+  # fails to apply.
+  serviceMonitor:
+    selfMonitor: true
+  prometheusSpec:
+    retention: 15d
+    # local-path does not enforce requests.storage, so this is a soft guarantee
+    # only; retentionSize is the actual cap that protects the node's root
+    # filesystem from a cardinality spike (DiskPressure evicts everything on a
+    # single-node cluster).
+    retentionSize: 6GB
+    resources:
+      requests:
+        cpu: 100m
+        memory: 600Mi
+      limits:
+        memory: 1400Mi
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          # Pinned deliberately: the old stack omitted this and relied on a
+          # default StorageClass, and both local-path and longhorn currently
+          # carry is-default-class="true". An unpinned PVC here could land on
+          # Longhorn and change the failure mode of a monitoring outage.
+          storageClassName: local-path
+          accessModes: [ReadWriteOnce]
+          resources:
+            requests:
+              storage: 12Gi
+    # Allow monitor CRs that live outside this release. Every hand-authored
+    # monitor in monitors.yaml targets workloads in gateway/, n8n/, plane/,
+    # argocd/ etc. and cannot carry the app.kubernetes.io/instance: kps label.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    probeSelectorNilUsesHelmValues: false
+    scrapeConfigSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    serviceMonitorNamespaceSelector: {}
+    podMonitorNamespaceSelector: {}
+    probeNamespaceSelector: {}
+    ruleNamespaceSelector: {}
+    # Two default scrape jobs already cover ~2k series on this box; keep the
+    # global interval aligned with the dashboards' $interval.
+    scrapeInterval: 60s
+    evaluationInterval: 60s

@@ -1,0 +1,2781 @@
+{
+ "annotations": {
+  "list": [
+   {
+    "builtIn": 1,
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "enable": true,
+    "hide": true,
+    "iconColor": "rgba(0, 211, 255, 1)",
+    "name": "Annotations & Alerts",
+    "type": "dashboard"
+   }
+  ]
+ },
+ "description": "These dashboards are provisioned into it from ConfigMaps; persistence is off, so the UI is deliberately not the source of truth.",
+ "editable": true,
+ "fiscalYearStartMonth": 0,
+ "graphTooltip": 1,
+ "id": null,
+ "links": [],
+ "liveNow": false,
+ "panels": [
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "id": 2,
+   "panels": [],
+   "title": "Status",
+   "type": "row"
+  },
+  {
+   "type": "stat",
+   "title": "Pods",
+   "description": "Pod objects in this namespace matching this service.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 8,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "count(kube_pod_info{namespace=\"monitoring\",pod=~\"grafana.*\"})",
+     "legendFormat": "pods",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 1
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Ready",
+   "description": "Containers reporting ready. Fewer than the pod count means something is starting, crashing or unready.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 9,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(kube_pod_status_ready{namespace=\"monitoring\",pod=~\"grafana.*\",condition=\"true\"})",
+     "legendFormat": "ready",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 6
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Not ready",
+   "description": "Containers not reporting ready.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 10,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(kube_pod_status_ready{namespace=\"monitoring\",pod=~\"grafana.*\",condition=\"false\"})",
+     "legendFormat": "not ready",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 0
+       },
+       {
+        "color": "red",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 11
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Restarts 24h",
+   "description": "Summed container restarts over the last day. A steady climb is a crash loop.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 11,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(increase(kube_pod_container_status_restarts_total{namespace=\"monitoring\",pod=~\"grafana.*\"}[24h]))",
+     "legendFormat": "restarts",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 0
+       },
+       {
+        "color": "red",
+        "value": 3
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 16
+   }
+  },
+  {
+   "type": "stat",
+   "title": "CPU now",
+   "description": "Rate of CPU seconds consumed across all containers.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 12,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(rate(container_cpu_usage_seconds_total{namespace=\"monitoring\",pod=~\"grafana.*\",container!=\"\"}[5m]))",
+     "legendFormat": "cpu",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": 3,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 21
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Memory now",
+   "description": "Working set across all containers - the number OOMKill is decided on.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 13,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(container_memory_working_set_bytes{namespace=\"monitoring\",pod=~\"grafana.*\",container!=\"\"})",
+     "legendFormat": "memory",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 26
+   }
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 31
+   },
+   "id": 3,
+   "panels": [],
+   "title": "Traffic through Envoy",
+   "type": "row"
+  },
+  {
+   "type": "timeseries",
+   "title": "Requests / sec",
+   "description": "Upstream requests Envoy forwarded for this service. Series are the httproute/<ns>/<route>/rule/<n> cluster, so several rules on one HTTPRoute appear separately.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 15,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (envoy_cluster_name) (rate(envoy_cluster_upstream_rq_total{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval]))",
+     "legendFormat": "{envoy_cluster_name}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 32
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Response classes",
+   "description": "envoy_cluster_upstream_rq_xx by class: 1 informational, 2 success, 3 redirect, 4 client error, 5 server error.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 16,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (envoy_response_code_class) (rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval]))",
+     "legendFormat": "{envoy_response_code_class}xx",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 6,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "normal",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 40
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Upstream latency",
+   "description": "Envoy-measured upstream time from the rq_time histogram.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 17,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "histogram_quantile(0.50, sum by (le) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval])))",
+     "legendFormat": "p50",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval])))",
+     "legendFormat": "p95",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "histogram_quantile(0.99, sum by (le) (rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval])))",
+     "legendFormat": "p99",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 48
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Upstream failures",
+   "description": "Connect failures, timeouts and pending-overflow rejections. The earliest signal that a backend is gone or saturated, and these are NOT counted in the 5xx series above.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 18,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(rate(envoy_cluster_upstream_cx_connect_fail{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval]))",
+     "legendFormat": "connect_fail",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(rate(envoy_cluster_upstream_rq_timeout{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval]))",
+     "legendFormat": "rq_timeout",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(rate(envoy_cluster_upstream_rq_pending_overflow{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval]))",
+     "legendFormat": "pending_overflow",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(rate(envoy_cluster_upstream_rq_per_try_timeout{envoy_cluster_name=~\"httproute/monitoring/grafana/.*\"}[$__rate_interval]))",
+     "legendFormat": "per_try_timeout",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 56
+   }
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 64
+   },
+   "id": 4,
+   "panels": [],
+   "title": "Containers",
+   "type": "row"
+  },
+  {
+   "type": "timeseries",
+   "title": "CPU: usage vs limit vs throttling",
+   "description": "Throttling shows as usage pinned to the limit line while the throttled fraction climbs.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 20,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (pod, container) (rate(container_cpu_usage_seconds_total{namespace=\"monitoring\",pod=~\"grafana.*\",container!=\"\"}[$__rate_interval]))",
+     "legendFormat": "usage {pod} {container}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (pod, container) (kube_pod_container_resource_limits{namespace=\"monitoring\",container!=\"\",resource=\"cpu\"})",
+     "legendFormat": "limit {pod} {container}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (pod, container) (rate(container_cpu_cfs_throttled_periods_total{namespace=\"monitoring\",pod=~\"grafana.*\",container!=\"\"}[$__rate_interval]) / rate(container_cpu_cfs_periods_total{namespace=\"monitoring\",pod=~\"grafana.*\",container!=\"\"}[$__rate_interval]))",
+     "legendFormat": "throttled {pod} {container}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 65
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Memory: working set vs limit",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 21,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (pod, container) (container_memory_working_set_bytes{namespace=\"monitoring\",pod=~\"grafana.*\",container!=\"\"})",
+     "legendFormat": "working set {pod} {container}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (pod, container) (container_memory_rss{namespace=\"monitoring\",pod=~\"grafana.*\",container!=\"\"})",
+     "legendFormat": "rss {pod} {container}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (pod, container) (kube_pod_container_resource_limits{namespace=\"monitoring\",container!=\"\",resource=\"memory\"})",
+     "legendFormat": "limit {pod} {container}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 74
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Network",
+   "description": "Container veth traffic. Includes cluster-internal traffic, so it does not agree with the Envoy numbers above.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 22,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (pod) (rate(container_network_receive_bytes_total{namespace=\"monitoring\"}[$__rate_interval]))",
+     "legendFormat": "rx {pod}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "- sum by (pod) (rate(container_network_transmit_bytes_total{namespace=\"monitoring\"}[$__rate_interval]))",
+     "legendFormat": "tx (plotted negative) {pod}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Bps",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 83
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Restart steps",
+   "description": "One step per restart. Line it up against the latency and response-class panels to see whether a restart was user-visible.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 23,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "increase(kube_pod_container_status_restarts_total{namespace=\"monitoring\",pod=~\"grafana.*\"}[30m])",
+     "legendFormat": "{pod} {container}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": 0,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 91
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Waiting reasons",
+   "description": "Non-zero means the container is not running: CrashLoopBackOff, ImagePullBackOff, CreateContainerConfigError, ...",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 24,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "max by (pod, container, reason) (kube_pod_container_status_waiting_reason{namespace=\"monitoring\",pod=~\"grafana.*\"})",
+     "legendFormat": "{pod} {container} {reason}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 99
+   }
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 107
+   },
+   "id": 5,
+   "panels": [],
+   "title": "Workloads and storage",
+   "type": "row"
+  },
+  {
+   "type": "table",
+   "title": "Deployments",
+   "description": "Desired against available. A gap means a rollout is stuck or a pod cannot schedule.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 26,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "kube_deployment_status_replicas{namespace=\"monitoring\"}",
+     "legendFormat": "replicas",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "transformations": [],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "filterable": false,
+      "inspect": false,
+      "minWidth": 90
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "sortBy": [],
+    "footer": {
+     "show": false,
+     "reducer": [],
+     "countRows": false,
+     "fields": ""
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 108
+   }
+  },
+  {
+   "type": "table",
+   "title": "PersistentVolumeClaims",
+   "description": "Bound is the only healthy phase. The storage class matters here: local-path volumes are not replicated, Longhorn ones are.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 27,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "kube_persistentvolumeclaim_info{namespace=\"monitoring\"}",
+     "legendFormat": "pvc",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "transformations": [],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "filterable": false,
+      "inspect": false,
+      "minWidth": 90
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "showHeader": true,
+    "sortBy": [],
+    "footer": {
+     "show": false,
+     "reducer": [],
+     "countRows": false,
+     "fields": ""
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 116
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Pods not running over time",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 28,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(kube_pod_status_phase{namespace=\"monitoring\",pod=~\"grafana.*\",phase!~\"Running|Succeeded\"})",
+     "legendFormat": "not running",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 8,
+    "x": 0,
+    "y": 124
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "PVC usage",
+   "description": "kubelet reports volume stats. Used bytes only exists while something is mounted, so an empty panel here can mean an unattached volume.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 29,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "kubelet_volume_stats_used_bytes{job=\"kubelet\",namespace=\"monitoring\"}",
+     "legendFormat": "used {persistentvolumeclaim}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "kube_persistentvolumeclaim_resource_requests_storage_bytes{namespace=\"monitoring\"}",
+     "legendFormat": "requested {persistentvolumeclaim}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 132
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Volume inodes",
+   "description": "Exhausted inodes fail writes with bytes still free; worth watching under any database pod.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 30,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "kubelet_volume_stats_inodes_used{job=\"kubelet\",namespace=\"monitoring\"}",
+     "legendFormat": "used {persistentvolumeclaim}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "kubelet_volume_stats_inodes{job=\"kubelet\",namespace=\"monitoring\"}",
+     "legendFormat": "total {persistentvolumeclaim}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 140
+   }
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 148
+   },
+   "id": 6,
+   "panels": [],
+   "title": "Grafana",
+   "type": "row"
+  },
+  {
+   "type": "stat",
+   "title": "Requests / sec",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 18,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(rate(grafana_http_request_duration_seconds_count{job=\"grafana\"}[5m]))",
+     "legendFormat": "rps",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": 1,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 149
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Requests in flight",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 19,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(grafana_http_request_in_flight{job=\"grafana\"})",
+     "legendFormat": "in flight",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 154
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Users",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 20,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "grafana_stat_total_users{job=\"grafana\"}",
+     "legendFormat": "users",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 159
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Active users",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 21,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "grafana_stat_active_users{job=\"grafana\"}",
+     "legendFormat": "active",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 164
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Teams / orgs",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 22,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "grafana_stat_total_teams{job=\"grafana\"}",
+     "legendFormat": "teams",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 169
+   }
+  },
+  {
+   "type": "stat",
+   "title": "Alert rules firing",
+   "description": "No Alertmanager is deployed, so this is expected to stay 0.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 23,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum(grafana_alerting_active_alerts{job=\"grafana\"}) or vector(0)",
+     "legendFormat": "active",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "justifyMode": "auto",
+    "textMode": "auto",
+    "colorMode": "value",
+    "graphMode": "area",
+    "perField": false,
+    "richContent": true
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 4,
+    "x": 0,
+    "y": 174
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Request rate by handler",
+   "description": "Grafana serves Prometheus text at /metrics; /api/metrics 404s, which is how the first version of this ServiceMonitor showed a red target.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 24,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (handler) (rate(grafana_http_request_duration_seconds_count{job=\"grafana\"}[5m]))",
+     "legendFormat": "{handler}",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "reqps",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 179
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Dashboard API latency p95",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 25,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(grafana_api_dashboard_get_milliseconds_bucket{job=\"grafana\"}[5m])))",
+     "legendFormat": "get ms",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(grafana_api_dashboard_save_milliseconds_bucket{job=\"grafana\"}[5m])))",
+     "legendFormat": "save ms",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "histogram_quantile(0.95, sum by (le) (rate(grafana_api_dashboard_search_milliseconds_bucket{job=\"grafana\"}[5m])))",
+     "legendFormat": "search ms",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 187
+   }
+  },
+  {
+   "type": "timeseries",
+   "title": "Access-control evaluation",
+   "description": "",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 26,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "rate(grafana_access_evaluation_count{job=\"grafana\"}[5m])",
+     "legendFormat": "evals/s",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "grafana_access_permissions_cache_usage{job=\"grafana\"}",
+     "legendFormat": "cache usage",
+     "format": "time_series",
+     "instant": false,
+     "refId": null,
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short",
+     "decimals": null,
+     "custom": {
+      "drawStyle": "line",
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "spanNulls": true,
+      "showPoints": "never",
+      "pointSize": 5,
+      "stacking": {
+       "mode": "none",
+       "group": "A"
+      },
+      "axisPlacement": "auto",
+      "barAlignment": 0,
+      "axisCenteredZero": false,
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      },
+      "axisSoftMin": 0,
+      "scaleDistribution": {
+       "type": "linear"
+      }
+     },
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "gridPos": {
+    "h": 8,
+    "w": 12,
+    "x": 0,
+    "y": 195
+   }
+  }
+ ],
+ "refresh": "1m",
+ "schemaVersion": 39,
+ "tags": [
+  "homelab",
+  "service",
+  "svc-grafana"
+ ],
+ "templating": {
+  "list": [
+   {
+    "name": "datasource",
+    "type": "datasource",
+    "query": "prometheus",
+    "current": {
+     "selected": false,
+     "text": "Prometheus",
+     "value": "homelab-prometheus"
+    },
+    "hide": 0,
+    "includeAll": false,
+    "label": "Data source",
+    "multi": false,
+    "options": [],
+    "refresh": 1,
+    "regex": "",
+    "skipUrlSync": false
+   },
+   {
+    "name": "interval",
+    "type": "interval",
+    "query": "30s,1m,5m,15m,30m,1h",
+    "current": {
+     "selected": true,
+     "text": "1m",
+     "value": "1m"
+    },
+    "hide": 0,
+    "label": "Resolution",
+    "options": [
+     {
+      "selected": true,
+      "text": "1m",
+      "value": "1m"
+     }
+    ],
+    "skipUrlSync": false,
+    "val": "",
+    "text": "1m"
+   }
+  ]
+ },
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "timepicker": {},
+ "timezone": "browser",
+ "title": "Grafana",
+ "uid": "svc-grafana",
+ "version": 1,
+ "weekStart": ""
+}

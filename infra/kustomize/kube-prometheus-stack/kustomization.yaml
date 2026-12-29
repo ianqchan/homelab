@@ -1,0 +1,48 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: monitoring
+
+resources:
+  - monitors.yaml
+
+helmCharts:
+  - name: kube-prometheus-stack
+    repo: https://prometheus-community.github.io/helm-charts
+    version: 96.11.1
+    releaseName: kps
+    namespace: monitoring
+    valuesFile: values.yaml
+    # Verified against this chart: emits the 10 prometheus-operator CRDs
+    # (servicemonitors, podmonitors, prometheuses, prometheusrules, ...).
+    includeCRDs: true
+    # kustomize renders without cluster access, so .Capabilities.APIVersions is
+    # empty and every capability-gated chart template (argo-cd, external-secrets)
+    # silently renders nothing. Listing the API versions makes the render
+    # deterministic on the laptop and in ArgoCD's repo-server. Additive, not
+    # replacing the real discovery list.
+    apiVersions:
+      - monitoring.coreos.com/v1
+      - monitoring.coreos.com/v1/ServiceMonitor
+      - monitoring.coreos.com/v1/PodMonitor
+      - monitoring.coreos.com/v1/PrometheusRule
+
+# kube-prometheus-stack's 19 bundled Kubernetes dashboards (grafana.forceDeployDashboards:
+# true in values.yaml) are emitted with the grafana_dashboard label but no
+# annotations at all. The grafana dashboard sidecar in infra/kustomize/grafana
+# reads folderAnnotation=grafana_folder and, with provider.foldersFromFilesStructure
+# enabled, drops anything without it into Grafana's root folder - so these would
+# have been mixed in with the homelab's own dashboards.
+#
+# It has to be patched here rather than from the grafana kustomization: these
+# ConfigMaps belong to the kps Application, and a resource cannot be patched by a
+# second ArgoCD app without creating an out-of-sync fight between them.
+patches:
+  - target:
+      kind: ConfigMap
+      labelSelector: grafana_dashboard=1
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          grafana_folder: 90 Kubernetes (kube-prometheus-stack)

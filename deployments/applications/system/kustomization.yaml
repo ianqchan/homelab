@@ -8,6 +8,9 @@ resources:
   # - nvidia-device-plugin.yaml  # disabled: no GPU on node quanianitis (nvidia.com/gpu)
   - nfs-csi-driver.yaml
   - prometheus.yaml
+  # Runs beside prometheus.yaml, not instead of it. prometheus.yaml is frozen and
+  # removed only after the new stack is proven; see infra/kustomize/kube-prometheus-stack.
+  - prometheus-kps.yaml
   - node-exporter.yaml
   - grafana.yaml
   - external-secrets.yaml

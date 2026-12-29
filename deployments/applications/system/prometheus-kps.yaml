@@ -1,0 +1,40 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: prometheus-kps
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  destination:
+    namespace: monitoring
+    server: https://kubernetes.default.svc
+  source:
+    path: infra/kustomize/kube-prometheus-stack
+    repoURL: https://github.com/ian-cq/homelab.git
+    targetRevision: HEAD
+    kustomize:
+      # Mirrors helmCharts.apiVersions in the kustomization so the render is the
+      # same here as on a laptop, instead of depending on what the repo-server
+      # happens to have discovered.
+      apiVersions:
+        - monitoring.coreos.com/v1
+        - monitoring.coreos.com/v1/ServiceMonitor
+        - monitoring.coreos.com/v1/PodMonitor
+        - monitoring.coreos.com/v1/PrometheusRule
+  project: default
+  # The ten prometheus-operator CRDs are ~4.7 MB in total, individual objects up
+  # to ~870 KB. Client-side apply stores last-applied-configuration and dies at
+  # 262144 bytes with "metadata.annotations: Too long", so this is required, not
+  # cosmetic. envoy-gateway.yaml already uses it for the same reason.
+  syncPolicy:
+    # Staged off deliberately. This app runs beside the existing prometheus
+    # release rather than replacing it in place, and a human decides when the
+    # second scraper starts: the node has ~4 GiB free and both instances resident
+    # at once is the peak of the whole migration. Flip this to automated only once
+    # kubectl get crd | grep monitoring.coreos.com returns 10 and the new
+    # StatefulSet is healthy.
+    syncOptions:
+      - DisableAutoSync=true
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
+      - ServerSideApply=true

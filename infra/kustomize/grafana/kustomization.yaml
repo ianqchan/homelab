@@ -13,3 +13,144 @@ helmCharts:
     releaseName: grafana
     namespace: monitoring
     valuesFile: values.yaml
+
+# Dashboards, as ConfigMaps the grafana dashboard sidecar picks up.
+#
+# Two hard constraints from the chart drive the shape below:
+#
+#  1. The sidecar (k8s-sidecar 1.28.0, src/resources.py:_get_destination_folder)
+#     resolves an annotation to a subdirectory of sidecar.dashboards.folder:
+#     dest = /tmp/dashboards/<grafana_folder>. Because provider.foldersFromFilesStructure
+#     is true, that subdirectory *is* the Grafana folder. So the folder is
+#     chosen by annotation, per ConfigMap, and one ConfigMap cannot be split
+#     across folders.
+#  2. ConfigMapGenerator in kustomize v5.8.1 has no `annotations` field, and
+#     `generatorOptions.labels` is uniform for every generator here. So the
+#     shared sidecar label goes through generatorOptions and each folder goes
+#     through a patch whose target name matches the dash-<group>- prefix. Patch
+#     targets are full-string regex, not a search: `^dash-gateway-` matches
+#     nothing, `dash-gateway-.*` matches the group.
+#
+# One ConfigMap per JSON, not one per folder: dashboards/services is 852 KB and
+# 20-node/node-exporter-full.json alone is 360 KB. Folder-grouped ConfigMaps
+# would sit right on the 1 MiB ConfigMap ceiling, and any edit to one dashboard
+# would rewrite the whole bundle.
+#
+# `id` is null and `uid` is set in every JSON, so re-provisioning updates the
+# same dashboard row instead of creating a duplicate.
+generatorOptions:
+  disableNameSuffixHash: true
+  labels:
+    grafana_dashboard: "1"
+
+configMapGenerator:
+  # 01 Homelab - the top-level summary, including the website counts
+  - name: dash-homelab-overview
+    files:
+      - dashboards/10-homelab/homelab-overview.json
+
+  # 02 Gateway - what is routed, and what traffic it carries
+  - name: dash-gateway-traffic
+    files:
+      - dashboards/20-gateway/gateway-traffic.json
+  - name: dash-gateway-inventory
+    files:
+      - dashboards/20-gateway/gateway-inventory.json
+
+  # 03 Node - vendored upstream dashboard, grafana.com/dashboards/1860 rev 46
+  - name: dash-node-exporter-full
+    files:
+      - dashboards/20-node/node-exporter-full.json
+
+  # 04 Services - one standardized dashboard per deployed service
+  - name: dash-svc-1password
+    files:
+      - dashboards/services/svc-1password.json
+  - name: dash-svc-argocd
+    files:
+      - dashboards/services/svc-argocd.json
+  - name: dash-svc-cert-manager
+    files:
+      - dashboards/services/svc-cert-manager.json
+  - name: dash-svc-dex
+    files:
+      - dashboards/services/svc-dex.json
+  - name: dash-svc-duitku
+    files:
+      - dashboards/services/svc-duitku.json
+  - name: dash-svc-envoy
+    files:
+      - dashboards/services/svc-envoy.json
+  - name: dash-svc-external-secrets
+    files:
+      - dashboards/services/svc-external-secrets.json
+  - name: dash-svc-firefly
+    files:
+      - dashboards/services/svc-firefly.json
+  - name: dash-svc-grafana
+    files:
+      - dashboards/services/svc-grafana.json
+  - name: dash-svc-httpbin
+    files:
+      - dashboards/services/svc-httpbin.json
+  - name: dash-svc-hubble
+    files:
+      - dashboards/services/svc-hubble.json
+  - name: dash-svc-k3s
+    files:
+      - dashboards/services/svc-k3s.json
+  - name: dash-svc-k8s-dashboard
+    files:
+      - dashboards/services/svc-k8s-dashboard.json
+  - name: dash-svc-longhorn
+    files:
+      - dashboards/services/svc-longhorn.json
+  - name: dash-svc-n8n
+    files:
+      - dashboards/services/svc-n8n.json
+  - name: dash-svc-plane
+    files:
+      - dashboards/services/svc-plane.json
+  - name: dash-svc-plex
+    files:
+      - dashboards/services/svc-plex.json
+  - name: dash-svc-reflector
+    files:
+      - dashboards/services/svc-reflector.json
+  - name: dash-svc-rook-ceph
+    files:
+      - dashboards/services/svc-rook-ceph.json
+
+patches:
+  - target:
+      kind: ConfigMap
+      name: dash-homelab-.*
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          grafana_folder: 01 Homelab
+  - target:
+      kind: ConfigMap
+      name: dash-gateway-.*
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          grafana_folder: 02 Gateway
+  - target:
+      kind: ConfigMap
+      name: dash-node-.*
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          grafana_folder: 03 Node
+  - target:
+      kind: ConfigMap
+      name: dash-svc-.*
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          grafana_folder: 04 Services

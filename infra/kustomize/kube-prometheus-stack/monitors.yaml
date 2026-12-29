@@ -1,0 +1,353 @@
+# Scrape coverage that kube-prometheus-stack does not provide on its own.
+#
+# WHY THESE LIVE HERE AND NOT NEXT TO THEIR WORKLOADS
+# The obvious GitOps layout is one ServiceMonitor per app, in that app's own
+# kustomization. That breaks on this cluster's bootstrap order: the CRDs are
+# created by this app, and this app is staged with DisableAutoSync so a human
+# syncs it deliberately. Meanwhile infra/kustomize/{gateway,dex,n8n,grafana} are
+# auto-synced with prune+selfHeal. A monitor pushed into one of those apps before
+# the CRDs exist makes its sync fail with "no matches for kind ServiceMonitor",
+# i.e. an unrelated dashboard change takes down an ingress app.
+#
+# So: monitors for cross-namespace targets are collected here, in the same app as
+# the CRDs, and reach their targets with namespaceSelector. The trade-off is real
+# and deliberate - delete an app and its monitor survives as a down target until
+# this file is edited. Auditable with:
+#   kubectl get servicemonitor,podmonitor -A
+#
+# WHAT WOULD OTHERWISE BE LOST
+# The stack being replaced (infra/kustomize/prometheus) scrapes six targets purely
+# from pod annotations written by upstream charts: the Envoy data-plane proxy, the
+# Envoy Gateway control plane, cert-manager/controller/webhook/cainjector and
+# cilium-operator. Deleting the hand-rolled kubernetes-pods job without replacing
+# those would silently remove all envoy_* series - every "which sites get traffic"
+# panel - and it would look like the homelab went quiet rather than misconfigured.
+#
+# LABEL NAMES CHANGE ON PURPOSE
+# The old kubernetes-pods job relabels to kubernetes_namespace / kubernetes_pod_name.
+# Prometheus Operator uses namespace / pod. The dashboards are written against the
+# operator names, so they do NOT render against the old Prometheus. That is the
+# reason for keeping a Prometheus-legacy datasource during the dual run.
+#
+# Every monitor pins its own job name with a relabeling rather than jobLabel, so
+# the values match what the dashboards' $job variable offers and what already
+# exists for node-exporter today (job="node-exporter").
+
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: node-exporter
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: node-exporter
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [monitoring]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: prometheus-node-exporter
+      app.kubernetes.io/instance: node-exporter
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 60s
+      scrapeTimeout: 30s
+      relabelings:
+        - targetLabel: job
+          replacement: node-exporter
+---
+# Envoy Gateway control plane (reconcile/translate counts, workqueue depth).
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: envoy-gateway
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: envoy-gateway
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [gateway]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gateway-helm
+      app.kubernetes.io/instance: eg
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: envoy-gateway
+---
+# Envoy data plane. This is the source for every traffic panel:
+# envoy_cluster_upstream_rq_total{envoy_cluster_name="httproute/<ns>/<name>/rule/<n>"}
+# The proxy pods expose a *named* container port "metrics" (19001) with
+# prometheus.io/* annotations set by Envoy Gateway itself, so no EnvoyProxy
+# telemetry patch is required to get per-route stats on this cluster.
+# PodMonitor, not ServiceMonitor: the only Service for the proxy is the
+# LoadBalancer for user traffic (envoy-gateway-public-*), which does not carry
+# the metrics port.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: envoy-data-plane
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: envoy
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [gateway]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: envoy
+      app.kubernetes.io/component: proxy
+  podMetricsEndpoints:
+    - port: metrics
+      path: /stats/prometheus
+      interval: 30s
+      scrapeTimeout: 20s
+      relabelings:
+        - targetLabel: job
+          replacement: envoy-data-plane
+        - sourceLabels: [__meta_kubernetes_pod_label_gateway_envoyproxy_io_owning_gateway_name]
+          targetLabel: gateway
+        - sourceLabels: [__meta_kubernetes_namespace]
+          targetLabel: namespace
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: dex
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: dex
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [gateway]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dex
+  endpoints:
+    # "telemetry" is the dedicated metrics port (5558). "http" (5556) is the
+    # OIDC serving port and does not expose /metrics.
+    - port: telemetry
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: dex
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: cert-manager
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: cert-manager
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [kube-system]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cert-manager
+      app.kubernetes.io/instance: cert-manager
+  endpoints:
+    # cert-manager names this port for its own ServiceMonitor, and it differs
+    # between the three components.
+    - targetPort: 9402
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: cert-manager
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: cert-manager-cainjector
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: cert-manager
+    app.kubernetes.io/component: cainjector
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [kube-system]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cainjector
+  endpoints:
+    - port: http-metrics
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: cert-manager-cainjector
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: cert-manager-webhook
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: cert-manager
+    app.kubernetes.io/component: webhook
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [kube-system]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: webhook
+  endpoints:
+    - port: metrics
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: cert-manager-webhook
+---
+# cilium-operator has no Service, so it needs a PodMonitor. The cilium agent
+# itself is not scraped: it has no prometheus.io annotations here and enabling
+# agent metrics is a values change inside the manually-synced cilium app, which
+# is deliberately left alone.
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: cilium-operator
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: cilium-operator
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [cilium-system]
+  selector:
+    matchLabels:
+      io.cilium/app: operator
+      name: cilium-operator
+  podMetricsEndpoints:
+    - targetPort: 9963
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: cilium-operator
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: grafana
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [monitoring]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: grafana
+      app.kubernetes.io/instance: grafana
+  endpoints:
+    # The grafana chart 8.8.2 names its single serving port "service" (80 -> 3000).
+    # Grafana serves Prometheus text at /metrics; /api/metrics 404s (verified
+    # against the live pod).
+    - port: service
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: grafana
+---
+# Longhorn manager: volume/replica/backup state. Replaces nothing - this is new
+# coverage - but it is the only source for the Longhorn panels.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: longhorn
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: longhorn
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [longhorn-system]
+  selector:
+    matchLabels:
+      app: longhorn-manager
+  endpoints:
+    - port: manager
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: longhorn
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: plane-minio
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: minio
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [plane]
+  selector:
+    matchLabels:
+      # Verified from the live Service: plane's MinIO is labelled app.name, not
+      # app. (app.kubernetes.io/name here is the *monitor's* label, not a match.)
+      app.name: plane-plane-minio
+  endpoints:
+    # Stays down until plane's MinIO runs with MINIO_PROMETHEUS_AUTH_TYPE=public;
+    # the endpoint 403s otherwise (verified in-pod). That env var belongs in
+    # infra/charts/plane, and setting it restarts MinIO, so it is not applied here.
+    - port: minio-api-9000
+      path: /minio/v2/metrics/cluster
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: plane-minio
+---
+# Requires N8N_METRICS="true" on the n8n container (added in
+# infra/charts/n8n/n8n.yaml). n8n serves /metrics on its normal app port.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: n8n
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: n8n
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [n8n]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: n8n
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 60s
+      relabelings:
+        - targetLabel: job
+          replacement: n8n

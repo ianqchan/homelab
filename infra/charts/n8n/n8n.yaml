@@ -66,6 +66,13 @@ data:
   N8N_PROXY_HOPS: "1"
   N8N_SECURE_COOKIE: "true"
   N8N_RUNNERS_ENABLED: "true"
+  # Exposes /metrics on the http port. Without it the endpoint answers 404, so
+  # the ServiceMonitor target in infra/kustomize/kube-prometheus-stack/monitors.yaml
+  # is permanently down and every n8n_* panel in
+  # infra/kustomize/grafana/dashboards/services/svc-n8n.json is empty. Changing
+  # this restarts n8n, which drops any in-flight workflow execution, so it is a
+  # deliberate deploy rather than a side effect of the dashboard work.
+  N8N_METRICS: "true"
   N8N_BLOCK_ENV_ACCESS_IN_NODE: "true"
   N8N_GIT_NODE_DISABLE_BARE_REPOS: "true"
   GENERIC_TIMEZONE: "Asia/Singapore"

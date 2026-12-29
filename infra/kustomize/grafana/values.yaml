@@ -13,12 +13,109 @@ grafana.ini:
   auth.anonymous:
     enabled: true
     org_role: Admin
+
+# Least privilege for the sidecar. With rbac.namespaced false the chart binds
+# grafana-clusterrole, which grants this ServiceAccount get/watch/list on
+# configmaps AND secrets in every namespace, cluster-wide, purely so the sidecar
+# can find dashboard ConfigMaps. Every dashboard source is in monitoring: these
+# generated ones, and kube-prometheus-stack's 19 bundled ones. With WATCH against
+# the whole cluster the sidecar also keeps a live copy of every Secret in the pod.
+# rbac.namespaced true swaps the ClusterRole for the namespaced Role in
+# templates/role.yaml, which carries the same configmaps/secrets verbs.
+#
+# If a chart ever ships dashboards into its own namespace, this pair has to
+# change together: drop rbac.namespaced back to false *and* set
+# sidecar.dashboards.searchNamespace: ALL, or the sidecar logs a 403 and the
+# dashboards silently never appear.
+rbac:
+  namespaced: true
+
+# Dashboards are provisioned from ConfigMaps, not from the UI.
+#
+# persistence.enabled is false above, so before this block existed every
+# dashboard built in the UI was destroyed on each pod restart, and there was no
+# way to get a dashboard into Grafana at all (no sidecar, no dashboardProviders,
+# no dashboards value). Committed JSON + sidecar means the dashboards survive a
+# rebuild and are reviewable in git.
+#
+# The chart documents sidecars and the `dashboardProviders`/`dashboards` values as
+# mutually exclusive; this uses sidecar-for-dashboards and keeps datasources
+# value-provisioned, which is also what kube-prometheus-stack's
+# grafana.forceDeployDashboards expects (it emits labelled ConfigMaps).
+sidecar:
+  # image/tag intentionally not overridden - the chart pins k8s-sidecar, and a
+  # guessed tag here is an ImagePullBackOff on a pod that serves every dashboard.
+  dashboards:
+    enabled: true
+    # Same label convention already used in-repo by infra/kustomize/strimzi/values.yaml.
+    label: grafana_dashboard
+    labelValue: "1"
+    # "both" (the default) additionally watches Secrets, which would need
+    # cluster-wide secret read access for no benefit here.
+    resource: configmap
+    # searchNamespace is deliberately unset: it defaults to the sidecar's own
+    # namespace (monitoring), which is where rbac.namespaced above grants access.
+    #
+    # folderAnnotation + provider.foldersFromFilesStructure is what names the
+    # Grafana folders. k8s-sidecar 1.28.0 (src/resources.py) turns the annotation
+    # into a subdirectory of sidecar.dashboards.folder, and Grafana then maps each
+    # subdirectory to a folder of that name. ConfigMap names carry no annotation
+    # land in the root folder instead - which is why the kube-prometheus-stack
+    # dashboards are annotated from their own kustomization.
+    #
+    # sidecar.dashboards.defaultFolderName is NOT the answer for unannotated
+    # ConfigMaps and is left unset on purpose. It appends a subdirectory to both
+    # FOLDER (env for the sidecar) and provider options.path, so unannotated
+    # dashboards still resolve to provider-relative path "" and still land in the
+    # root folder; it only nests the annotated ones one level deeper.
+    folderAnnotation: grafana_folder
+    provider:
+      foldersFromFilesStructure: true
+      # GitOps is the source of truth. Edits made in the UI are lost by design
+      # rather than lost mysteriously on the next restart.
+      allowUiUpdates: false
+  datasources:
+    enabled: false
+  alerts:
+    enabled: false
+  notifiers:
+    enabled: false
+  plugins:
+    enabled: false
+
+serviceMonitor:
+  enabled: true
+  labels:
+    homelab.io/monitor: "true"
+  # The chart's default interval matches the rest of the stack.
+  interval: 60s
+
 datasources:
   datasources.yaml:
     apiVersion: 1
     datasources:
+      # Name is deliberately unchanged from the previous entry. Every provisioned
+      # dashboard resolves its datasource by name through the $datasource
+      # variable, so repointing the URL under a stable name is a one-line change
+      # that touches no dashboard JSON.
       - name: Prometheus
         type: prometheus
-        url: http://prometheus-server.monitoring.svc.cluster.local
         access: proxy
+        url: http://kps-prometheus.monitoring.svc.cluster.local:9090
         isDefault: true
+        uid: homelab-prometheus
+        jsonData:
+          # Matches the 60s scrape interval, so rate() over sub-minute windows
+          # does not silently produce gaps.
+          timeInterval: 60s
+          httpMethod: POST
+      # Exists only for the duration of the migration. The previous server held
+      # 15 days of envoy_*/node_*/apiserver_* series that cannot be imported into
+      # the operator's Prometheus (different TSDB path, /prometheus vs /data), so
+      # this keeps that history readable until the old release is pruned.
+      # Remove together with infra/kustomize/prometheus.
+      - name: Prometheus-legacy
+        type: prometheus
+        access: proxy
+        url: http://prometheus-server.monitoring.svc.cluster.local
+        uid: homelab-prometheus-legacy
