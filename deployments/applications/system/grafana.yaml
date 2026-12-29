@@ -20,3 +20,15 @@ spec:
     syncOptions:
       - CreateNamespace=true
       - RespectIgnoreDifferences=true
+      # Two of the rendered dashboard ConfigMaps are large (dash-node-exporter-full
+      # is 363KB, dash-homelab-overview 236KB). ArgoCD's default apply is client-side,
+      # which stores the whole object in the kubectl.kubernetes.io/last-applied-configuration
+      # annotation and so blows through the API server's 262144-byte limit on
+      # metadata.annotations. The sync then fails with "ConfigMap ... is invalid:
+      # metadata.annotations: Too long" and retries forever, leaving the app OutOfSync.
+      # Server-side apply sends the object once and keeps no last-applied copy.
+      # This ArgoCD build (v3.5.0-rc2) has no spec.syncPolicy.apply.applyStrategy, so
+      # the sync option is the only knob. ForceConflicts covers the handover from the
+      # manual `kubectl apply --server-side` used while bringing the dashboards up.
+      - ServerSideApply=true
+      - ForceConflicts=true
