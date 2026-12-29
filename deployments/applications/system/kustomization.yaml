@@ -29,3 +29,10 @@ resources:
   - dex.yaml
   - reflector.yaml
   - jobset.yaml
+  # Rook/Ceph is the object store behind staging.quanianitis.com. Order matters
+  # only in intent, not in practice: rook-ceph-cluster depends on the CRDs and
+  # RBAC from rook-ceph, and ArgoCD sync-wave/default ordering applies the
+  # operator first. Both apps run with prune:false — see their manifests for
+  # why deleting a blob store must stay manual.
+  - rook-ceph.yaml
+  - rook-ceph-cluster.yaml

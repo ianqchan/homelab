@@ -6,11 +6,13 @@ namespace: gateway
 resources:
   - certificate.yaml
   - certificate-api.yaml
+  - certificate-site.yaml
   - gateway.yaml
   - gatewayclass.yaml
   - securitypolicy.yaml
   - securitypolicy-inbox.yaml
   - securitypolicy-dex.yaml
+  - securitypolicy-site.yaml
   - externalsecret-homelab-auth.yaml
   # The X-API-Key credential for the `inbox` and `ray-api` listeners
   # is now ESO-managed via `externalsecret-homelab-auth.yaml`, sourced

@@ -1,0 +1,292 @@
+# Values for the rook-ceph-cluster chart (v1.21.5) — the Ceph cluster itself.
+#
+# SHAPE: one mon, one mgr, one OSD, one RADOS Gateway, all on the single
+# k3s node. This is *not* a Ceph deployment you would trust with irreplaceable
+# data (replica count 1, no failure domain). It is exactly the shape needed to
+# answer "can the homelab serve the blog out of S3 like GCS does today", and
+# the blog is reproducible from git at any time, so the risk is bounded.
+#
+# SIZING: the node has ~4Gi genuinely free RAM (16Gi total, Longhorn + Plane +
+# Prometheus + n8n + Envoy already resident). Every daemon below is capped so
+# the whole Ceph footprint stays under ~3Gi of limits, and osd_memory_target is
+# pinned well below the Ceph default of 4Gi because a static blog never needs
+# a bluestore cache that size.
+#
+# OSD BACKEND: a dedicated 3Gi LVM logical volume (`ceph-osd`) carved from the
+# leftover free extents of `quanianitis-vg`, presented to Rook as a raw block
+# device. Nothing pre-existing is touched — the LV is additive and `lvremove`
+# is the undo. Rook's PVC-backed OSD path is unavailable on this node:
+#   * longhorn refuses new replicas (its disk reports DiskPressure/
+#     unschedulable because ~145Gi of pre-existing volume claims sit on a 31Gi
+#     disk — clearing that would mean deleting other workloads' data), and
+#   * k3s' local-path provisioner explicitly rejects block volumes
+#     ("rancher.io/local-path does not support block volume provisioning").
+# Mons therefore use hostPath under dataDirHostPath (/var, ~20Gi free) instead
+# of a PVC.
+#
+# Capacity note: 3Gi is ample for a static blog export (tens of MiB) but leaves
+# no room for growth. If the bucket ever needs more, the honest options are a
+# second LV from whatever VG space frees up, or repurposing the 98Gi
+# /var/lib/longhorn LV — which is empty (Longhorn never used it) but is
+# referenced by /etc/fstab, so wiping it is a host-disk change worth doing
+# deliberately rather than as a side effect.
+#
+# WHY NOT Ceph CSI: this cluster is object-storage only. Nothing mounts RBD or
+# CephFS, so the operator values disable the CSI stack (see
+# ../rook-ceph/values-operator.yaml).
+
+cephClusterSpec:
+  cephVersion:
+    image: quay.io/ceph/ceph:v20.2.4
+    allowUnsupported: false
+
+  dataDirHostPath: /var/lib/rook
+
+  # Ceph-level config. `spec.cephConfig` is a map of section -> key -> value,
+  # not an ini blob.
+  cephConfig:
+    global:
+      # A single OSD cannot satisfy the default size 3. Without this every
+      # internally created pool (e.g. .mgr) comes up undersized and the
+      # cluster sits in HEALTH_WARN with stuck-inactive PGs.
+      osd_pool_default_size: "1"
+      osd_pool_default_min_size: "1"
+      # Tiny cluster: keep autoscaler from creating hundreds of PGs.
+      mon_allow_pool_delete: "true"
+    osd:
+      # Ceph 20 refuses anything below 939524096 (896MiB) here — a value under
+      # the floor makes `ceph config set` return EINVAL, which fails Rook's
+      # post-mgr config step and stalls the whole reconcile before any OSD is
+      # created. So this is the minimum the daemon will accept.
+      osd_memory_target: "939524096"
+    rgw:
+      # Both logs are pure write amplification for a cluster this size.
+      rgw_enable_ops_log: "false"
+      rgw_enable_usage_log: "false"
+      rgw_thread_pool_size: "32"
+
+  mon:
+    count: 1
+    allowMultiplePerNode: true
+
+  mgr:
+    count: 1
+    allowMultiplePerNode: true
+    modules:
+      - name: prometheus
+        enabled: false
+      - name: rook
+        enabled: false
+
+  # The dashboard is a second HTTP server per mgr plus TLS material; the RGW
+  # is the only surface we need, and `kubectl -n rook-ceph exec deploy/
+  # rook-ceph-tools` covers inspection.
+  dashboard:
+    enabled: false
+    ssl: false
+
+  crashCollector:
+    disable: true
+
+  logCollector:
+    enabled: false
+
+  # No PDBs: with one OSD a minAvailable would make the node undrainable.
+  disruptionManagement:
+    managePodBudgets: false
+
+  cleanupPolicy:
+    # Intentionally empty: a deletion must be confirmed by hand rather than
+    # silently wiping the blob store.
+    confirmation: ""
+
+  storage:
+    useAllNodes: false
+    useAllDevices: false
+    onlyApplyOSDPlacement: false
+    store:
+      type: bluestore
+    nodes:
+      - name: quanianitis
+        devices:
+          - name: ceph-osd
+            fullpath: /dev/mapper/quanianitis--vg-ceph--osd
+
+  resources:
+    mon:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+      limits:
+        cpu: 500m
+        memory: 768Mi
+    mgr:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 384Mi
+    osd:
+      requests:
+        cpu: 100m
+        memory: 512Mi
+      limits:
+        cpu: "1"
+        # Must sit comfortably above osd_memory_target (896MiB) or bluestore
+        # overshoot turns into an OOMKill loop.
+        memory: 1408Mi
+    prepareosd:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 384Mi
+    mgr-sidecar:
+      requests:
+        cpu: 25m
+        memory: 32Mi
+      limits:
+        cpu: 100m
+        memory: 64Mi
+
+toolbox:
+  enabled: true
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      cpu: 200m
+      memory: 128Mi
+
+monitoring:
+  enabled: false
+
+# No block pools, no filesystem: object storage only.
+cephBlockPools: []
+cephFileSystems: []
+cephFileSystemMirror: []
+cephBClients: []
+
+# Bucket bring-up, which is not expressible in this chart and so lives here as
+# procedure. Rendering this file gives you the store, the users and the keys; the
+# bucket itself is created and owned out of band:
+#
+#   1. Ceph 20 removed `radosgw-admin bucket create`/`mb`; a bucket is created
+#      through the S3 API by the first client, e.g. from the publisher pod
+#      `rclone mkdir s3:quanianitis-site`.
+#   2. Ownership: `radosgw-admin bucket chown --bucket=quanianitis-site
+#      --uid=site-publisher`, so the cap-less CI account can write what it owns.
+#   3. radosgw-admin in the toolbox defaults to realm/zonegroup/zone `default`,
+#      which this store does not use. Without the flags below it reports an
+#      empty `user list` and `bucket list` and looks broken when nothing is:
+#        radosgw-admin --rgw-realm=site --rgw-zonegroup=site --rgw-zone=site ...
+#   4. Retention is CI's job (upload.yaml prunes releases/ older than 90 days),
+#      because this cluster has one 3 GiB OSD and 15 MB per release.
+#   5. Credential delivery. The blog's namespace never sees this key through
+#      git; emberstack/reflector mirrors it (see
+#      infra/kustomize/external-secrets/shared-homelab-secrets.yaml for the
+#      pattern already used cluster-wide). Reflector only mirrors a source that
+#      has opted in, and Rook gives no way to annotate the Secret it generates,
+#      so it is one command:
+#        kubectl -n rook-ceph annotate secret \
+#          rook-ceph-object-user-site-site-publisher --overwrite \
+#          reflector.v1.k8s.emberstack.com/reflection-allowed=true \
+#          reflector.v1.k8s.emberstack.com/reflection-allowed-namespaces=quanianitis-site \
+#          reflector.v1.k8s.emberstack.com/reflection-auto-enabled=true \
+#          reflector.v1.k8s.emberstack.com/reflection-auto-namespaces=quanianitis-site
+#      The mirror is created *with the source's name*, which is what
+#      infra/charts/quanianitis-site/deployment.yaml references, and it appears
+#      within seconds of the annotation.
+#      If Rook recreates that Secret (the CephObjectStoreUser is deleted and
+#      re-applied, or spec.keys is set) the annotations go with it and the
+#      mirror stops being refreshed: the symptom is a stale mirror Secret and
+#      Init:CreateContainerConfigError or 403s from the mirror init container.
+#      Re-run the command; nothing else needs changing.
+#      For ad-hoc bucket work (inspect a release, prune by hand) there is no
+#      need for a standing pod; this starts a throwaway rclone shell with the
+#      cap-less publisher key injected from the origin Secret:
+#        kubectl -n rook-ceph run rgw-shell --rm -i --restart=Never \
+#          --image=docker.io/rclone/rclone:1.67.0 --overrides='{"containers":
+#          [{"name":"rgw-shell","image":"docker.io/rclone/rclone:1.67.0",
+#            "stdin":true,"tty":true,"env":[
+#            {"name":"AWS_ACCESS_KEY_ID","valueFrom":{"secretKeyRef":
+#             {"name":"rook-ceph-object-user-site-site-publisher","key":"AccessKey"}}},
+#            {"name":"AWS_SECRET_ACCESS_KEY","valueFrom":{"secretKeyRef":
+#             {"name":"rook-ceph-object-user-site-site-publisher","key":"SecretKey"}}}]}]}' \
+#          -- sh -c 'export RCLONE_CONFIG_S3_TYPE=s3 RCLONE_CONFIG_S3_PROVIDER=Ceph \
+#            RCLONE_CONFIG_S3_FORCE_PATH_STYLE=true RCLONE_CONFIG_S3_ENV_AUTH=true \
+#            RCLONE_CONFIG_S3_ENDPOINT="$Endpoint"; sh'
+#      Then `rclone lsd s3:quanianitis-site`. Use the in-cluster endpoint above
+#      (http://rook-ceph-rgw-site.rook-ceph.svc:80); the public one is for CI.
+cephObjectStores:
+  - name: site
+    spec:
+      metadataPool:
+        failureDomain: host
+        replicated:
+          size: 1
+          requireSafeReplicaSize: false
+        parameters:
+          target_size_ratio: ".2"
+      dataPool:
+        failureDomain: host
+        replicated:
+          size: 1
+          requireSafeReplicaSize: false
+        parameters:
+          target_size_ratio: ".5"
+      # Single-node: pools may be deleted with the store, nothing to preserve.
+      preservePoolsOnDelete: false
+      gateway:
+        port: 80
+        instances: 1
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 768Mi
+    # Bucket claims are unused; the blog bucket is created explicitly so its
+    # name is stable and owned by the site pipeline.
+    storageClass:
+      enabled: false
+    ingress:
+      enabled: false
+    route:
+      enabled: false
+
+cephObjectStoreUsers:
+  # Admin-capable account. Never leaves this namespace: it is not mirrored and
+  # not handed to CI. `user: "*"` / `bucket: "*"` are RGW *admin ops* caps
+  # (the /admin/* API: create users, list/inspect any bucket, set quotas), not
+  # object permissions, so anything holding this key can reshape the realm.
+  # Used for radosgw-admin work in the toolbox and for manual recovery.
+  - name: site-uploader
+    spec:
+      store: site
+      displayName: quanianitis-site-uploader
+      capabilities:
+        user: "*"
+        bucket: "*"
+  # Data-plane account, and the only one that is ever handed out. It owns the
+  # `quanianitis-site` bucket (see the bucket chown noted in
+  # publish-route.yaml) and carries no caps, so it can read and write objects in
+  # what it owns and nothing else — no /admin/user, no enumerating other buckets.
+  # Two consumers by design:
+  #   - CI, over the public endpoint (storage.api.quanianitis.com), to upload an
+  #     immutable releases/<sha>/ prefix;
+  #   - the blog's mirror init container, in-cluster, to read that prefix.
+  # Sharing one credential for both is deliberate: a distinct reader account
+  # would need an S3 bucket policy to grant it cross-owner reads, which is
+  # radosgw-admin-invisible in Ceph 20 (no `bucket policy` subcommand) and so
+  # would not be reproducible from git. The blast radius of a leak stays
+  # "someone can upload a prefix nobody serves": serving is pointer-gated by
+  # infra/charts/quanianitis-site/s3.env, which only a git commit changes.
+  - name: site-publisher
+    spec:
+      store: site
+      displayName: quanianitis-site-publisher

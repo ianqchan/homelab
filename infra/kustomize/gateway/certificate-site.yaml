@@ -1,0 +1,35 @@
+# Certificate for the staging blog hostname.
+#
+# Neither existing wildcard covers it: `*.62a.quanianitis.com` matches
+# `<svc>.62a.quanianitis.com` and `*.api.quanianitis.com` matches the
+# machine-to-machine zone, but `staging.quanianitis.com` is a label directly
+# under the apex, so it needs its own single-name certificate.
+#
+# Issued by the same letsencrypt-prod ClusterIssuer (DNS-01 via Cloudflare,
+# secret 62a-quanianitis-com-cloudflare-api) that already mints both wildcards.
+# DNS-01 writes `_acme-challenge.staging.quanianitis.com`, which is a *different
+# label* from the `_acme-challenge.quanianitis.com` TXT record Terraform manages
+# in cloudflare/quanianitis/quanianitis.com/txt.yaml — so unlike an apex
+# certificate there is no collision to work around here.
+#
+# renewalPolicy stays default (Requeue) and rotationPolicy: Always matches
+# certificate.yaml, so the private key is regenerated each rotation.
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: staging-quanianitis-com
+  namespace: gateway
+spec:
+  secretName: staging-quanianitis-com-tls
+  issuerRef:
+    name: letsencrypt-prod
+    kind: ClusterIssuer
+  commonName: staging.quanianitis.com
+  dnsNames:
+    - staging.quanianitis.com
+  duration: 2160h
+  renewBefore: 360h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+    rotationPolicy: Always

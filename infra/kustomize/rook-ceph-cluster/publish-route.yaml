@@ -1,0 +1,99 @@
+# Public S3 endpoint for CI publishing.
+#
+# GitHub Actions has to write releases/<sha>/ prefixes into this bucket, so the
+# object store needs one reachable address. Rather than open a new tunnel or a
+# new hostname, this rides the machinery that already exists:
+#
+#   DNS     *.api.quanianitis.com is already an unproxied record pointing at the
+#           VPS (47.250.55.24) — no Terraform change is needed for a new label.
+#   Tunnel  frps on the VPS forwards TCP 443 to the Envoy Gateway service.
+#   Gateway listener `api-https` (hostname *.api.quanianitis.com) terminates TLS
+#           with the already-issued wildcard cert.
+#
+# Why this route carries no edge credential, unlike its siblings on the same
+# listener: `inbox-apikey` authenticates an X-API-Key header, and rclone's s3
+# backend has no way to add an arbitrary request header (no `headers`/
+# `--header` option; that exists only on the http/webdav backends). Rather than
+# pick a different tool for the one job of uploading files, the caller-supplied
+# credential here is Ceph's own SigV4 signature, which is what gates object
+# storage everywhere else, GCS included. What the route *does* constrain is the
+# surface: see the path match below.
+#
+# Path prefix `/quanianitis-site` + rclone's force_path_style means every
+# request that can possibly reach RGW is an operation on this one bucket.
+# Virtual-host style addressing (`quanianitis-site.storage.api...`) would need
+# its own DNS label, and anonymous ListBuckets (`/`) plus the RGW admin API
+# (`/admin/*`) fall outside the prefix and are simply not routable. Combined
+# with the cap-less `site-publisher` key — it owns this bucket and has no admin
+# capabilities — a leaked CI credential reads and writes blog objects and
+# cannot enumerate or touch anything else.
+#
+# Specificity: a route-scoped SecurityPolicy outranks the listener-scoped
+# `inbox-apikey` on EG's ordering (route > listener > gateway), which is how
+# `site-storage-noauth` below removes the header requirement for this route
+# only. Verified live: an unauthenticated GET of /quanianitis-site/ returns
+# RGW's 403 AccessDenied XML, not Envoy's 401.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: site-storage
+  namespace: rook-ceph
+  labels:
+    app.kubernetes.io/name: rook-ceph-site-publish
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      namespace: gateway
+      sectionName: api-https
+  hostnames:
+    - storage.api.quanianitis.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /quanianitis-site
+      backendRefs:
+        - group: ""
+          kind: Service
+          name: rook-ceph-rgw-site
+          port: 80
+---
+# No auth blocks on purpose — see the header comment. An empty spec is the
+# override; the policy has to exist and be Accepted for the listener-scoped
+# `inbox-apikey` to stop applying here.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: site-storage-noauth
+  namespace: rook-ceph
+  labels:
+    app.kubernetes.io/name: rook-ceph-site-publish
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: site-storage
+---
+# A 15 MB export over a CI runner's uplink is a handful of PUTs, some of them
+# multipart. Envoy's default route timeout is 15s, which would fail uploads in
+# the middle and leave half a release prefix behind — far worse than a slow
+# deploy, because a truncated prefix looks like a valid immutable release until
+# someone requests the missing object. requestTimeout covers the whole response
+# cycle, so the limit is now generous and explicit instead of incidental.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: BackendTrafficPolicy
+metadata:
+  name: site-storage
+  namespace: rook-ceph
+  labels:
+    app.kubernetes.io/name: rook-ceph-site-publish
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: site-storage
+  timeout:
+    http:
+      requestTimeout: 10m

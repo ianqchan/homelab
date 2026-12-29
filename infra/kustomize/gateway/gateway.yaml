@@ -9,6 +9,7 @@
 #   - ray-api   ← inbox-apikey (X-API-Key header)             [sectionName-scoped SP]
 #   - api-https ← inbox-apikey (X-API-Key header)             [sectionName-scoped SP]
 #   - dex       ← dex-noauth   (no auth; Dex is the IdP)      [sectionName-scoped SP]
+#   - site-staging ← site-noauth (no auth; public blog)       [sectionName-scoped SP]
 #
 # EG resolves SecurityPolicy specificity as listener > gateway, so the
 # inbox / ray-api / api-https / dex listeners' SPs override the
@@ -139,3 +140,30 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    # Dedicated listener for the blog origin. Needs its own listener rather
+    # than riding the `https` wildcard because (a) `staging.quanianitis.com` is
+    # a label directly under the apex, so `*.62a.` does not match it, and (b)
+    # the hostname must be the thing a SecurityPolicy attaches to in order to
+    # escape the gateway-wide OIDC gate — see securitypolicy-site.yaml. A blog
+    # that demands a Dex login before rendering is not a blog.
+    #
+    # Routes bind via `parentRefs[].sectionName: site-staging`. Restricted to
+    # the `quanianitis-site` namespace on purpose: this listener is public to
+    # the world by design, so it should not also accept any HTTPRoute that
+    # another namespace happens to create for `staging.quanianitis.com`.
+    - name: site-staging
+      protocol: HTTPS
+      port: 443
+      hostname: "staging.quanianitis.com"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            group: ""
+            name: staging-quanianitis-com-tls
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: quanianitis-site

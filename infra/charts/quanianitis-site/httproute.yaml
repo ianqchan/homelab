@@ -1,0 +1,33 @@
+# Staging origin route.
+#
+# Binds to the dedicated `site-staging` listener on Gateway `public` rather
+# than the `https` wildcard listener, and that distinction is the whole point:
+# Gateway `public` carries a gateway-wide `public-oidc` SecurityPolicy (Dex +
+# email allowlist), so a route attached to the wildcard listener would demand a
+# login before showing a blog post. `site-staging` has its own listener-scoped
+# SecurityPolicy with no auth blocks, and Envoy Gateway resolves SecurityPolicy
+# specificity as listener > gateway, so it overrides the OIDC policy for this
+# hostname only. `dex` and `inbox` already use that mechanism.
+#
+# A reader reaches this via Cloudflare -> VPS:443 -> frps -> frpc -> Envoy
+# ClusterIP. The hostname must match the listener exactly, otherwise Gateway
+# API hostname matching drops the route.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: quanianitis-site
+  labels:
+    app.kubernetes.io/name: quanianitis-site
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      namespace: gateway
+      sectionName: site-staging
+  hostnames:
+    - staging.quanianitis.com
+  rules:
+    - backendRefs:
+        - name: quanianitis-site
+          port: 80

@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: rook-ceph
+
+resources:
+  # CI-facing S3 endpoint (storage.api.quanianitis.com) over the existing
+  # api-https listener + the timeout relief a multipart upload needs.
+  - publish-route.yaml
+
+helmCharts:
+  - name: rook-ceph-cluster
+    repo: https://charts.rook.io/release
+    version: v1.21.5
+    releaseName: rook-ceph-cluster
+    namespace: rook-ceph
+    valuesFile: values-cluster.yaml

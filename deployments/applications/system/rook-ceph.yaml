@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rook-ceph
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  destination:
+    namespace: rook-ceph
+    server: https://kubernetes.default.svc
+  source:
+    path: infra/kustomize/rook-ceph
+    repoURL: https://github.com/ian-cq/homelab.git
+    targetRevision: HEAD
+  project: default
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
+  ignoreDifferences:
+    # Rook's own leader-election and status churn on the operator lease must not
+    # trigger selfHeal fights.
+    - group: coordination.k8s.io
+      kind: Lease
+      namespace: rook-ceph
+      jsonPointers:
+        - /data

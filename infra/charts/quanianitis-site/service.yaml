@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: quanianitis-site
+  labels:
+    app.kubernetes.io/name: quanianitis-site
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: quanianitis-site
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      protocol: TCP

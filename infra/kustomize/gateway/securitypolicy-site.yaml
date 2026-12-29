@@ -1,0 +1,30 @@
+# Listener-scoped SecurityPolicy for the `site-staging` listener.
+#
+# Intentionally has no auth blocks at all — no oidc, no jwt, no apiKeyAuth, no
+# authorization. This is the same mechanism `securitypolicy-dex.yaml` and
+# `securitypolicy-inbox.yaml` use, and it is required: Gateway `public` has the
+# gateway-wide `public-oidc` policy (Dex OIDC + a three-address email
+# allowlist, authorization.defaultAction: Deny). A blog has to be readable by
+# anyone, so without this override every visitor would be bounced through Dex
+# and denied.
+#
+# Envoy Gateway resolves SecurityPolicy specificity as listener > gateway, so
+# this no-op policy suppresses public-oidc for staging.quanianitis.com only.
+# public-oidc will report `PolicyConditionOverridden: true` pointing at
+# [site-staging]; that is expected, not a bug (same as the dex/inbox listeners).
+#
+# Access control for staging therefore lives one layer up, in the Cloudflare
+# Access application `staging_quanianitis_com`, which is left exactly as it is.
+# Anyone who reaches the origin through that gate sees the blog; this policy
+# only stops the *cluster* from adding a second, broken login on top.
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: site-noauth
+  namespace: gateway
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: public
+      sectionName: site-staging

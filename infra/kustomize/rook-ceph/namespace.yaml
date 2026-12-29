@@ -1,0 +1,12 @@
+# Namespace for the Rook operator and the Ceph daemons it manages. The
+# cluster layer (infra/kustomize/rook-ceph-cluster) deploys into this same
+# namespace, which is Rook's default `rook-ceph` / `namespace:cluster`.
+apiVersion: v1
+kind: Namespace
+metadata:
+  labels:
+    kubernetes.io/metadata.name: rook-ceph
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/audit: privileged
+    pod-security.kubernetes.io/warn: privileged
+  name: rook-ceph

@@ -1,0 +1,36 @@
+# Values for the rook-ceph operator chart (v1.21.5).
+#
+# This cluster exists to serve ONE thing: a Ceph RADOS Gateway (S3) for the
+# quanianitis.com blog origin. It is deliberately NOT used for block or
+# filesystem volumes, so the Ceph CSI stack is switched off entirely. Rook
+# documents this exact switch for object-store-only clusters:
+#   csi.createCsiOperatorResources=false -> "for clusters that use no CSI
+#   driver, such as object store only clusters, so the ceph-csi-operator and
+#   its CRDs are not required".
+#
+# Why that matters here: the node is a single 16GiBox and the mon/mgr/rgw
+# daemons have to fit in ~4Gi of genuinely free RAM alongside Longhorn, Plane,
+# Prometheus and Envoy. Dropping ceph-csi-operator plus its node plugins buys
+# back roughly 300-500Mi and four pods we would never use.
+image:
+  repository: docker.io/rook/ceph
+  tag: v1.21.5
+
+crds:
+  enabled: true
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 96Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+logLevel: INFO
+
+csi:
+  # Do not deploy the ceph-csi-operator subchart.
+  installCsiOperator: false
+  # Do not have Rook create CephConnection / ClientProfile CRs.
+  createCsiOperatorResources: false

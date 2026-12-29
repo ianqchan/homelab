@@ -13,3 +13,7 @@ resources:
   - n8n.yaml
   - plex.yaml
   # - ray.yaml  # disabled: no GPU on node quanianitis (nvidia.com/gpu)
+  # Static blog origin: nginx serving a release prefix mirrored out of the
+  # rook-ceph object store. Depends on the rook-ceph-cluster app above for the
+  # bucket and on reflector (system) for the RGW credentials.
+  - quanianitis-site.yaml

@@ -1,0 +1,194 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quanianitis-site
+  labels:
+    app.kubernetes.io/name: quanianitis-site
+    app.kubernetes.io/component: origin
+spec:
+  # 1 is the honest number here: the mirror target is an emptyDir, so two
+  # replicas would just be two independent copies of the same bytes, and the
+  # rolling update is cheap enough that zero-downtime is not the constraint.
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: quanianitis-site
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: quanianitis-site
+        app.kubernetes.io/component: origin
+    spec:
+      # nginx-unprivileged runs as uid/gid 101 and listens on 8080; the
+      # mirrored tree must be group-writable by that id for the init container
+      # (also 101) to populate it.
+      securityContext:
+        runAsUser: 101
+        runAsGroup: 101
+        fsGroup: 101
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        # The only thing that reads the bucket. Content is copied once at
+        # container start, so the S3 request path never sits in front of a
+        # reader — an RGW hiccup cannot take the site down, and static assets
+        # are served from page cache instead of being re-fetched per hit.
+        - name: mirror-release
+          image: docker.io/rclone/rclone:1.67.0
+          imagePullPolicy: IfNotPresent
+          command:
+            - /bin/sh
+            - -ec
+            - |
+              # Configuration arrives as RCLONE_CONFIG_S3_* rather than an inline
+              # ":s3,key=value,..." connection string because the endpoint value
+              # contains a port (`:80`), and rclone terminates the option list at
+              # the first colon after `:s3,`. That silently produced an empty
+              # listing here, which the guard below correctly treated as a
+              # missing release. Inline strings would also put the secret key on
+              # the command line, visible in `kubectl describe`.
+              SRC="s3:${S3_BUCKET}/${SITE_PREFIX}"
+
+              # Fail closed. Serving an empty tree behind a 200 is worse than
+              # not rolling at all: the previous ReplicaSet keeps serving the
+              # last known-good release while this one never becomes Ready.
+              if [ -z "$(rclone lsf "$SRC" --max-depth 1 2>/dev/null | head -n 1)" ]; then
+                echo "release prefix ${SITE_PREFIX} is empty or missing in ${S3_BUCKET}" >&2
+                exit 1
+              fi
+
+              rclone copy "$SRC" /srv/site \
+                --transfers 8 --checkers 8 \
+                --exclude "CACHEDIR.TAG" \
+                --stats-one-line --stats 30s
+
+              echo "mirrored $(rclone size /srv/site --human-readable | tr '\n' ' ')"
+          env:
+            - name: S3_BUCKET
+              valueFrom:
+                configMapKeyRef:
+                  name: quanianitis-site-s3
+                  key: bucket
+            - name: SITE_PREFIX
+              valueFrom:
+                configMapKeyRef:
+                  name: quanianitis-site-s3
+                  key: prefix
+            - name: RCLONE_CONFIG_S3_TYPE
+              value: s3
+            - name: RCLONE_CONFIG_S3_PROVIDER
+              value: Ceph
+            - name: RCLONE_CONFIG_S3_ENDPOINT
+              valueFrom:
+                configMapKeyRef:
+                  name: quanianitis-site-s3
+                  key: endpoint
+            # RGW is not AWS: bucket names are not globally unique DNS labels,
+            # so the bucket goes in the path, never in the host.
+            - name: RCLONE_CONFIG_S3_FORCE_PATH_STYLE
+              value: "true"
+            # Read the credentials from AWS_ACCESS_KEY_ID / AWS_SECRET_ACCESS_KEY
+            # below instead of duplicating them into another RCLONE_CONFIG_ var.
+            - name: RCLONE_CONFIG_S3_ENV_AUTH
+              value: "true"
+            - name: AWS_ACCESS_KEY_ID
+              valueFrom:
+                secretKeyRef:
+                  # Not in git, and not created by this chart: emberstack/reflector
+                  # mirrors it here under the source's own name from
+                  # rook-ceph/rook-ceph-object-user-site-site-publisher, the cap-less
+                  # CephObjectStoreUser that owns the bucket. See the procedure block
+                  # in infra/kustomize/rook-ceph-cluster/values-cluster.yaml for the
+                  # annotations that make that mirror happen. Rook's key names are
+                  # AccessKey / SecretKey / Endpoint; only the first two are used —
+                  # the endpoint comes from the ConfigMap above so it stays auditable
+                  # in git.
+                  name: rook-ceph-object-user-site-site-publisher
+                  key: AccessKey
+            - name: AWS_SECRET_ACCESS_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: rook-ceph-object-user-site-site-publisher
+                  key: SecretKey
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: site
+              mountPath: /srv/site
+            # rclone needs a scratch dir for multipart state, and this
+            # container's filesystem is read-only.
+            - name: rclone-tmp
+              mountPath: /tmp
+      containers:
+        - name: nginx
+          image: docker.io/nginxinc/nginx-unprivileged:1.27.4-alpine
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 96Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: site
+              mountPath: /srv/site
+              readOnly: true
+            - name: nginx-conf
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
+            - name: nginx-conf
+              mountPath: /etc/nginx/snippets/security-headers.conf
+              subPath: security-headers.conf
+              readOnly: true
+      volumes:
+        # Ephemeral by design: the bucket is the source of truth, so a pod
+        # rebuild is just a re-mirror and there is nothing to back up here.
+        - name: site
+          emptyDir:
+            sizeLimit: 256Mi
+        - name: rclone-tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: nginx-conf
+          configMap:
+            name: quanianitis-site-nginx

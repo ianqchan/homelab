@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: rook-ceph-cluster
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  destination:
+    namespace: rook-ceph
+    server: https://kubernetes.default.svc
+  source:
+    path: infra/kustomize/rook-ceph-cluster
+    repoURL: https://github.com/ian-cq/homelab.git
+    targetRevision: HEAD
+  project: default
+  syncPolicy:
+    # prune deliberately off. This Application owns the CephCluster and
+    # CephObjectStore; an accidental path rename or `argocd app delete` with
+    # the resources finalizer would take the blob store with it. Deleting the
+    # cluster must stay a two-handed operation (remove the finalizer, then
+    # delete, then confirm cleanupPolicy).
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - ServerSideApply=true
