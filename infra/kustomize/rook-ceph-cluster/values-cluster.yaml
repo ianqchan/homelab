@@ -206,21 +206,26 @@ cephBClients: []
 #      Init:CreateContainerConfigError or 403s from the mirror init container.
 #      Re-run the command; nothing else needs changing.
 #      For ad-hoc bucket work (inspect a release, prune by hand) there is no
-#      need for a standing pod; this starts a throwaway rclone shell with the
-#      cap-less publisher key injected from the origin Secret:
-#        kubectl -n rook-ceph run rgw-shell --rm -i --restart=Never \
+#      need for a standing pod. The publisher key is injected from the origin
+#      Secret, and `--command` is required: the image entrypoint is `rclone`, so
+#      a bare `-- sh -c ...` hands the script to rclone as an argument.
+#        kubectl -n rook-ceph run rgw-once --rm -i --restart=Never \
 #          --image=docker.io/rclone/rclone:1.67.0 --overrides='{"containers":
-#          [{"name":"rgw-shell","image":"docker.io/rclone/rclone:1.67.0",
+#          [{"name":"rgw-once","image":"docker.io/rclone/rclone:1.67.0",
 #            "stdin":true,"tty":true,"env":[
 #            {"name":"AWS_ACCESS_KEY_ID","valueFrom":{"secretKeyRef":
 #             {"name":"rook-ceph-object-user-site-site-publisher","key":"AccessKey"}}},
 #            {"name":"AWS_SECRET_ACCESS_KEY","valueFrom":{"secretKeyRef":
 #             {"name":"rook-ceph-object-user-site-site-publisher","key":"SecretKey"}}}]}]}' \
-#          -- sh -c 'export RCLONE_CONFIG_S3_TYPE=s3 RCLONE_CONFIG_S3_PROVIDER=Ceph \
-#            RCLONE_CONFIG_S3_FORCE_PATH_STYLE=true RCLONE_CONFIG_S3_ENV_AUTH=true \
-#            RCLONE_CONFIG_S3_ENDPOINT="$Endpoint"; sh'
-#      Then `rclone lsd s3:quanianitis-site`. Use the in-cluster endpoint above
-#      (http://rook-ceph-rgw-site.rook-ceph.svc:80); the public one is for CI.
+#          --command -- /bin/sh -c 'export RCLONE_CONFIG_S3_TYPE=s3 \
+#            RCLONE_CONFIG_S3_PROVIDER=Ceph RCLONE_CONFIG_S3_FORCE_PATH_STYLE=true \
+#            RCLONE_CONFIG_S3_ENV_AUTH=true \
+#            RCLONE_CONFIG_S3_ENDPOINT=http://rook-ceph-rgw-site.rook-ceph.svc:80; \
+#            rclone lsf s3:quanianitis-site/releases --max-depth 1'
+#      Use the in-cluster endpoint above; the public one is for CI. Without a
+#      TTY the `--rm -i` stream can come back empty — for anything multi-step,
+#      apply the same pod as a manifest with `command: ["/bin/sh","-c"]` and
+#      read it afterwards with `kubectl logs`.
 cephObjectStores:
   - name: site
     spec:
