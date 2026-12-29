@@ -285,7 +285,7 @@ cephObjectStoreUsers:
   # radosgw-admin-invisible in Ceph 20 (no `bucket policy` subcommand) and so
   # would not be reproducible from git. The blast radius of a leak stays
   # "someone can upload a prefix nobody serves": serving is pointer-gated by
-  # infra/charts/quanianitis-site/s3.env, which only a git commit changes.
+  # infra/charts/quanianitis-site/release.conf, which only a git commit changes.
   - name: site-publisher
     spec:
       store: site

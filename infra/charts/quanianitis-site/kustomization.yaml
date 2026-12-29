@@ -10,14 +10,14 @@ resources:
 
 # Both ConfigMaps are generated rather than plain resources so their names are
 # content-hashed. That gives the release pointer a real rollout trigger:
-# editing `prefix` in s3.env changes the ConfigMap name, which changes the pod
+# editing `prefix` in release.conf changes the ConfigMap name, which changes the pod
 # template, which starts a new ReplicaSet that mirrors the new prefix and only
 # replaces the old one after readiness. A static ConfigMap name would let
 # ArgoCD update the data with no pod ever noticing.
 configMapGenerator:
   - name: quanianitis-site-s3
     envs:
-      - s3.env
+      - release.conf
   - name: quanianitis-site-nginx
     files:
       - nginx/default.conf
