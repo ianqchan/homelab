@@ -63,9 +63,17 @@ spec:
       labels:
         app.kubernetes.io/name: elasticsearch
     spec:
-      # Worth more than the log pipeline itself: if the scheduler ever has to
-      # choose, this should displace a workload pod, not the reverse.
-      priorityClassName: system-cluster-critical
+      # No priorityClass on purpose. This is a log store on a node that also runs
+      # the control plane, and it was measured to be the thing that tips the node
+      # over: with Elasticsearch resident, k3s ended up with ~736 MiB swapped, the
+      # apiserver started returning "http: Handler timeout", kube-controller-manager
+      # lost its lease and k3s exited twice (status=1) after a 24h+ clean run.
+      #
+      # system-cluster-critical here would make that worse in both directions - it
+      # protects Elasticsearch from being evicted and lets it preempt real
+      # workloads. Logs are best effort on this box, so Elasticsearch stays at the
+      # default priority (0) and is the pod kubelet takes first when the node runs
+      # out of memory.
       # The image runs as uid 1000. local-path's helper creates the directory
       # 0777 so writes work without this, but fsGroup keeps them working if that
       # ever changes and makes group ownership deterministic.
@@ -96,8 +104,19 @@ spec:
               value: "-Xms768m -Xmx768m"
           resources:
             requests:
-              cpu: 100m
-              memory: 1152Mi
+              # Deliberately far below what Elasticsearch actually uses (~1.1 GiB
+              # resident with a 768 MiB heap). Two consequences are wanted:
+              #
+              #   1. QoS is Burstable, not Guaranteed. kubelet's eviction order
+              #      puts the pod whose usage most exceeds its requests first, so
+              #      under memory pressure this is the pod that dies - which is the
+              #      decision made in the comment on priorityClassName above, and
+              #      requests == limits would have reversed it.
+              #   2. The node keeps scheduling other things instead of treating
+              #      1.1 GiB as permanently reserved on a box that does not have
+              #      1.1 GiB spare.
+              cpu: 50m
+              memory: 256Mi
             limits:
               # No CPU limit: indexing is bursty and throttling it just makes
               # searches queue behind writes. The memory limit is the one that

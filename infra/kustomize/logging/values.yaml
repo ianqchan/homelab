@@ -88,7 +88,22 @@ alloy:
   # controller.volumes.extra below, so restarting Alloy resumes instead of
   # re-reading every log file from byte 0 and duplicating days of history into
   # Elasticsearch.
-  storagePath: /var/lib/alloy/data
+  #
+  # This path, and not the image's own /var/lib/alloy, because the image ships
+  # /var/lib/alloy as alloy:alloy mode 0770 and alloy.securityContext drops every
+  # capability, which takes away root's CAP_DAC_OVERRIDE. Running as uid 0 then
+  # does not mean "can write anywhere": uid 0 is subject to the permission bits
+  # like any other user, and 0770 with owner alloy is a denial. The failure is at
+  # startup, before any log is read:
+  #
+  #   failed to create the remotecfg service: mkdir /var/lib/alloy/data: permission denied
+  #
+  # /var/lib/alloy-data does not exist in the image, so the runtime creates the
+  # mount point root:root 0755 and kubelet's hostPath (DirectoryOrCreate) makes
+  # the host side the same - uid 0 is the owner, and no capability is needed.
+  # Verified with a throwaway pod using this exact image, securityContext and
+  # volume: /var/lib/alloy denied mkdir, /var/lib/alloy-data accepted it.
+  storagePath: /var/lib/alloy-data
 
   mounts:
     # hostPath /var/log, mounted read-only by the chart. Covers
@@ -97,7 +112,9 @@ alloy:
     dockercontainers: false
     extra:
       - name: alloy-data
-        mountPath: /var/lib/alloy/data
+        # Must stay identical to storagePath above; the alloy binary creates its
+        # data directories (positions, remotecfg) under the storage path.
+        mountPath: /var/lib/alloy-data
         readOnly: false
 
   resources:
