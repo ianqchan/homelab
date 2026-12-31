@@ -13,6 +13,9 @@ resources:
   - prometheus-kps.yaml
   - node-exporter.yaml
   - grafana.yaml
+  # Container logs: Alloy daemonset tailing /var/log/pods -> Elasticsearch OTLP.
+  # Reads are served by the grafana app above (logs.62a.quanianitis.com).
+  - logging.yaml
   - external-secrets.yaml
   - kube-state-metrics.yaml
   - opentelemetry.yaml

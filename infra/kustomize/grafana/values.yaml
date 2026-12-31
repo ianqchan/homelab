@@ -119,3 +119,32 @@ datasources:
         access: proxy
         url: http://prometheus-server.monitoring.svc.cluster.local
         uid: homelab-prometheus-legacy
+
+      # Container logs, written by the Alloy daemonset in
+      # infra/kustomize/logging over Elasticsearch's OTLP endpoint. Served at
+      # logs.62a.quanianitis.com (see httproute.yaml); this is the "Elasticsearch
+      # console" for this stack rather than Kibana, which is not deployed.
+      #
+      # No version pin in jsonData: the Elasticsearch datasource plugin only
+      # enforces a floor (isSupportedVersion = gte 7.16.0) and warns rather than
+      # fails above it, so ES 9.5 needs no Grafana upgrade.
+      - name: Elasticsearch
+        type: elasticsearch
+        access: proxy
+        url: http://elasticsearch.monitoring.svc.cluster.local:9200
+        uid: homelab-elasticsearch
+        # The data stream Alloy's OTLP writer creates. If `GET
+        # /_data_stream/*` shows a different name, this line is the only thing
+        # that has to change - the stream name comes from the
+        # data_stream.dataset / data_stream.namespace attributes in the Alloy
+        # config.
+        database: logs-container-homelab
+        jsonData:
+          # OTLP-ingested log lines are stored with the CRI timestamp as
+          # @timestamp, and the message under `message`. Both are worth
+          # verifying once against live data (Explore -> this datasource); if the
+          # body turns up under a different field name, logMessageField is the
+          # one line to fix.
+          timeField: "@timestamp"
+          logMessageField: message
+

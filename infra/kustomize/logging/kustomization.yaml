@@ -1,0 +1,33 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Alloy and Elasticsearch are one pipeline, so they are one kustomization: they
+# sync together and roll back together, and the OTLP endpoint Alloy writes to is
+# the Service defined in this same directory. Everything lives in monitoring
+# beside Grafana, which is the read path.
+namespace: monitoring
+
+resources:
+  - elasticsearch.yaml
+
+helmCharts:
+  - name: alloy
+    repo: https://grafana.github.io/helm-charts
+    # Chart 1.17.0 ships appVersion v1.23.0, which is the binary the River config
+    # in values.yaml was validated against, and the image tag is pinned there so
+    # the two cannot drift apart.
+    version: 1.17.0
+    releaseName: alloy
+    namespace: monitoring
+    valuesFile: values.yaml
+    # The chart's CRDs are turned off in values.yaml (they belong to the
+    # LogsInstance/MetricsInstance style config this pipeline does not use), so
+    # there is nothing to include here.
+    includeCRDs: false
+    # kustomize renders without cluster access, so .Capabilities.APIVersions is
+    # empty and capability-gated templates silently render nothing. The chart
+    # gates templates/servicemonitor.yaml on nothing but values, but stating the
+    # version keeps the render identical on a laptop and in the repo-server.
+    apiVersions:
+      - monitoring.coreos.com/v1
+      - monitoring.coreos.com/v1/ServiceMonitor

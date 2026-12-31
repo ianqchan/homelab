@@ -9,6 +9,14 @@ spec:
       namespace: gateway
   hostnames:
     - grafana.62a.quanianitis.com
+    # The log browser. Same Grafana, second hostname, so the Elasticsearch
+    # datasource provisioned in values.yaml is what you land on at
+    # Explore -> Elasticsearch, and there is no Kibana to run.
+    #
+    # No networking work beyond this line: *.62a.quanianitis.com is already a
+    # wildcard DNS A record and the gateway's listener already holds the
+    # wildcard-62a.quanianitis-com-tls certificate.
+    - logs.62a.quanianitis.com
   rules:
     - backendRefs:
         - name: grafana

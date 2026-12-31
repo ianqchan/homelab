@@ -1,0 +1,213 @@
+---
+# Elasticsearch for container logs, single node, no security, no Kibana.
+#
+# Written to by Grafana Alloy over Elasticsearch's own OTLP/HTTP endpoint
+# (/_otlp/v1/logs, GA-ish/Preview since 9.5), so there is no Logstash, no
+# Fluent Bit and no ingest pipeline to maintain. Read from by Grafana's
+# Elasticsearch datasource at logs.62a.quanianitis.com.
+#
+# Version is driven by the OTLP endpoint, not by Grafana: the Grafana
+# Elasticsearch datasource plugin accepts anything >= 7.16.0 with no upper
+# bound, so this image choice constrains nothing else in the stack.
+#
+# A Deployment with one PVC rather than a StatefulSet: there is one replica,
+# one node, and nothing here needs a stable pod identity or per-replica volumes.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: elasticsearch-data
+  labels:
+    app.kubernetes.io/name: elasticsearch
+spec:
+  # local-path, not the cluster default (longhorn): the data is a local,
+  # disposable, write-heavy tree, and longhorn's replica + expansion machinery
+  # buys nothing on a single-node cluster while putting the same bytes on the
+  # same disk twice.
+  #
+  # /var has the free space (16 GiB at commit time) and local-path stores under
+  # /var/lib/rancher/k3s/storage. Note local-path cannot expand a volume, so
+  # this size is the hard ceiling: Elasticsearch's disk watermarks below are what
+  # actually stop growth, and they read the *filesystem*, not this claim.
+  storageClassName: local-path
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+# Unlike gateway/dex-data this claim deliberately has no
+# `argocd.argoproj.io/sync-options: Prune=false`. The app runs prune: true, so
+# removing this file deletes the claim, and local-path's reclaimPolicy: Delete
+# then removes the directory with it. That is the right trade for a log store:
+# dex's claim holds signing keys that cannot be recreated, whereas re-ingesting
+# 14 days of container logs is impossible anyway and 10 GiB of /var that nobody
+# will delete is the worse outcome.
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: elasticsearch
+  labels:
+    app.kubernetes.io/name: elasticsearch
+spec:
+  replicas: 1
+  # Recreate, not RollingUpdate: the PVC is RWO and this is a single node, so a
+  # rolling update can only leave the new pod stuck unschedulable while the old
+  # one still holds the volume.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: elasticsearch
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: elasticsearch
+    spec:
+      # Worth more than the log pipeline itself: if the scheduler ever has to
+      # choose, this should displace a workload pod, not the reverse.
+      priorityClassName: system-cluster-critical
+      # The image runs as uid 1000. local-path's helper creates the directory
+      # 0777 so writes work without this, but fsGroup keeps them working if that
+      # ever changes and makes group ownership deterministic.
+      securityContext:
+        fsGroup: 1000
+      containers:
+        - name: elasticsearch
+          # Docker Hub rather than docker.elastic.co: this node reaches the Hub
+          # and Elastic's registry returned 401 from here (its auth realm hands
+          # out a token that the manifest endpoint still rejects).
+          image: docker.io/library/elasticsearch:9.5.9
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 9200
+            - name: transport
+              containerPort: 9300
+          env:
+            # Heap only. Everything else is a cluster/node setting below, so it
+            # lands in elasticsearch.yml and shows up in _cluster/settings.
+            #
+            # Sized from what the node actually had free at commit time (~1.9 GiB
+            # available, 16 GiB total, already ~1.2 GiB in swap): 768 MiB heap
+            # plus typical off-heap (threads, Lucene segments, netty) under the
+            # 1280 MiB limit. Elasticsearch is the component most likely to be
+            # the one that tips this node over, so the limit is a real limit.
+            - name: ES_JAVA_OPTS
+              value: "-Xms768m -Xmx768m"
+            # ES_SETTING_<KEY> is rewritten by the image's entrypoint into
+            # elasticsearch.yml, and overrides the key the bundled yml ships
+            # with rather than appending a duplicate.
+            - name: ES_SETTING_CLUSTER_NAME
+              value: homelab
+            - name: ES_SETTING_NODE_NAME
+              value: elasticsearch
+            # Skips master election and the bootstrap-checks/cluster formation
+            # wait. Also what keeps startup from stalling on a single node.
+            - name: ES_SETTING_DISCOVERY_TYPE
+              value: single-node
+            # No authentication, no TLS. Everything that reaches this pod is
+            # already inside the cluster (Alloy writes, Grafana reads through its
+            # proxy) and this box is not a multi-tenant environment; the HTTP
+            # route exposes Grafana, never 9200. Turning security on later means
+            # ES_SETTING_XPACK_SECURITY_ENABLED=true plus a credential for both
+            # the exporter and the datasource, so it is a values.yaml + secret
+            # change in two places, not a redesign.
+            - name: ES_SETTING_XPACK_SECURITY_ENABLED
+              value: "false"
+            - name: ES_SETTING_XPACK_SECURITY_ENROLLMENT_ENABLED
+              value: "false"
+            # Machine learning and the GeoIP database downloader are pure
+            # overhead here: ML costs heap, and the GeoIP downloader reaches
+            # out to the internet on every startup and logs failures when it
+            # cannot.
+            - name: ES_SETTING_XPACK_ML_ENABLED
+              value: "false"
+            - name: ES_SETTING_INGEST_GEOIP_DOWNLOADER_ENABLED
+              value: "false"
+            # --- Disk watermarks -------------------------------------------
+            # These are the real cap on log volume, and they are the reason the
+            # node stays healthy: thresholds are in *free space on the
+            # filesystem holding path.data* (/var, 50 GiB here), evaluated
+            # against the whole filesystem, not against the 10 GiB claim.
+            #
+            #   low  < 10 GiB free : allocation to this node is refused
+            #   high <  8 GiB free : shards are relocated off it
+            #   flood<  6 GiB free : indices go read_only_allow_delete
+            #
+            # So Elasticsearch stops accepting writes with ~6 GiB still free on
+            # /var, i.e. kubelet's DiskPressure never gets the chance to evict
+            # arbitrary pods. Alloy's exporter then retries (30 min) and drops,
+            # which loses logs but keeps the node.
+            - name: ES_SETTING_CLUSTER_ROUTING_ALLOCATION_DISK_WATERMARK_LOW
+              value: 10gb
+            - name: ES_SETTING_CLUSTER_ROUTING_ALLOCATION_DISK_WATERMARK_HIGH
+              value: 8gb
+            - name: ES_SETTING_CLUSTER_ROUTING_ALLOCATION_DISK_WATERMARK_FLOOD_STAGE
+              value: 6gb
+            # --- Retention -------------------------------------------------
+            # Data stream lifecycle default for streams whose index template
+            # does not set data_retention - which is the case for the stream
+            # OTLP auto-creates. Set here instead of in a CronJob or an ILM
+            # policy because it is a dynamic cluster setting, so the entrypoint
+            # can write it and there is nothing extra to schedule.
+            #
+            # Verify after the first write with
+            #   GET /_data_stream/logs-container-homelab
+            # and look for lifecycle.data_retention / next_delete_date. If the
+            # OTLP-created stream turns out not to be lifecycle-managed, the
+            # one-off fix is
+            #   PUT /_data_stream/logs-container-homelab/_lifecycle
+            #   {"data_retention": "14d"}
+            - name: ES_SETTING_DATA_STREAMS_LIFECYCLE_RETENTION_DEFAULT
+              value: 14d
+          resources:
+            requests:
+              cpu: 100m
+              memory: 1152Mi
+            limits:
+              # No CPU limit: indexing is bursty and throttling it just makes
+              # searches queue behind writes. The memory limit is the one that
+              # matters, given the node's actual headroom.
+              memory: 1280Mi
+          volumeMounts:
+            - name: data
+              mountPath: /usr/share/elasticsearch/data
+          # Startup is the slow part (JVM + recovery). Readiness is /_cluster/health
+          # so a restart does not send Alloy's exporter at a 503 window: with
+          # block_on_overflow the collector backs off rather than dropping.
+          startupProbe:
+            httpGet:
+              path: /_cluster/health?local=true
+              port: 9200
+            periodSeconds: 5
+            failureThreshold: 60
+          readinessProbe:
+            httpGet:
+              path: /_cluster/health?local=true
+              port: 9200
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          # Deliberately no livenessProbe. An Elasticsearch that is briefly
+          # unresponsive (GC pause, recovery, a big merge) would be killed and
+          # restarted mid-recovery, which turns a stall into data loss risk and a
+          # longer outage. Readiness alone is enough to keep clients off it.
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: elasticsearch-data
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: elasticsearch
+  labels:
+    app.kubernetes.io/name: elasticsearch
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: elasticsearch
+  ports:
+    - name: http
+      port: 9200
+      targetPort: 9200

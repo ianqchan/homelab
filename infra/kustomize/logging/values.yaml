@@ -1,0 +1,290 @@
+# Values for the Grafana Alloy chart pinned in kustomization.yaml.
+#
+# Alloy is the only collector in this pipeline. It tails kubelet's own CRI log
+# files and ships them to Elasticsearch over OTLP/HTTP. There is no Loki, no
+# Promtail, no Fluent Bit, no Elastic Agent and no Kibana, and Elasticsearch's
+# own OTLP endpoint means no Logstash and no ingest pipeline to configure.
+
+image:
+  registry: docker.io
+  repository: grafana/alloy
+  # Pinned instead of left to the chart's appVersion, so a chart bump cannot move
+  # the collector underneath a config that was validated against 1.23.0. The
+  # River surface moved between releases: `batch` inside the exporter and the
+  # byte-sized `sizer`/`min_size`/`max_size` fields are absent at 1.23.0, and
+  # only `alloy validate` catches that.
+  tag: 1.23.0
+
+# The bundled CRDs (LogsInstance, MetricsInstance, ...) belong to the
+# config-file-as-CR style this pipeline does not use. Skipping them keeps about
+# 1 MB of CRD YAML out of the ArgoCD application object, and out of the diff.
+crds:
+  create: false
+
+# Nothing in the config talks to the API server: namespace, pod and container
+# all come from the log file path. So there is no Role and no ClusterRole.
+rbac:
+  create: false
+# create must stay true even though no RBAC is bound: templates/controllers/_pod.yaml
+# always sets `serviceAccountName: alloy`, so with create false that ServiceAccount
+# does not exist and the serviceaccount admission plugin quietly creates one with
+# automountServiceAccountToken defaulting to true - a live API token in a pod that
+# needs none. Created here with automount off, the pod mounts no token at all.
+serviceAccount:
+  create: true
+  automountServiceAccountToken: false
+
+# Alloy's own metrics (including loki_source_file_bytes_total and the exporter's
+# queue/failed-batch counters) scraped like everything else here.
+service:
+  enabled: true
+  type: ClusterIP
+
+serviceMonitor:
+  enabled: true
+  additionalLabels:
+    homelab.io/monitor: "true"
+  interval: 60s
+
+configReloader:
+  enabled: true
+
+controller:
+  # One pod per node, by necessity: loki.source.file can only see the log files
+  # on the node it runs on. On this single-node cluster that is exactly one pod,
+  # and the shape stays correct if a second node ever appears.
+  type: daemonset
+  tolerations:
+    - operator: Exists
+  volumes:
+    extra:
+      - name: alloy-data
+        hostPath:
+          # Separate from /var/lib/rancher/k3s so nothing here is tied to
+          # kubelet's own directory layout. Tiny (one YAML file per file being
+          # tailed) and on /var, which has the free space.
+          path: /var/lib/alloy-data
+          type: DirectoryOrCreate
+
+  # Roll one pod at a time; with a single node, a surge of two Alloy pods would
+  # tail the same files twice from two different position files.
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+      maxSurge: 0
+
+  podAnnotations:
+    homelab.io/component: logging
+
+alloy:
+  # Grafana Labs phone-home. Nothing here needs it.
+  enableReporting: false
+
+  # Positions (the per-file read offsets) live here. Backed by the hostPath in
+  # controller.volumes.extra below, so restarting Alloy resumes instead of
+  # re-reading every log file from byte 0 and duplicating days of history into
+  # Elasticsearch.
+  storagePath: /var/lib/alloy/data
+
+  mounts:
+    # hostPath /var/log, mounted read-only by the chart. Covers
+    # /var/log/pods, which is all this config reads.
+    varlog: true
+    dockercontainers: false
+    extra:
+      - name: alloy-data
+        mountPath: /var/lib/alloy/data
+        readOnly: false
+
+  resources:
+    requests:
+      cpu: 10m
+      memory: 96Mi
+    # A memory limit on a log tailer trades a restart for log loss, so this is
+    # deliberately generous against the ~100 MiB it actually uses: it is a
+    # runaway guard, not a working set.
+    limits:
+      memory: 256Mi
+
+  # /var/log/pods and its targets are root-owned with group-readable-only files
+  # under containerd's log root, so the tailer needs uid 0. Everything else is
+  # narrowed: no added capabilities, no setuid path.
+  securityContext:
+    runAsUser: 0
+    runAsGroup: 0
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop: ["ALL"]
+
+# ---------------------------------------------------------------------------
+# The pipeline itself.
+#
+# This is validated against alloy 1.23.0 with `alloy validate`, and end-to-end
+# against a throwaway capture server, which is how the two notes below were
+# found rather than assumed.
+#
+# The chart renders `content` through `tpl`, so this text must never contain a
+# literal "{{" sequence.
+# ---------------------------------------------------------------------------
+  configMap:
+    create: true
+    content: |
+      // Container logs for this node: /var/log/pods -> Elasticsearch.
+      //
+      // Everything is derived from the file path, so Alloy never calls the
+      // Kubernetes API: no RBAC is bound and the pod mounts no API token (see
+      // serviceAccount in this file).
+      local.file_match "containers" {
+        path_targets = [{
+          __path__ = "/var/log/pods/*/*/*.log",
+          node     = sys.env("K8S_NODE_NAME"),
+        }]
+
+        // kubelet rotates a container's log file; re-scanning every 30s picks up
+        // new containers promptly without walking the tree on every tick.
+        sync_period = "30s"
+      }
+
+      // /var/log/pods/<namespace>_<pod>_<uid>/<container>/<generation>.log
+      //
+      // Namespace and pod names cannot contain "_", so the first two underscores
+      // are unambiguous delimiters. Matching only <generation>.log selects the
+      // live file, so kubelet's rotated copies are never re-ingested.
+      discovery.relabel "containers" {
+        targets = local.file_match.containers.targets
+
+        rule {
+          source_labels = ["__path__"]
+          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([0-9]+)\\.log$"
+          target_label  = "namespace"
+          replacement   = "$1"
+        }
+
+        rule {
+          source_labels = ["__path__"]
+          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([0-9]+)\\.log$"
+          target_label  = "pod"
+          replacement   = "$2"
+        }
+
+        rule {
+          source_labels = ["__path__"]
+          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([0-9]+)\\.log$"
+          target_label  = "container"
+          replacement   = "$4"
+        }
+      }
+
+      loki.source.file "containers" {
+        targets    = discovery.relabel.containers.output
+        forward_to = [loki.process.containers.receiver]
+      }
+
+      loki.process "containers" {
+        forward_to = [otelcol.receiver.loki.containers.receiver]
+
+        // CRI text format: <timestamp> <stream> <flags> <message>, where a line
+        // longer than 16 KiB arrives as several "P" chunks plus a final "F".
+        //
+        // This single stage does everything the extraction needs: Entry.Line
+        // becomes just the message, `stream` is labelled, the timestamp comes
+        // from the CRI field rather than read time, and partial lines are
+        // reassembled (stages/cri.go:202-221). Adding stage.labels or
+        // stage.timestamp for those same fields is redundant.
+        //
+        // Adding `stage.output { source = "content" }` is worse than redundant:
+        // `content` holds only the current chunk, so it overwrites the
+        // reassembled Line and silently drops every leading fragment of a split
+        // line. Verified on alloy v1.23.0 by feeding a P+F pair across two poll
+        // cycles: with stage.output present, only the "F" fragment arrived.
+        stage.cri { }
+
+        // `filename` is the absolute path, which restates k8s.pod.name, and
+        // `node` is constant on a single-node cluster. Every label left here
+        // becomes a resource attribute in Elasticsearch.
+        stage.label_drop {
+          values = ["filename", "node"]
+        }
+      }
+
+      otelcol.receiver.loki "containers" {
+        labels_as_resource_attributes = true
+
+        output {
+          logs = [otelcol.processor.transform.containers.input]
+        }
+      }
+
+      // Rename to ECS attribute names and pin the data stream. Statements run in
+      // order, so k8s.container.name already exists by the time service.name
+      // reads it.
+      otelcol.processor.transform "containers" {
+        error_mode = "ignore"
+
+        log_statements {
+          context = "resource"
+
+          statements = [
+            `set(attributes["k8s.namespace.name"], attributes["namespace"])`,
+            `delete_key(attributes, "namespace")`,
+            `set(attributes["k8s.pod.name"], attributes["pod"])`,
+            `delete_key(attributes, "pod")`,
+            `set(attributes["k8s.container.name"], attributes["container"])`,
+            `delete_key(attributes, "container")`,
+            `set(attributes["service.name"], attributes["k8s.container.name"])`,
+            `set(attributes["data_stream.dataset"], "container")`,
+            `set(attributes["data_stream.namespace"], "homelab")`,
+          ]
+        }
+
+        output {
+          logs = [otelcol.processor.batch.containers.input]
+        }
+      }
+
+      // One POST per ~1000-5000 records instead of one per line. Elasticsearch
+      // acks an OTLP request as a whole, so fewer, larger requests also mean less
+      // duplicate work when a request has to be retried.
+      //
+      // Sized in records, not bytes: alloy v1.23.0's batch processor takes only
+      // `timeout`/`send_batch_size`/`send_batch_max_size`. There is no byte
+      // `sizer`, and there is no `batch {}` block inside the exporter at this
+      // version ("unrecognized block name \"batch\""), even though newer docs
+      // describe one. `alloy validate` catches both.
+      otelcol.processor.batch "containers" {
+        timeout             = "5s"
+        send_batch_size     = 1000
+        send_batch_max_size = 5000
+
+        output {
+          logs = [otelcol.exporter.otlphttp.elasticsearch.input]
+        }
+      }
+
+      otelcol.exporter.otlphttp "elasticsearch" {
+        // logs_endpoint defaults to client.endpoint + "/v1/logs", so this is the
+        // bare /_otlp prefix. Appending /v1/logs here yields /_otlp/v1/logs/v1/logs.
+        client {
+          endpoint    = "http://elasticsearch.monitoring.svc.cluster.local:9200/_otlp"
+          compression = "gzip"
+          timeout     = "30s"
+        }
+
+        // sizer = "bytes" makes queue_size a byte budget. The default sizer
+        // "requests" would make 16777216 an unbounded number of batches.
+        sending_queue {
+          enabled           = true
+          sizer             = "bytes"
+          queue_size        = 16777216
+          num_consumers     = 1
+          block_on_overflow = true
+        }
+
+        retry_on_failure {
+          enabled          = true
+          initial_interval = "5s"
+          max_interval     = "30s"
+          max_elapsed_time = "30m"
+        }
+      }

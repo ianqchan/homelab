@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: logging
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  destination:
+    namespace: monitoring
+    server: https://kubernetes.default.svc
+  source:
+    path: infra/kustomize/logging
+    repoURL: https://github.com/ian-cq/homelab.git
+    targetRevision: HEAD
+    kustomize:
+      # Mirrors helmCharts.apiVersions in the kustomization so the render is the
+      # same here as on a laptop, instead of depending on what the repo-server
+      # happens to have discovered.
+      apiVersions:
+        - monitoring.coreos.com/v1
+        - monitoring.coreos.com/v1/ServiceMonitor
+  project: default
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
+      # Nothing rendered here is near the 262144-byte annotation ceiling that
+      # forces ServerSideApply on the grafana and prometheus-kps apps: the Alloy
+      # ConfigMap is the largest object at ~9 KB.
