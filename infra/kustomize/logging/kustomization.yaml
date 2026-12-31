@@ -9,6 +9,10 @@ namespace: monitoring
 
 resources:
   - elasticsearch.yaml
+  # Applies the ILM policy + index template that give the stream a 14-day expiry;
+  # those two objects only exist in cluster state, so elasticsearch.yml cannot
+  # express them.
+  - es-retention-job.yaml
 
 # Elasticsearch's node config, generated so its name carries a content hash.
 # elasticsearch.yml is mounted with subPath (mounting a ConfigMap over the whole

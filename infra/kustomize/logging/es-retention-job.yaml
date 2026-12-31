@@ -1,0 +1,129 @@
+---
+# Applies the two Elasticsearch objects that decide how long logs are kept.
+#
+# Neither can go in elasticsearch.yml: an ILM policy and an index template only
+# exist in the cluster state, so they need an API call. This Job is the whole
+# delivery mechanism - no CronJob, because ILM itself does the deleting once the
+# policy exists. It runs PostSync, then removes itself, so a changed policy is
+# re-applied on the next sync instead of leaving a stale object behind.
+#
+# It has to exist because Elasticsearch's own answer for OTLP logs keeps data
+# forever. Measured on the live cluster: the stream Elasticsearch created came
+# from the system logs-otel@template with the system ILM policy "logs", whose
+# only phase is hot/rollover at 30d/50gb. No delete phase, so nothing was ever
+# removed - the 14-day retention requested was not in effect. Three ways to fix
+# it that do NOT work, each tried against the running 9.5.9 node:
+#
+#   * data_streams.lifecycle.retention.default - only applies to data streams
+#     managed by data stream lifecycle, and this one is managed by ILM.
+#   * POST /_data_stream/<name>/_migrate (switch a stream from ILM to lifecycle)
+#     - removed in Elasticsearch 9: "no handler found for uri".
+#   * data_streams.prefer_ilm.default - "transient setting ..., not recognized".
+#
+# What does work is template priority. logs-otel@template matches
+# logs-*.otel-* at priority 120, so a template at 130 matching this stream wins,
+# and the stream moves to it on the next rollover. Composing its own component
+# templates keeps the mappings identical: 133 mapped fields before, 133 after,
+# index.mode logsdb included. (logs-otel@template itself cannot be composed -
+# it is an index template, not a component template, and logs@custom /
+# logs-otel@custom are referenced by it but are not installed.)
+#
+# Verified on the live cluster: after this ran, the stream reports
+# template=homelab-container-otel ilm_policy=homelab-logs-14d, and
+# GET /<write-index>/_ilm/explain says {"managed":true,"policy":"homelab-logs-14d"}.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: es-log-retention
+  labels:
+    app.kubernetes.io/name: elasticsearch
+  annotations:
+    argocd.argoproj.io/hook: PostSync
+    argocd.argoproj.io/hook-delete-policy: Succeeded
+spec:
+  backoffLimit: 4
+  activeDeadlineSeconds: 900
+  ttlSecondsAfterFinished: 3600
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: elasticsearch
+        homelab.io/component: logging
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      # Same image as Elasticsearch itself: it already has curl (7.76.1), it is
+      # already on the node, and it runs as uid 1000, so the Job pulls nothing
+      # and needs no new allowed image.
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+      containers:
+        - name: apply
+          image: docker.io/library/elasticsearch:9.5.9
+          imagePullPolicy: IfNotPresent
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              set -eu
+              es=http://elasticsearch.monitoring.svc.cluster.local:9200
+              stream=logs-container.otel-homelab
+
+              # Elasticsearch starts slowly and this runs right after it is
+              # created, so wait rather than fail the sync.
+              i=0
+              until curl -fsS -m 5 "$es/_cluster/health?local=true" >/dev/null 2>&1; do
+                i=$((i + 1))
+                if [ "$i" -gt 120 ]; then
+                  echo "elasticsearch never became reachable" >&2
+                  exit 1
+                fi
+                sleep 5
+              done
+
+              curl -fsS -X PUT "$es/_ilm/policy/homelab-logs-14d" \
+                -H 'content-type: application/json' \
+                -d '{"policy":{"phases":{"hot":{"min_age":"0ms","actions":{"rollover":{"max_age":"1d","max_primary_shard_size":"1gb"}}},"delete":{"min_age":"14d","actions":{"delete":{}}}}}}' \
+                >/dev/null
+
+              curl -fsS -X PUT "$es/_index_template/homelab-container-otel" \
+                -H 'content-type: application/json' \
+                -d '{"index_patterns":["logs-container.otel-homelab"],"priority":130,"composed_of":["logs@mappings","logs@settings","otel@mappings","otel@settings","logs-otel@mappings","semconv-resource-to-ecs@mappings","ecs@mappings"],"_meta":{"description":"14d expiry for homelab container logs"},"data_stream":{},"template":{"settings":{"index.lifecycle.name":"homelab-logs-14d","index.number_of_replicas":0}}}' \
+                >/dev/null
+
+              # A stream that already exists keeps its old template, and its
+              # existing backing indices keep the old policy, until they are
+              # moved explicitly. The settings PUT reaches the backing indices
+              # that exist now; the rollover makes the next one come from the
+              # template above.
+              if curl -fsS -X PUT "$es/$stream/_settings" \
+                   -H 'content-type: application/json' \
+                   -d '{"index.lifecycle.name":"homelab-logs-14d","index.number_of_replicas":0}' \
+                   >/dev/null 2>&1; then
+                current=$(curl -fsS "$es/_data_stream/$stream" \
+                  | grep -o '"template":"[^"]*"' | head -1 | cut -d'"' -f4)
+                if [ "$current" != "homelab-container-otel" ]; then
+                  curl -fsS -X POST "$es/$stream/_rollover" >/dev/null
+                fi
+              else
+                echo "no $stream yet; the first log write will create it from the template"
+              fi
+
+              # Report what the write index is actually managed by - that is the
+              # answer that matters, and _data_stream lists several ilm_policy
+              # values (the failure store has its own).
+              widx=$(curl -fsS "$es/_data_stream/$stream" \
+                | grep -o '"index_name":"[^"]*"' | tail -1 | cut -d'"' -f4)
+              echo "stream $stream template=$current write index=$widx $(curl -fsS "$es/$widx/_ilm/explain" \
+                | grep -o '"policy":"[^"]*"' | head -1)"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 64Mi

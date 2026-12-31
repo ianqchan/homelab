@@ -59,12 +59,13 @@ cluster.routing.allocation.disk.watermark.high: 8gb
 cluster.routing.allocation.disk.watermark.flood_stage: 6gb
 
 # --- Retention -------------------------------------------------------------
-# Data stream lifecycle default for streams whose index template sets no
-# data_retention, which is the case for the stream OTLP auto-creates. Replaces
-# the CronJob and the ILM policy from the original plan: this is a dynamic
-# cluster setting, so there is nothing extra to schedule.
+# Nothing here. Retention is not a node setting; it lives in the ILM policy and
+# index template that es-retention-job.yaml applies, and the reason it cannot be
+# a line in this file is recorded there: the stream Elasticsearch's OTLP endpoint
+# creates is managed by ILM with the system "logs" policy, which has no delete
+# phase at all, so a data-stream-lifecycle default (the line this replaced) was
+# simply never consulted.
 #
-# Check it took with
-#   GET /_cluster/settings?include_defaults=true&flat_settings=true&filter_path=**.data_streams*
-#   GET /_data_stream/logs-container-homelab      -> lifecycle.data_retention
-data_streams.lifecycle.retention.default: 14d
+# Verify with
+#   GET /_data_stream/logs-container.otel-homelab  -> template, ilm_policy
+#   GET /<write-index>/_ilm/explain                -> managed, policy, step
