@@ -28,3 +28,18 @@ patches:
   - path: patch-storage.yaml
     target:
       kind: StatefulSet
+  # The chart stamps its render time into the migration Job's pod template, and
+  # Job .spec.template is immutable — so every sync after the first one fails
+  # with "field is immutable" and aborts the whole app. That is what stuck the
+  # 2026-12-14 sync. Force makes Argo delete and recreate the Job, which is also
+  # the only way to actually re-run the migration. Scoped by kind, not name, for
+  # the same reason as patch-storage.yaml.
+  - patch: |-
+      apiVersion: batch/v1
+      kind: Job
+      metadata:
+        name: ignored-by-selector
+        annotations:
+          argocd.argoproj.io/sync-options: Force=true
+    target:
+      kind: Job
