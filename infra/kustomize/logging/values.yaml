@@ -9,11 +9,14 @@ image:
   registry: docker.io
   repository: grafana/alloy
   # Pinned instead of left to the chart's appVersion, so a chart bump cannot move
-  # the collector underneath a config that was validated against 1.23.0. The
-  # River surface moved between releases: `batch` inside the exporter and the
-  # byte-sized `sizer`/`min_size`/`max_size` fields are absent at 1.23.0, and
+  # the collector underneath a config that was validated against 1.23.0. The tag
+  # needs the leading "v": Docker Hub has grafana/alloy:v1.23.0 and no bare
+  # 1.23.0 (the chart's own appVersion is v1.23.0 for that reason), and the wrong
+  # form fails as ImagePullBackOff - "docker.io/grafana/alloy:1.23.0: not found".
+  # The River surface also moved between releases: `batch` inside the exporter and
+  # the byte-sized `sizer`/`min_size`/`max_size` fields are absent at 1.23.0, and
   # only `alloy validate` catches that.
-  tag: 1.23.0
+  tag: v1.23.0
 
 # The bundled CRDs (LogsInstance, MetricsInstance, ...) belong to the
 # config-file-as-CR style this pipeline does not use. Skipping them keeps about

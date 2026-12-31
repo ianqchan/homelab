@@ -1,0 +1,70 @@
+---
+# Elasticsearch node configuration, mounted at
+# /usr/share/elasticsearch/config/elasticsearch.yml by elasticsearch.yaml.
+#
+# This is a file rather than ES_SETTING_* environment variables because the
+# image's entrypoint builds the setting name by lowercasing the variable and
+# turning every "_" into ".". It has no way to express a setting whose real name
+# contains an underscore, and three of the settings below need one. Live failure
+# from the first boot, verbatim:
+#
+#   unknown setting [cluster.routing.allocation.disk.watermark.flood.stage]
+#       did you mean any of [cluster.routing.allocation.disk.watermark.flood_stage, ...]
+#   unknown setting [data.streams.lifecycle.retention.default]
+#       did you mean any of [data_streams.lifecycle.retention.default, ...]
+#
+# The ES_SETTING_ names that do survive the transform (cluster.name, node.name,
+# discovery.type, xpack.*, ingest.geoip.*) are here too, so the whole picture is
+# in one reviewable file instead of half in env and half in YAML.
+#
+# Caveat that follows from using subPath: a subPath mount does not refresh when
+# the ConfigMap changes. kustomize handles it - this file goes through
+# configMapGenerator with the name hash enabled, so an edit changes the
+# ConfigMap's name, which changes the pod template, which rolls the pod.
+
+cluster.name: homelab
+node.name: elasticsearch
+network.host: 0.0.0.0
+
+# Single node: no election, no cluster formation wait, no
+# cluster.initial_master_nodes.
+discovery.type: single-node
+
+# No authentication, no TLS. Everything that reaches this pod is already inside
+# the cluster (Alloy writes, Grafana reads through its proxy) and 9200 is not
+# published through the gateway. Turning this on later means a credential for
+# both the exporter and the datasource: two places, not a redesign.
+xpack.security.enabled: false
+xpack.security.enrollment.enabled: false
+
+# ML costs heap; the GeoIP downloader reaches out to the internet on every boot
+# and logs a failure when it cannot.
+xpack.ml.enabled: false
+ingest.geoip.downloader.enabled: false
+
+# --- Disk watermarks -------------------------------------------------------
+# The real cap on log volume, and the reason the node stays healthy. These are
+# free-space thresholds on the filesystem holding path.data (/var, 50 GiB), not
+# against the 10 GiB claim: below 10 GiB free allocation is refused, below 8 GiB
+# shards relocate off, below 6 GiB indices go read_only_allow_delete. So
+# Elasticsearch stops taking writes while /var still has room, and kubelet's
+# DiskPressure never gets the chance to evict arbitrary pods.
+#
+# All three must be the *same kind* of value. ES validates low/high/flood_stage
+# together, and leaving flood_stage at its 95% default next to byte values is a
+# fatal boot error ("unable to consistently parse ... as percentage or bytes"),
+# not a warning.
+cluster.routing.allocation.disk.watermark.low: 10gb
+cluster.routing.allocation.disk.watermark.high: 8gb
+cluster.routing.allocation.disk.watermark.flood_stage: 6gb
+
+# --- Retention -------------------------------------------------------------
+# Data stream lifecycle default for streams whose index template sets no
+# data_retention, which is the case for the stream OTLP auto-creates. Replaces
+# the CronJob and the ILM policy from the original plan: this is a dynamic
+# cluster setting, so there is nothing extra to schedule.
+#
+# Check it took with
+#   GET /_cluster/settings?include_defaults=true&flat_settings=true&filter_path=**.data_streams*
+#   GET /_data_stream/logs-container-homelab      -> lifecycle.data_retention
+data_streams.lifecycle.retention.default: 14d

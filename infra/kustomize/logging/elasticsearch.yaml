@@ -94,72 +94,6 @@ spec:
             # the one that tips this node over, so the limit is a real limit.
             - name: ES_JAVA_OPTS
               value: "-Xms768m -Xmx768m"
-            # ES_SETTING_<KEY> is rewritten by the image's entrypoint into
-            # elasticsearch.yml, and overrides the key the bundled yml ships
-            # with rather than appending a duplicate.
-            - name: ES_SETTING_CLUSTER_NAME
-              value: homelab
-            - name: ES_SETTING_NODE_NAME
-              value: elasticsearch
-            # Skips master election and the bootstrap-checks/cluster formation
-            # wait. Also what keeps startup from stalling on a single node.
-            - name: ES_SETTING_DISCOVERY_TYPE
-              value: single-node
-            # No authentication, no TLS. Everything that reaches this pod is
-            # already inside the cluster (Alloy writes, Grafana reads through its
-            # proxy) and this box is not a multi-tenant environment; the HTTP
-            # route exposes Grafana, never 9200. Turning security on later means
-            # ES_SETTING_XPACK_SECURITY_ENABLED=true plus a credential for both
-            # the exporter and the datasource, so it is a values.yaml + secret
-            # change in two places, not a redesign.
-            - name: ES_SETTING_XPACK_SECURITY_ENABLED
-              value: "false"
-            - name: ES_SETTING_XPACK_SECURITY_ENROLLMENT_ENABLED
-              value: "false"
-            # Machine learning and the GeoIP database downloader are pure
-            # overhead here: ML costs heap, and the GeoIP downloader reaches
-            # out to the internet on every startup and logs failures when it
-            # cannot.
-            - name: ES_SETTING_XPACK_ML_ENABLED
-              value: "false"
-            - name: ES_SETTING_INGEST_GEOIP_DOWNLOADER_ENABLED
-              value: "false"
-            # --- Disk watermarks -------------------------------------------
-            # These are the real cap on log volume, and they are the reason the
-            # node stays healthy: thresholds are in *free space on the
-            # filesystem holding path.data* (/var, 50 GiB here), evaluated
-            # against the whole filesystem, not against the 10 GiB claim.
-            #
-            #   low  < 10 GiB free : allocation to this node is refused
-            #   high <  8 GiB free : shards are relocated off it
-            #   flood<  6 GiB free : indices go read_only_allow_delete
-            #
-            # So Elasticsearch stops accepting writes with ~6 GiB still free on
-            # /var, i.e. kubelet's DiskPressure never gets the chance to evict
-            # arbitrary pods. Alloy's exporter then retries (30 min) and drops,
-            # which loses logs but keeps the node.
-            - name: ES_SETTING_CLUSTER_ROUTING_ALLOCATION_DISK_WATERMARK_LOW
-              value: 10gb
-            - name: ES_SETTING_CLUSTER_ROUTING_ALLOCATION_DISK_WATERMARK_HIGH
-              value: 8gb
-            - name: ES_SETTING_CLUSTER_ROUTING_ALLOCATION_DISK_WATERMARK_FLOOD_STAGE
-              value: 6gb
-            # --- Retention -------------------------------------------------
-            # Data stream lifecycle default for streams whose index template
-            # does not set data_retention - which is the case for the stream
-            # OTLP auto-creates. Set here instead of in a CronJob or an ILM
-            # policy because it is a dynamic cluster setting, so the entrypoint
-            # can write it and there is nothing extra to schedule.
-            #
-            # Verify after the first write with
-            #   GET /_data_stream/logs-container-homelab
-            # and look for lifecycle.data_retention / next_delete_date. If the
-            # OTLP-created stream turns out not to be lifecycle-managed, the
-            # one-off fix is
-            #   PUT /_data_stream/logs-container-homelab/_lifecycle
-            #   {"data_retention": "14d"}
-            - name: ES_SETTING_DATA_STREAMS_LIFECYCLE_RETENTION_DEFAULT
-              value: 14d
           resources:
             requests:
               cpu: 100m
@@ -172,6 +106,19 @@ spec:
           volumeMounts:
             - name: data
               mountPath: /usr/share/elasticsearch/data
+            # subPath, not the whole config directory: the image also keeps
+            # jvm.options, log4j2.properties and elasticsearch.keystore there, and
+            # mounting a ConfigMap over the directory would hide all three (the
+            # keystore in particular makes Elasticsearch refuse to start).
+            #
+            # readOnly is required, not tidiness: with no ES_SETTING_* variables
+            # left, nothing in the entrypoint needs to write this file, so a
+            # writable mount would only let a stray rewrite fail confusingly
+            # against a read-only ConfigMap fuse mount.
+            - name: config
+              mountPath: /usr/share/elasticsearch/config/elasticsearch.yml
+              subPath: elasticsearch.yml
+              readOnly: true
           # Startup is the slow part (JVM + recovery). Readiness is /_cluster/health
           # so a restart does not send Alloy's exporter at a 503 window: with
           # block_on_overflow the collector backs off rather than dropping.
@@ -196,6 +143,14 @@ spec:
         - name: data
           persistentVolumeClaim:
             claimName: elasticsearch-data
+        - name: config
+          # Name is rewritten by kustomize: elasticsearch.yml goes through
+          # configMapGenerator, so editing it produces es-config-<newhash>, which
+          # changes the pod template and rolls the pod. That is what makes a
+          # settings change actually take effect - a subPath mount never refreshes
+          # in place, and there is no checksum annotation to add here.
+          configMap:
+            name: es-config
 ---
 apiVersion: v1
 kind: Service

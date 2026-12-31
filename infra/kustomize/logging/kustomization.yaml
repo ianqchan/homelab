@@ -10,6 +10,20 @@ namespace: monitoring
 resources:
   - elasticsearch.yaml
 
+# Elasticsearch's node config, generated so its name carries a content hash.
+# elasticsearch.yml is mounted with subPath (mounting a ConfigMap over the whole
+# config directory would hide jvm.options and elasticsearch.keystore) and a
+# subPath mount never refreshes while the pod runs, so the hash in the name is
+# the only thing that turns a config edit into a restart. kustomize rewrites the
+# volumes.configMap.name reference in elasticsearch.yaml automatically.
+#
+# No generatorOptions.disableNameSuffixHash here, unlike the grafana
+# kustomization: dashboards are re-read in place by the sidecar, this is not.
+configMapGenerator:
+  - name: es-config
+    files:
+      - elasticsearch.yml
+
 helmCharts:
   - name: alloy
     repo: https://grafana.github.io/helm-charts
