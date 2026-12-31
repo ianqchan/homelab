@@ -34,6 +34,7 @@ server:
 configs:
   cm:
     users.anonymous.enabled: "true"
+    accounts.admin-bot: login, apiKey
     # Pin resource tracking to label-based (v2 default) across the v2.13 -> v3.4
     # upgrade. v3.0 flipped the default to annotation-based, which has a
     # documented orphan-resource edge case on the first post-upgrade sync of
