@@ -133,18 +133,22 @@ datasources:
         access: proxy
         url: http://elasticsearch.monitoring.svc.cluster.local:9200
         uid: homelab-elasticsearch
-        # The data stream Alloy's OTLP writer creates. If `GET
-        # /_data_stream/*` shows a different name, this line is the only thing
-        # that has to change - the stream name comes from the
-        # data_stream.dataset / data_stream.namespace attributes in the Alloy
-        # config.
-        database: logs-container-homelab
+        # The data stream Elasticsearch actually created, read from
+        # GET /_data_stream/*. Not "logs-container-homelab": the OTLP endpoint
+        # routes through its own built-in logs-otel template, which appends
+        # ".otel" to the data_stream.dataset Alloy sets, so dataset "container"
+        # lands as "container.otel" and the stream is logs-<dataset>-<namespace>.
+        database: logs-container.otel-homelab
         jsonData:
-          # OTLP-ingested log lines are stored with the CRI timestamp as
-          # @timestamp, and the message under `message`. Both are worth
-          # verifying once against live data (Explore -> this datasource); if the
-          # body turns up under a different field name, logMessageField is the
-          # one line to fix.
+          # Both names below are what a stored document actually contains, taken
+          # from _source rather than from the OTLP/ECS docs. The message is under
+          # body.text (OTLP LogRecord body), not `message`; a document arrives as
+          # {@timestamp, observed_timestamp, body:{text}, attributes:{},
+          # resource:{attributes:{...}}, scope:{}, data_stream:{...}}.
+          #
+          # @timestamp is a date mapping, but _source holds it as epoch millis
+          # with a fractional part ("1798723265546.778944"), so anything reading
+          # the raw field instead of the parsed one sees a number-like string.
           timeField: "@timestamp"
-          logMessageField: message
+          logMessageField: body.text
 

@@ -169,28 +169,38 @@ alloy:
       // /var/log/pods/<namespace>_<pod>_<uid>/<container>/<generation>.log
       //
       // Namespace and pod names cannot contain "_", so the first two underscores
-      // are unambiguous delimiters. Matching only <generation>.log selects the
-      // live file, so kubelet's rotated copies are never re-ingested.
+      // are unambiguous delimiters. <uid> is captured only to anchor the pattern:
+      // the container directory is a separate path segment and must be matched
+      // explicitly, so the container is group 4 and the file number group 5. Matching only
+      // <generation>.log selects the live file, so kubelet's rotated copies are
+      // never re-ingested.
+      //
+      // Both the anchors and the full path shape matter. relabel compiles the
+      // regex anchored (the pattern must match the whole path), and a pattern
+      // that leaves out the container segment matches nothing at all: it was
+      // checked against all 159 live paths as 0 matches, versus 159 for this one.
+      // The group numbering was read back out of a live run rather than trusted:
+      // container came out as "0", the file number, until $5 became $4.
       discovery.relabel "containers" {
         targets = local.file_match.containers.targets
 
         rule {
           source_labels = ["__path__"]
-          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([0-9]+)\\.log$"
+          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([^/]+)/([0-9]+)\\.log$"
           target_label  = "namespace"
           replacement   = "$1"
         }
 
         rule {
           source_labels = ["__path__"]
-          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([0-9]+)\\.log$"
+          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([^/]+)/([0-9]+)\\.log$"
           target_label  = "pod"
           replacement   = "$2"
         }
 
         rule {
           source_labels = ["__path__"]
-          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([0-9]+)\\.log$"
+          regex         = "^/var/log/pods/([^_]+)_([^_]+)_([^/]+)/([^/]+)/([0-9]+)\\.log$"
           target_label  = "container"
           replacement   = "$4"
         }
