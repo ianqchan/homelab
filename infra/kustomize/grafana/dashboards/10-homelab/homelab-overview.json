@@ -672,10 +672,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 70
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -684,6 +680,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
               }
             ]
           },
@@ -702,10 +702,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -714,6 +710,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
               }
             ]
           },
@@ -730,10 +730,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 90
               },
               {
                 "id": "thresholds",
@@ -765,6 +761,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
               }
             ]
           },
@@ -781,10 +781,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 110
               },
               {
                 "id": "thresholds",
@@ -816,6 +812,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -834,10 +834,6 @@
                 "value": 2
               },
               {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -846,6 +842,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
               }
             ]
           },
@@ -862,10 +862,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 120
               },
               {
                 "id": "thresholds",
@@ -897,6 +893,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
               }
             ]
           },
@@ -915,10 +915,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -927,6 +923,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
               }
             ]
           },
@@ -943,10 +943,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 120
               },
               {
                 "id": "thresholds",
@@ -978,6 +974,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
               }
             ]
           },
@@ -996,10 +996,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 80
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -1008,6 +1004,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -1026,10 +1026,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -1038,6 +1034,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -1056,10 +1056,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 160
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -1068,6 +1064,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 160
               }
             ]
           },
@@ -1084,10 +1084,6 @@
               {
                 "id": "decimals",
                 "value": 2
-              },
-              {
-                "id": "custom.width",
-                "value": 80
               },
               {
                 "id": "thresholds",
@@ -1119,6 +1115,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -1135,10 +1135,6 @@
               {
                 "id": "decimals",
                 "value": 2
-              },
-              {
-                "id": "custom.width",
-                "value": 80
               },
               {
                 "id": "thresholds",
@@ -1170,6 +1166,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           }
@@ -1203,1839 +1203,6 @@
       }
     },
     {
-      "type": "table",
-      "title": "Deployments",
-      "description": "Scaled to zero on purpose (updaters, one-shot helpers) reads 0/0 and is still healthy; anything below 100% Ready with Desired > 0 is a broken service. Rows are keyed on the object name, so a name used in two namespaces shares one row - the namespace dashboards keep them apart.",
-      "datasource": {
-        "type": "datasource",
-        "uid": "${datasource}"
-      },
-      "id": 5,
-      "targets": [
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, deployment) (kube_deployment_spec_replicas)",
-          "legendFormat": "Desired",
-          "format": "table",
-          "instant": true,
-          "refId": "A",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas_available)",
-          "legendFormat": "Available",
-          "format": "table",
-          "instant": true,
-          "refId": "B",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas_unavailable)",
-          "legendFormat": "Unavailable",
-          "format": "table",
-          "instant": true,
-          "refId": "C",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas_available) / clamp_min(sum by (namespace, deployment) (kube_deployment_spec_replicas), 1)",
-          "legendFormat": "Ready",
-          "format": "table",
-          "instant": true,
-          "refId": "D",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas_updated)",
-          "legendFormat": "Updated",
-          "format": "table",
-          "instant": true,
-          "refId": "E",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas)",
-          "legendFormat": "Replicas",
-          "format": "table",
-          "instant": true,
-          "refId": "F",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        }
-      ],
-      "transformations": [
-        {
-          "id": "joinByField",
-          "options": {
-            "byField": "deployment",
-            "mode": "outer"
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Time": true,
-              "Time 1": true,
-              "Time 2": true,
-              "Time 3": true,
-              "Time 4": true,
-              "Time 5": true,
-              "Time 6": true,
-              "Time 7": true,
-              "Time 8": true,
-              "container": true,
-              "endpoint": true,
-              "instance": true,
-              "job": true,
-              "pod": true,
-              "service": true,
-              "uid": true,
-              "__name__": true
-            },
-            "renameByName": {
-              "Value #A": "Desired",
-              "Value #B": "Available",
-              "Value #C": "Unavailable",
-              "Value #D": "Ready",
-              "Value #E": "Updated",
-              "Value #F": "Replicas",
-              "deployment": "Deployment",
-              "namespace": "Namespace"
-            },
-            "indexByName": {},
-            "format": {}
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "filterable": false,
-            "inspect": false,
-            "minWidth": 90
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Deployment"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "none"
-              },
-              {
-                "id": "custom.width",
-                "value": 170
-              },
-              {
-                "id": "custom.filterable",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Desired"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 80
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Available"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Unavailable"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": null
-                    },
-                    {
-                      "color": "orange",
-                      "value": 1
-                    },
-                    {
-                      "color": "red",
-                      "value": 2
-                    }
-                  ]
-                }
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Ready"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percentunit"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": null
-                    },
-                    {
-                      "color": "red",
-                      "value": null
-                    },
-                    {
-                      "color": "green",
-                      "value": 1
-                    }
-                  ]
-                }
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Updated"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Replicas"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "sortBy": [
-          {
-            "desc": false,
-            "displayName": "Ready"
-          },
-          {
-            "desc": false,
-            "displayName": "Deployment"
-          }
-        ],
-        "footer": {
-          "show": false,
-          "reducer": [],
-          "countRows": false,
-          "fields": ""
-        },
-        "cellHeight": "sm"
-      },
-      "gridPos": {
-        "h": 13,
-        "w": 12,
-        "x": 0,
-        "y": 20
-      }
-    },
-    {
-      "type": "table",
-      "title": "Stateful sets",
-      "description": "Databases, queues and Longhorn engines. Ready below Replicas usually means a volume that cannot attach rather than an image problem.",
-      "datasource": {
-        "type": "datasource",
-        "uid": "${datasource}"
-      },
-      "id": 6,
-      "targets": [
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, statefulset) (kube_statefulset_replicas)",
-          "legendFormat": "Replicas",
-          "format": "table",
-          "instant": true,
-          "refId": "A",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, statefulset) (kube_statefulset_status_replicas_ready)",
-          "legendFormat": "Ready",
-          "format": "table",
-          "instant": true,
-          "refId": "B",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, statefulset) (kube_statefulset_status_replicas_current)",
-          "legendFormat": "Current",
-          "format": "table",
-          "instant": true,
-          "refId": "C",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, statefulset) (kube_statefulset_status_replicas_updated)",
-          "legendFormat": "Updated",
-          "format": "table",
-          "instant": true,
-          "refId": "D",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, statefulset) (kube_statefulset_status_replicas_ready) / clamp_min(sum by (namespace, statefulset) (kube_statefulset_replicas), 1)",
-          "legendFormat": "Ready share",
-          "format": "table",
-          "instant": true,
-          "refId": "E",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        }
-      ],
-      "transformations": [
-        {
-          "id": "joinByField",
-          "options": {
-            "byField": "statefulset",
-            "mode": "outer"
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Time": true,
-              "Time 1": true,
-              "Time 2": true,
-              "Time 3": true,
-              "Time 4": true,
-              "Time 5": true,
-              "Time 6": true,
-              "Time 7": true,
-              "container": true,
-              "endpoint": true,
-              "instance": true,
-              "job": true,
-              "pod": true,
-              "service": true,
-              "uid": true,
-              "__name__": true
-            },
-            "renameByName": {
-              "Value #A": "Replicas",
-              "Value #B": "Ready",
-              "Value #C": "Current",
-              "Value #D": "Updated",
-              "Value #E": "Ready share",
-              "statefulset": "StatefulSet",
-              "namespace": "Namespace"
-            },
-            "indexByName": {},
-            "format": {}
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "filterable": false,
-            "inspect": false,
-            "minWidth": 90
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "StatefulSet"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "none"
-              },
-              {
-                "id": "custom.width",
-                "value": 170
-              },
-              {
-                "id": "custom.filterable",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Replicas"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 80
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Ready"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 70
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Current"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Updated"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Ready share"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percentunit"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": null
-                    },
-                    {
-                      "color": "red",
-                      "value": null
-                    },
-                    {
-                      "color": "green",
-                      "value": 1
-                    }
-                  ]
-                }
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "sortBy": [
-          {
-            "desc": false,
-            "displayName": "Ready share"
-          },
-          {
-            "desc": false,
-            "displayName": "StatefulSet"
-          }
-        ],
-        "footer": {
-          "show": false,
-          "reducer": [],
-          "countRows": false,
-          "fields": ""
-        },
-        "cellHeight": "sm"
-      },
-      "gridPos": {
-        "h": 13,
-        "w": 12,
-        "x": 12,
-        "y": 20
-      }
-    },
-    {
-      "type": "table",
-      "title": "Daemon sets",
-      "description": "Single node, so Desired is 1 everywhere and Ready must equal it.",
-      "datasource": {
-        "type": "datasource",
-        "uid": "${datasource}"
-      },
-      "id": 7,
-      "targets": [
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_desired_number_scheduled)",
-          "legendFormat": "Desired",
-          "format": "table",
-          "instant": true,
-          "refId": "A",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_current_number_scheduled)",
-          "legendFormat": "Scheduled",
-          "format": "table",
-          "instant": true,
-          "refId": "B",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_number_ready)",
-          "legendFormat": "Ready",
-          "format": "table",
-          "instant": true,
-          "refId": "C",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_number_available)",
-          "legendFormat": "Available",
-          "format": "table",
-          "instant": true,
-          "refId": "D",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_number_misscheduled)",
-          "legendFormat": "Misscheduled",
-          "format": "table",
-          "instant": true,
-          "refId": "E",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        }
-      ],
-      "transformations": [
-        {
-          "id": "joinByField",
-          "options": {
-            "byField": "daemonset",
-            "mode": "outer"
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Time": true,
-              "Time 1": true,
-              "Time 2": true,
-              "Time 3": true,
-              "Time 4": true,
-              "Time 5": true,
-              "Time 6": true,
-              "Time 7": true,
-              "container": true,
-              "endpoint": true,
-              "instance": true,
-              "job": true,
-              "pod": true,
-              "service": true,
-              "uid": true,
-              "__name__": true
-            },
-            "renameByName": {
-              "Value #A": "Desired",
-              "Value #B": "Scheduled",
-              "Value #C": "Ready",
-              "Value #D": "Available",
-              "Value #E": "Misscheduled",
-              "daemonset": "DaemonSet",
-              "namespace": "Namespace"
-            },
-            "indexByName": {},
-            "format": {}
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "filterable": false,
-            "inspect": false,
-            "minWidth": 90
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "DaemonSet"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "none"
-              },
-              {
-                "id": "custom.width",
-                "value": 170
-              },
-              {
-                "id": "custom.filterable",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Desired"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 80
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Scheduled"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Ready"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 70
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Available"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Misscheduled"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 120
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": null
-                    },
-                    {
-                      "color": "red",
-                      "value": 1
-                    }
-                  ]
-                }
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "sortBy": [
-          {
-            "desc": false,
-            "displayName": "DaemonSet"
-          }
-        ],
-        "footer": {
-          "show": false,
-          "reducer": [],
-          "countRows": false,
-          "fields": ""
-        },
-        "cellHeight": "sm"
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 0,
-        "y": 33
-      }
-    },
-    {
-      "type": "table",
-      "title": "Cron jobs",
-      "description": "A job that has never succeeded has no last-success timestamp, so it drops out of this table - its own service dashboard has the Job history.",
-      "datasource": {
-        "type": "datasource",
-        "uid": "${datasource}"
-      },
-      "id": 8,
-      "targets": [
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "time() - max by (namespace, cronjob) (kube_cronjob_status_last_successful_time)",
-          "legendFormat": "Since last success",
-          "format": "table",
-          "instant": true,
-          "refId": "A",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, cronjob) (kube_cronjob_status_active)",
-          "legendFormat": "Active",
-          "format": "table",
-          "instant": true,
-          "refId": "B",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, cronjob) (kube_cronjob_spec_suspend)",
-          "legendFormat": "Suspended",
-          "format": "table",
-          "instant": true,
-          "refId": "C",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, cronjob) (kube_cronjob_spec_starting_deadline_seconds)",
-          "legendFormat": "Starting deadline",
-          "format": "table",
-          "instant": true,
-          "refId": "D",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        }
-      ],
-      "transformations": [
-        {
-          "id": "joinByField",
-          "options": {
-            "byField": "cronjob",
-            "mode": "outer"
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Time": true,
-              "Time 1": true,
-              "Time 2": true,
-              "Time 3": true,
-              "Time 4": true,
-              "Time 5": true,
-              "Time 6": true,
-              "container": true,
-              "endpoint": true,
-              "instance": true,
-              "job": true,
-              "pod": true,
-              "service": true,
-              "uid": true,
-              "__name__": true
-            },
-            "renameByName": {
-              "Value #A": "Since last success",
-              "Value #B": "Active",
-              "Value #C": "Suspended",
-              "Value #D": "Starting deadline",
-              "cronjob": "CronJob",
-              "namespace": "Namespace"
-            },
-            "indexByName": {},
-            "format": {}
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "filterable": false,
-            "inspect": false,
-            "minWidth": 90
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "CronJob"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "none"
-              },
-              {
-                "id": "custom.width",
-                "value": 170
-              },
-              {
-                "id": "custom.filterable",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Since last success"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "s"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 160
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": null
-                    },
-                    {
-                      "color": "orange",
-                      "value": 172800
-                    },
-                    {
-                      "color": "red",
-                      "value": 691200
-                    }
-                  ]
-                }
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Active"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 80
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Suspended"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": null
-                    },
-                    {
-                      "color": "orange",
-                      "value": 1
-                    }
-                  ]
-                }
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Starting deadline"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "s"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 150
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "sortBy": [
-          {
-            "desc": false,
-            "displayName": "CronJob"
-          }
-        ],
-        "footer": {
-          "show": false,
-          "reducer": [],
-          "countRows": false,
-          "fields": ""
-        },
-        "cellHeight": "sm"
-      },
-      "gridPos": {
-        "h": 8,
-        "w": 12,
-        "x": 12,
-        "y": 33
-      }
-    },
-    {
-      "type": "table",
-      "title": "Pods that are not okay",
-      "description": "Only the exceptions - an empty table means every pod in the cluster is Running and Ready. The CPU and Memory columns are present for these pods even though they are healthy now.",
-      "datasource": {
-        "type": "datasource",
-        "uid": "${datasource}"
-      },
-      "id": 9,
-      "targets": [
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, pod, phase) (kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0)",
-          "legendFormat": "Phase",
-          "format": "table",
-          "instant": true,
-          "refId": "A",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, pod, reason) (kube_pod_container_status_waiting_reason > 0)",
-          "legendFormat": "Waiting reason",
-          "format": "table",
-          "instant": true,
-          "refId": "B",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, pod, reason) (kube_pod_container_status_last_terminated_reason > 0) and on (namespace, pod) ((kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0) or (kube_pod_container_status_waiting_reason > 0) or (kube_pod_container_status_restarts_total > 3))",
-          "legendFormat": "Last terminated",
-          "format": "table",
-          "instant": true,
-          "refId": "C",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "max by (namespace, pod) (kube_pod_container_status_restarts_total) and on (namespace, pod) ((kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0) or (kube_pod_container_status_waiting_reason > 0) or (kube_pod_container_status_restarts_total > 3))",
-          "legendFormat": "Restarts",
-          "format": "table",
-          "instant": true,
-          "refId": "D",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{job=\"kubelet\",container!=\"\"}[5m])) and on (namespace, pod) ((kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0) or (kube_pod_container_status_waiting_reason > 0) or (kube_pod_container_status_restarts_total > 3))",
-          "legendFormat": "CPU cores",
-          "format": "table",
-          "instant": true,
-          "refId": "E",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        },
-        {
-          "datasource": {
-            "type": "datasource",
-            "uid": "${datasource}"
-          },
-          "expr": "sum by (namespace, pod) (container_memory_working_set_bytes{job=\"kubelet\",container!=\"\"}) and on (namespace, pod) ((kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0) or (kube_pod_container_status_waiting_reason > 0) or (kube_pod_container_status_restarts_total > 3))",
-          "legendFormat": "Memory",
-          "format": "table",
-          "instant": true,
-          "refId": "F",
-          "interval": "1m",
-          "exemplar": false,
-          "hide": false
-        }
-      ],
-      "transformations": [
-        {
-          "id": "joinByField",
-          "options": {
-            "byField": "pod",
-            "mode": "outer"
-          }
-        },
-        {
-          "id": "organize",
-          "options": {
-            "excludeByName": {
-              "Time": true,
-              "Value #A": true,
-              "Value #B": true,
-              "Value #C": true,
-              "Time 1": true,
-              "Time 2": true,
-              "Time 3": true,
-              "Time 4": true,
-              "Time 5": true,
-              "Time 6": true,
-              "Time 7": true,
-              "Time 8": true,
-              "container": true,
-              "endpoint": true,
-              "instance": true,
-              "job": true,
-              "pod": true,
-              "service": true,
-              "uid": true,
-              "__name__": true,
-              "node": true,
-              "ip": true,
-              "pod_ip": true,
-              "metrics_path": true,
-              "prometheus": true,
-              "prometheus_cr_name": true,
-              "service_name": true,
-              "node_name": true
-            },
-            "renameByName": {
-              "phase": "Phase",
-              "reason": "Last terminated",
-              "Value #D": "Restarts",
-              "Value #E": "CPU cores",
-              "Value #F": "Memory",
-              "pod": "Pod",
-              "namespace": "Namespace"
-            },
-            "indexByName": {},
-            "format": {}
-          }
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {
-          "custom": {
-            "align": "auto",
-            "cellOptions": {
-              "type": "auto"
-            },
-            "filterable": false,
-            "inspect": false,
-            "minWidth": 90
-          },
-          "color": {
-            "mode": "thresholds"
-          },
-          "thresholds": {
-            "mode": "absolute",
-            "steps": [
-              {
-                "color": "green",
-                "value": null
-              }
-            ]
-          }
-        },
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Pod"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "none"
-              },
-              {
-                "id": "custom.width",
-                "value": 170
-              },
-              {
-                "id": "custom.filterable",
-                "value": true
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Restarts"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
-                "id": "thresholds",
-                "value": {
-                  "mode": "absolute",
-                  "steps": [
-                    {
-                      "color": "green",
-                      "value": null
-                    },
-                    {
-                      "color": "orange",
-                      "value": 1
-                    },
-                    {
-                      "color": "red",
-                      "value": 10
-                    }
-                  ]
-                }
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background",
-                  "mode": "basic"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "CPU cores"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "short"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              },
-              {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Memory"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "bytes"
-              },
-              {
-                "id": "decimals",
-                "value": 1
-              },
-              {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "auto"
-                }
-              },
-              {
-                "id": "custom.align",
-                "value": "auto"
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "sortBy": [
-          {
-            "desc": true,
-            "displayName": "Restarts"
-          }
-        ],
-        "footer": {
-          "show": false,
-          "reducer": [],
-          "countRows": false,
-          "fields": ""
-        },
-        "cellHeight": "sm"
-      },
-      "gridPos": {
-        "h": 11,
-        "w": 12,
-        "x": 0,
-        "y": 41
-      }
-    },
-    {
       "collapsed": false,
       "datasource": {
         "type": "datasource",
@@ -3045,7 +1212,7 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 52
+        "y": 20
       },
       "id": 3,
       "panels": [],
@@ -3060,7 +1227,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 11,
+      "id": 6,
       "targets": [
         {
           "datasource": {
@@ -3124,7 +1291,7 @@
         "h": 5,
         "w": 4,
         "x": 0,
-        "y": 53
+        "y": 21
       }
     },
     {
@@ -3135,7 +1302,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 12,
+      "id": 7,
       "targets": [
         {
           "datasource": {
@@ -3191,7 +1358,7 @@
         "h": 5,
         "w": 4,
         "x": 4,
-        "y": 53
+        "y": 21
       }
     },
     {
@@ -3202,7 +1369,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 13,
+      "id": 8,
       "targets": [
         {
           "datasource": {
@@ -3266,7 +1433,7 @@
         "h": 5,
         "w": 4,
         "x": 8,
-        "y": 53
+        "y": 21
       }
     },
     {
@@ -3277,7 +1444,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 14,
+      "id": 9,
       "targets": [
         {
           "datasource": {
@@ -3341,7 +1508,7 @@
         "h": 5,
         "w": 4,
         "x": 12,
-        "y": 53
+        "y": 21
       }
     },
     {
@@ -3352,7 +1519,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 15,
+      "id": 10,
       "targets": [
         {
           "datasource": {
@@ -3416,7 +1583,7 @@
         "h": 5,
         "w": 4,
         "x": 16,
-        "y": 53
+        "y": 21
       }
     },
     {
@@ -3427,7 +1594,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 16,
+      "id": 11,
       "targets": [
         {
           "datasource": {
@@ -3491,7 +1658,7 @@
         "h": 5,
         "w": 4,
         "x": 20,
-        "y": 53
+        "y": 21
       }
     },
     {
@@ -3502,7 +1669,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 17,
+      "id": 12,
       "targets": [
         {
           "datasource": {
@@ -3570,7 +1737,7 @@
         "h": 5,
         "w": 4,
         "x": 0,
-        "y": 58
+        "y": 26
       }
     },
     {
@@ -3581,7 +1748,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 18,
+      "id": 13,
       "targets": [
         {
           "datasource": {
@@ -3649,7 +1816,7 @@
         "h": 5,
         "w": 4,
         "x": 4,
-        "y": 58
+        "y": 26
       }
     },
     {
@@ -3660,7 +1827,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 19,
+      "id": 14,
       "targets": [
         {
           "datasource": {
@@ -3724,7 +1891,7 @@
         "h": 5,
         "w": 4,
         "x": 8,
-        "y": 58
+        "y": 26
       }
     },
     {
@@ -3735,7 +1902,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 20,
+      "id": 15,
       "targets": [
         {
           "datasource": {
@@ -3791,7 +1958,7 @@
         "h": 5,
         "w": 4,
         "x": 12,
-        "y": 58
+        "y": 26
       }
     },
     {
@@ -3802,7 +1969,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 21,
+      "id": 16,
       "targets": [
         {
           "datasource": {
@@ -3866,7 +2033,7 @@
         "h": 5,
         "w": 4,
         "x": 16,
-        "y": 58
+        "y": 26
       }
     },
     {
@@ -3877,7 +2044,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 22,
+      "id": 17,
       "targets": [
         {
           "datasource": {
@@ -3941,7 +2108,7 @@
         "h": 5,
         "w": 4,
         "x": 20,
-        "y": 58
+        "y": 26
       }
     },
     {
@@ -3952,7 +2119,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 23,
+      "id": 18,
       "targets": [
         {
           "datasource": {
@@ -4215,10 +2382,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -4227,6 +2390,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -4243,10 +2410,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 70
               },
               {
                 "id": "thresholds",
@@ -4278,6 +2441,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
               }
             ]
           },
@@ -4296,10 +2463,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 70
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -4308,6 +2471,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
               }
             ]
           },
@@ -4324,10 +2491,6 @@
               {
                 "id": "decimals",
                 "value": 3
-              },
-              {
-                "id": "custom.width",
-                "value": 110
               },
               {
                 "id": "thresholds",
@@ -4359,6 +2522,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -4375,10 +2542,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 120
               },
               {
                 "id": "thresholds",
@@ -4414,6 +2577,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
               }
             ]
           },
@@ -4432,10 +2599,6 @@
                 "value": 2
               },
               {
-                "id": "custom.width",
-                "value": 80
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -4444,6 +2607,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -4460,10 +2627,6 @@
               {
                 "id": "decimals",
                 "value": 2
-              },
-              {
-                "id": "custom.width",
-                "value": 80
               },
               {
                 "id": "thresholds",
@@ -4495,6 +2658,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -4511,10 +2678,6 @@
               {
                 "id": "decimals",
                 "value": 2
-              },
-              {
-                "id": "custom.width",
-                "value": 80
               },
               {
                 "id": "thresholds",
@@ -4546,6 +2709,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -4562,10 +2729,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 130
               },
               {
                 "id": "thresholds",
@@ -4597,6 +2760,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 130
               }
             ]
           },
@@ -4613,10 +2780,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 130
               },
               {
                 "id": "thresholds",
@@ -4648,6 +2811,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 130
               }
             ]
           },
@@ -4664,10 +2831,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 110
               },
               {
                 "id": "thresholds",
@@ -4699,6 +2862,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           }
@@ -4728,7 +2895,7 @@
         "h": 12,
         "w": 24,
         "x": 0,
-        "y": 63
+        "y": 31
       }
     },
     {
@@ -4739,7 +2906,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 24,
+      "id": 19,
       "targets": [
         {
           "datasource": {
@@ -4824,7 +2991,7 @@
         "h": 7,
         "w": 8,
         "x": 0,
-        "y": 75
+        "y": 43
       }
     },
     {
@@ -4835,7 +3002,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 25,
+      "id": 20,
       "targets": [
         {
           "datasource": {
@@ -4948,7 +3115,7 @@
         "h": 7,
         "w": 8,
         "x": 8,
-        "y": 75
+        "y": 43
       }
     },
     {
@@ -4959,7 +3126,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 26,
+      "id": 21,
       "targets": [
         {
           "datasource": {
@@ -5103,7 +3270,7 @@
         "h": 7,
         "w": 8,
         "x": 16,
-        "y": 75
+        "y": 43
       }
     },
     {
@@ -5116,9 +3283,1859 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 82
+        "y": 50
       },
       "id": 4,
+      "panels": [],
+      "title": "Kubernetes workloads - desired against actual",
+      "type": "row"
+    },
+    {
+      "type": "table",
+      "title": "Deployments",
+      "description": "Scaled to zero on purpose (updaters, one-shot helpers) reads 0/0 and is still healthy; anything below 100% Ready with Desired > 0 is a broken service. Rows are keyed on the object name, so a name used in two namespaces collapses into one of them (kuberay-operator today) - the namespace dashboards keep them apart.",
+      "datasource": {
+        "type": "datasource",
+        "uid": "${datasource}"
+      },
+      "id": 23,
+      "targets": [
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, deployment) (kube_deployment_spec_replicas)",
+          "legendFormat": "Desired",
+          "format": "table",
+          "instant": true,
+          "refId": "A",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas_available)",
+          "legendFormat": "Available",
+          "format": "table",
+          "instant": true,
+          "refId": "B",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas_unavailable)",
+          "legendFormat": "Unavailable",
+          "format": "table",
+          "instant": true,
+          "refId": "C",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas_available) / clamp_min(sum by (namespace, deployment) (kube_deployment_spec_replicas), 1)",
+          "legendFormat": "Ready",
+          "format": "table",
+          "instant": true,
+          "refId": "D",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas_updated)",
+          "legendFormat": "Updated",
+          "format": "table",
+          "instant": true,
+          "refId": "E",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, deployment) (kube_deployment_status_replicas)",
+          "legendFormat": "Replicas",
+          "format": "table",
+          "instant": true,
+          "refId": "F",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "deployment",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Time 6": true,
+              "Time 7": true,
+              "Time 8": true,
+              "container": true,
+              "endpoint": true,
+              "instance": true,
+              "job": true,
+              "pod": true,
+              "service": true,
+              "uid": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value #A": "Desired",
+              "Value #B": "Available",
+              "Value #C": "Unavailable",
+              "Value #D": "Ready",
+              "Value #E": "Updated",
+              "Value #F": "Replicas",
+              "deployment": "Deployment",
+              "namespace": "Namespace"
+            },
+            "indexByName": {},
+            "format": {}
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false,
+            "minWidth": 90
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Deployment"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Desired"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Available"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Unavailable"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    },
+                    {
+                      "color": "red",
+                      "value": 2
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ready"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Updated"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Replicas"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Ready"
+          },
+          {
+            "desc": false,
+            "displayName": "Deployment"
+          }
+        ],
+        "footer": {
+          "show": false,
+          "reducer": [],
+          "countRows": false,
+          "fields": ""
+        },
+        "cellHeight": "sm"
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 12,
+        "x": 0,
+        "y": 51
+      }
+    },
+    {
+      "type": "table",
+      "title": "Stateful sets",
+      "description": "Databases, queues and Longhorn engines. Ready below Replicas usually means a volume that cannot attach rather than an image problem.",
+      "datasource": {
+        "type": "datasource",
+        "uid": "${datasource}"
+      },
+      "id": 24,
+      "targets": [
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, statefulset) (kube_statefulset_replicas)",
+          "legendFormat": "Replicas",
+          "format": "table",
+          "instant": true,
+          "refId": "A",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, statefulset) (kube_statefulset_status_replicas_ready)",
+          "legendFormat": "Ready",
+          "format": "table",
+          "instant": true,
+          "refId": "B",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, statefulset) (kube_statefulset_status_replicas_current)",
+          "legendFormat": "Current",
+          "format": "table",
+          "instant": true,
+          "refId": "C",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, statefulset) (kube_statefulset_status_replicas_updated)",
+          "legendFormat": "Updated",
+          "format": "table",
+          "instant": true,
+          "refId": "D",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, statefulset) (kube_statefulset_status_replicas_ready) / clamp_min(sum by (namespace, statefulset) (kube_statefulset_replicas), 1)",
+          "legendFormat": "Ready share",
+          "format": "table",
+          "instant": true,
+          "refId": "E",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "statefulset",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Time 6": true,
+              "Time 7": true,
+              "container": true,
+              "endpoint": true,
+              "instance": true,
+              "job": true,
+              "pod": true,
+              "service": true,
+              "uid": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value #A": "Replicas",
+              "Value #B": "Ready",
+              "Value #C": "Current",
+              "Value #D": "Updated",
+              "Value #E": "Ready share",
+              "statefulset": "StatefulSet",
+              "namespace": "Namespace"
+            },
+            "indexByName": {},
+            "format": {}
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false,
+            "minWidth": 90
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "StatefulSet"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Replicas"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ready"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Current"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Updated"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ready share"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percentunit"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": null
+                    },
+                    {
+                      "color": "green",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "Ready share"
+          },
+          {
+            "desc": false,
+            "displayName": "StatefulSet"
+          }
+        ],
+        "footer": {
+          "show": false,
+          "reducer": [],
+          "countRows": false,
+          "fields": ""
+        },
+        "cellHeight": "sm"
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 12,
+        "x": 12,
+        "y": 51
+      }
+    },
+    {
+      "type": "table",
+      "title": "Daemon sets",
+      "description": "Single node, so Desired is 1 everywhere and Ready must equal it.",
+      "datasource": {
+        "type": "datasource",
+        "uid": "${datasource}"
+      },
+      "id": 25,
+      "targets": [
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_desired_number_scheduled)",
+          "legendFormat": "Desired",
+          "format": "table",
+          "instant": true,
+          "refId": "A",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_current_number_scheduled)",
+          "legendFormat": "Scheduled",
+          "format": "table",
+          "instant": true,
+          "refId": "B",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_number_ready)",
+          "legendFormat": "Ready",
+          "format": "table",
+          "instant": true,
+          "refId": "C",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_number_available)",
+          "legendFormat": "Available",
+          "format": "table",
+          "instant": true,
+          "refId": "D",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, daemonset) (kube_daemonset_status_number_misscheduled)",
+          "legendFormat": "Misscheduled",
+          "format": "table",
+          "instant": true,
+          "refId": "E",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "daemonset",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Time 6": true,
+              "Time 7": true,
+              "container": true,
+              "endpoint": true,
+              "instance": true,
+              "job": true,
+              "pod": true,
+              "service": true,
+              "uid": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value #A": "Desired",
+              "Value #B": "Scheduled",
+              "Value #C": "Ready",
+              "Value #D": "Available",
+              "Value #E": "Misscheduled",
+              "daemonset": "DaemonSet",
+              "namespace": "Namespace"
+            },
+            "indexByName": {},
+            "format": {}
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false,
+            "minWidth": 90
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "DaemonSet"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Desired"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Scheduled"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Ready"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Available"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Misscheduled"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "red",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "DaemonSet"
+          }
+        ],
+        "footer": {
+          "show": false,
+          "reducer": [],
+          "countRows": false,
+          "fields": ""
+        },
+        "cellHeight": "sm"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 64
+      }
+    },
+    {
+      "type": "table",
+      "title": "Cron jobs",
+      "description": "A job that has never succeeded has no last-success timestamp, so it drops out of this table - its own service dashboard has the Job history.",
+      "datasource": {
+        "type": "datasource",
+        "uid": "${datasource}"
+      },
+      "id": 26,
+      "targets": [
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "time() - max by (namespace, cronjob) (kube_cronjob_status_last_successful_time)",
+          "legendFormat": "Since last success",
+          "format": "table",
+          "instant": true,
+          "refId": "A",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, cronjob) (kube_cronjob_status_active)",
+          "legendFormat": "Active",
+          "format": "table",
+          "instant": true,
+          "refId": "B",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, cronjob) (kube_cronjob_spec_suspend)",
+          "legendFormat": "Suspended",
+          "format": "table",
+          "instant": true,
+          "refId": "C",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, cronjob) (kube_cronjob_spec_starting_deadline_seconds)",
+          "legendFormat": "Starting deadline",
+          "format": "table",
+          "instant": true,
+          "refId": "D",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "cronjob",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Time 6": true,
+              "container": true,
+              "endpoint": true,
+              "instance": true,
+              "job": true,
+              "pod": true,
+              "service": true,
+              "uid": true,
+              "__name__": true
+            },
+            "renameByName": {
+              "Value #A": "Since last success",
+              "Value #B": "Active",
+              "Value #C": "Suspended",
+              "Value #D": "Starting deadline",
+              "cronjob": "CronJob",
+              "namespace": "Namespace"
+            },
+            "indexByName": {},
+            "format": {}
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false,
+            "minWidth": 90
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CronJob"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Since last success"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 172800
+                    },
+                    {
+                      "color": "red",
+                      "value": 691200
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 160
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Active"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Suspended"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Starting deadline"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "s"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 150
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": false,
+            "displayName": "CronJob"
+          }
+        ],
+        "footer": {
+          "show": false,
+          "reducer": [],
+          "countRows": false,
+          "fields": ""
+        },
+        "cellHeight": "sm"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 64
+      }
+    },
+    {
+      "type": "table",
+      "title": "Pods that are not okay",
+      "description": "Only the exceptions - an empty table means every pod in the cluster is Running and Ready. The CPU and Memory columns are present for these pods even though they are healthy now.",
+      "datasource": {
+        "type": "datasource",
+        "uid": "${datasource}"
+      },
+      "id": 27,
+      "targets": [
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, pod, phase) (kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0)",
+          "legendFormat": "Phase",
+          "format": "table",
+          "instant": true,
+          "refId": "A",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, pod, reason) (kube_pod_container_status_waiting_reason > 0)",
+          "legendFormat": "Waiting reason",
+          "format": "table",
+          "instant": true,
+          "refId": "B",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, pod, reason) (kube_pod_container_status_last_terminated_reason > 0) and on (namespace, pod) ((kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0) or (kube_pod_container_status_waiting_reason > 0) or (kube_pod_container_status_restarts_total > 3))",
+          "legendFormat": "Last terminated",
+          "format": "table",
+          "instant": true,
+          "refId": "C",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "max by (namespace, pod) (kube_pod_container_status_restarts_total) and on (namespace, pod) ((kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0) or (kube_pod_container_status_waiting_reason > 0) or (kube_pod_container_status_restarts_total > 3))",
+          "legendFormat": "Restarts",
+          "format": "table",
+          "instant": true,
+          "refId": "D",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, pod) (rate(container_cpu_usage_seconds_total{job=\"kubelet\",container!=\"\"}[5m])) and on (namespace, pod) ((kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0) or (kube_pod_container_status_waiting_reason > 0) or (kube_pod_container_status_restarts_total > 3))",
+          "legendFormat": "CPU cores",
+          "format": "table",
+          "instant": true,
+          "refId": "E",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "sum by (namespace, pod) (container_memory_working_set_bytes{job=\"kubelet\",container!=\"\"}) and on (namespace, pod) ((kube_pod_status_phase{phase!~\"Running|Succeeded\"} > 0) or (kube_pod_container_status_waiting_reason > 0) or (kube_pod_container_status_restarts_total > 3))",
+          "legendFormat": "Memory",
+          "format": "table",
+          "instant": true,
+          "refId": "F",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        }
+      ],
+      "transformations": [
+        {
+          "id": "joinByField",
+          "options": {
+            "byField": "pod",
+            "mode": "outer"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value #A": true,
+              "Value #B": true,
+              "Value #C": true,
+              "Time 1": true,
+              "Time 2": true,
+              "Time 3": true,
+              "Time 4": true,
+              "Time 5": true,
+              "Time 6": true,
+              "Time 7": true,
+              "Time 8": true,
+              "container": true,
+              "endpoint": true,
+              "instance": true,
+              "job": true,
+              "pod": true,
+              "service": true,
+              "uid": true,
+              "__name__": true,
+              "node": true,
+              "ip": true,
+              "pod_ip": true,
+              "metrics_path": true,
+              "prometheus": true,
+              "prometheus_cr_name": true,
+              "service_name": true,
+              "node_name": true
+            },
+            "renameByName": {
+              "phase": "Phase",
+              "reason": "Last terminated",
+              "Value #D": "Restarts",
+              "Value #E": "CPU cores",
+              "Value #F": "Memory",
+              "pod": "Pod",
+              "namespace": "Namespace"
+            },
+            "indexByName": {},
+            "format": {}
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "filterable": false,
+            "inspect": false,
+            "minWidth": 90
+          },
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Pod"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "none"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
+              },
+              {
+                "id": "custom.filterable",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Restarts"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 0
+              },
+              {
+                "id": "thresholds",
+                "value": {
+                  "mode": "absolute",
+                  "steps": [
+                    {
+                      "color": "green",
+                      "value": null
+                    },
+                    {
+                      "color": "orange",
+                      "value": 1
+                    },
+                    {
+                      "color": "red",
+                      "value": 10
+                    }
+                  ]
+                }
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "color-background",
+                  "mode": "basic"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "CPU cores"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "short"
+              },
+              {
+                "id": "decimals",
+                "value": 2
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Memory"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "bytes"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": {
+                  "type": "auto"
+                }
+              },
+              {
+                "id": "custom.align",
+                "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "sortBy": [
+          {
+            "desc": true,
+            "displayName": "Restarts"
+          }
+        ],
+        "footer": {
+          "show": false,
+          "reducer": [],
+          "countRows": false,
+          "fields": ""
+        },
+        "cellHeight": "sm"
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 0,
+        "y": 72
+      }
+    },
+    {
+      "collapsed": false,
+      "datasource": {
+        "type": "datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 83
+      },
+      "id": 5,
       "panels": [],
       "title": "Websites behind the gateway",
       "type": "row"
@@ -5131,7 +5148,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 28,
+      "id": 29,
       "targets": [
         {
           "datasource": {
@@ -5187,7 +5204,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 83
+        "y": 84
       }
     },
     {
@@ -5198,7 +5215,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 29,
+      "id": 30,
       "targets": [
         {
           "datasource": {
@@ -5254,7 +5271,7 @@
         "h": 4,
         "w": 4,
         "x": 4,
-        "y": 83
+        "y": 84
       }
     },
     {
@@ -5265,7 +5282,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 30,
+      "id": 31,
       "targets": [
         {
           "datasource": {
@@ -5321,7 +5338,7 @@
         "h": 4,
         "w": 4,
         "x": 8,
-        "y": 83
+        "y": 84
       }
     },
     {
@@ -5332,7 +5349,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 31,
+      "id": 32,
       "targets": [
         {
           "datasource": {
@@ -5388,7 +5405,7 @@
         "h": 4,
         "w": 4,
         "x": 12,
-        "y": 83
+        "y": 84
       }
     },
     {
@@ -5399,7 +5416,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 32,
+      "id": 33,
       "targets": [
         {
           "datasource": {
@@ -5455,7 +5472,7 @@
         "h": 4,
         "w": 4,
         "x": 16,
-        "y": 83
+        "y": 84
       }
     },
     {
@@ -5466,7 +5483,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 33,
+      "id": 34,
       "targets": [
         {
           "datasource": {
@@ -5522,19 +5539,33 @@
         "h": 4,
         "w": 4,
         "x": 20,
-        "y": 83
+        "y": 84
       }
     },
     {
       "type": "table",
       "title": "Every website",
-      "description": "One row per HTTPRoute, shown as namespace/name. Latency and status shares are measured by Envoy after the request reaches a backend, so they exclude TLS and client time. A route that is idle reads 0 for every share and blank for the percentiles - that is no traffic, not a broken service.",
+      "description": "One row per HTTPRoute (namespace/name) with a link to the site it serves. Latency and status shares are measured by Envoy after the request reaches a backend, so they exclude TLS and client time. A route that is idle reads 0 for every share and blank for the percentiles - that is no traffic, not a broken service. A route bound to more than one hostname links to the first of them; Gateway Inventory lists every hostname of every route.",
       "datasource": {
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 34,
+      "id": 35,
       "targets": [
+        {
+          "datasource": {
+            "type": "datasource",
+            "uid": "${datasource}"
+          },
+          "expr": "label_join(gatewayapi_httproute_hostname_info, \"route\", \"/\", \"namespace\", \"name\")",
+          "legendFormat": "Website",
+          "format": "table",
+          "instant": true,
+          "refId": "A",
+          "interval": "1m",
+          "exemplar": false,
+          "hide": false
+        },
         {
           "datasource": {
             "type": "datasource",
@@ -5544,7 +5575,7 @@
           "legendFormat": "req/s",
           "format": "table",
           "instant": true,
-          "refId": "A",
+          "refId": "B",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5558,7 +5589,7 @@
           "legendFormat": "Requests in window",
           "format": "table",
           "instant": true,
-          "refId": "B",
+          "refId": "C",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5572,7 +5603,7 @@
           "legendFormat": "p50",
           "format": "table",
           "instant": true,
-          "refId": "C",
+          "refId": "D",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5586,7 +5617,7 @@
           "legendFormat": "p95",
           "format": "table",
           "instant": true,
-          "refId": "D",
+          "refId": "E",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5600,7 +5631,7 @@
           "legendFormat": "p99",
           "format": "table",
           "instant": true,
-          "refId": "E",
+          "refId": "F",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5614,7 +5645,7 @@
           "legendFormat": "2xx share",
           "format": "table",
           "instant": true,
-          "refId": "F",
+          "refId": "G",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5628,7 +5659,7 @@
           "legendFormat": "3xx share",
           "format": "table",
           "instant": true,
-          "refId": "G",
+          "refId": "H",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5642,7 +5673,7 @@
           "legendFormat": "4xx share",
           "format": "table",
           "instant": true,
-          "refId": "H",
+          "refId": "I",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5656,7 +5687,7 @@
           "legendFormat": "5xx share",
           "format": "table",
           "instant": true,
-          "refId": "I",
+          "refId": "J",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5670,7 +5701,7 @@
           "legendFormat": "Healthy backends",
           "format": "table",
           "instant": true,
-          "refId": "J",
+          "refId": "K",
           "interval": "1m",
           "exemplar": false,
           "hide": false
@@ -5689,6 +5720,7 @@
           "options": {
             "excludeByName": {
               "Time": true,
+              "Value #A": true,
               "Time 1": true,
               "Time 2": true,
               "Time 3": true,
@@ -5701,6 +5733,7 @@
               "Time 10": true,
               "Time 11": true,
               "Time 12": true,
+              "Time 13": true,
               "envoy_cluster_name": true,
               "namespace": true,
               "name": true,
@@ -5712,22 +5745,29 @@
               "pod": true,
               "service": true,
               "gateway": true,
-              "host": true
+              "host": true,
+              "customresource_group": true,
+              "customresource_kind": true,
+              "customresource_version": true
             },
             "renameByName": {
-              "Value #A": "req/s",
-              "Value #B": "Requests in window",
-              "Value #C": "p50",
-              "Value #D": "p95",
-              "Value #E": "p99",
-              "Value #F": "2xx share",
-              "Value #G": "3xx share",
-              "Value #H": "4xx share",
-              "Value #I": "5xx share",
-              "Value #J": "Healthy backends",
+              "hostname": "Website",
+              "Value #B": "req/s",
+              "Value #C": "Requests in window",
+              "Value #D": "p50",
+              "Value #E": "p95",
+              "Value #F": "p99",
+              "Value #G": "2xx share",
+              "Value #H": "3xx share",
+              "Value #I": "4xx share",
+              "Value #J": "5xx share",
+              "Value #K": "Healthy backends",
               "route": "HTTPRoute"
             },
-            "indexByName": {},
+            "indexByName": {
+              "route": 0,
+              "hostname": 1
+            },
             "format": {}
           }
         }
@@ -5780,6 +5820,28 @@
           {
             "matcher": {
               "id": "byName",
+              "options": "Website"
+            },
+            "properties": [
+              {
+                "id": "custom.width",
+                "value": 215
+              },
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "title": "Open this website",
+                    "url": "https://${__value.raw}",
+                    "targetBlank": true
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
               "options": "req/s"
             },
             "properties": [
@@ -5792,10 +5854,6 @@
                 "value": 2
               },
               {
-                "id": "custom.width",
-                "value": 90
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -5804,6 +5862,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 90
               }
             ]
           },
@@ -5822,10 +5884,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 170
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -5834,6 +5892,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 170
               }
             ]
           },
@@ -5852,10 +5914,6 @@
                 "value": 2
               },
               {
-                "id": "custom.width",
-                "value": 80
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -5864,6 +5922,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -5880,10 +5942,6 @@
               {
                 "id": "decimals",
                 "value": 2
-              },
-              {
-                "id": "custom.width",
-                "value": 80
               },
               {
                 "id": "thresholds",
@@ -5915,6 +5973,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -5931,10 +5993,6 @@
               {
                 "id": "decimals",
                 "value": 2
-              },
-              {
-                "id": "custom.width",
-                "value": 80
               },
               {
                 "id": "thresholds",
@@ -5966,6 +6024,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -5984,10 +6046,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -5996,6 +6054,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -6014,10 +6076,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -6026,6 +6084,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -6042,10 +6104,6 @@
               {
                 "id": "decimals",
                 "value": 1
-              },
-              {
-                "id": "custom.width",
-                "value": 110
               },
               {
                 "id": "thresholds",
@@ -6077,6 +6135,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -6093,10 +6155,6 @@
               {
                 "id": "decimals",
                 "value": 1
-              },
-              {
-                "id": "custom.width",
-                "value": 110
               },
               {
                 "id": "thresholds",
@@ -6128,6 +6186,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -6144,10 +6206,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 150
               },
               {
                 "id": "thresholds",
@@ -6179,6 +6237,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 150
               }
             ]
           }
@@ -6204,7 +6266,7 @@
         "h": 13,
         "w": 24,
         "x": 0,
-        "y": 87
+        "y": 88
       }
     },
     {
@@ -6215,7 +6277,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 35,
+      "id": 36,
       "targets": [
         {
           "datasource": {
@@ -6300,7 +6362,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 100
+        "y": 101
       }
     },
     {
@@ -6311,7 +6373,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 36,
+      "id": 37,
       "targets": [
         {
           "datasource": {
@@ -6413,7 +6475,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 100
+        "y": 101
       }
     },
     {
@@ -6426,9 +6488,9 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 108
+        "y": 109
       },
-      "id": 5,
+      "id": 6,
       "panels": [],
       "title": "Storage",
       "type": "row"
@@ -6441,7 +6503,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 38,
+      "id": 39,
       "targets": [
         {
           "datasource": {
@@ -6640,10 +6702,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -6652,6 +6710,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
               }
             ]
           },
@@ -6670,10 +6732,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -6682,6 +6740,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -6700,10 +6762,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
@@ -6733,6 +6791,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -6751,10 +6813,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 120
-              },
-              {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
@@ -6784,6 +6842,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
               }
             ]
           },
@@ -6800,10 +6862,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 80
               },
               {
                 "id": "thresholds",
@@ -6835,6 +6893,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           }
@@ -6860,7 +6922,7 @@
         "h": 11,
         "w": 12,
         "x": 0,
-        "y": 109
+        "y": 110
       }
     },
     {
@@ -6871,7 +6933,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 39,
+      "id": 40,
       "targets": [
         {
           "datasource": {
@@ -7032,10 +7094,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -7044,6 +7102,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
               }
             ]
           },
@@ -7062,10 +7124,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -7074,6 +7132,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
               }
             ]
           },
@@ -7092,10 +7154,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
@@ -7125,6 +7183,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -7143,10 +7205,6 @@
                 "value": 1
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
@@ -7176,6 +7234,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           }
@@ -7201,7 +7263,7 @@
         "h": 11,
         "w": 12,
         "x": 12,
-        "y": 109
+        "y": 110
       }
     },
     {
@@ -7214,9 +7276,9 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 120
+        "y": 121
       },
-      "id": 6,
+      "id": 7,
       "panels": [],
       "title": "Certificates and scraping",
       "type": "row"
@@ -7229,7 +7291,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 41,
+      "id": 42,
       "targets": [
         {
           "datasource": {
@@ -7379,10 +7441,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
                 "id": "thresholds",
                 "value": {
                   "mode": "absolute",
@@ -7412,6 +7470,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
               }
             ]
           },
@@ -7426,8 +7488,8 @@
                 "value": "dateTimeFromNow"
               },
               {
-                "id": "custom.width",
-                "value": 200
+                "id": "decimals",
+                "value": null
               },
               {
                 "id": "custom.cellOptions",
@@ -7438,6 +7500,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 200
               }
             ]
           },
@@ -7454,10 +7520,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 80
               },
               {
                 "id": "thresholds",
@@ -7489,6 +7551,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           }
@@ -7514,7 +7580,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 121
+        "y": 122
       }
     },
     {
@@ -7525,7 +7591,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 42,
+      "id": 43,
       "targets": [
         {
           "datasource": {
@@ -7715,10 +7781,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 80
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -7727,6 +7789,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 80
               }
             ]
           },
@@ -7745,10 +7811,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 70
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -7757,6 +7819,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 70
               }
             ]
           },
@@ -7773,10 +7839,6 @@
               {
                 "id": "decimals",
                 "value": 0
-              },
-              {
-                "id": "custom.width",
-                "value": 100
               },
               {
                 "id": "thresholds",
@@ -7812,6 +7874,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
               }
             ]
           },
@@ -7830,10 +7896,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 100
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -7842,6 +7904,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 100
               }
             ]
           },
@@ -7860,10 +7926,6 @@
                 "value": 0
               },
               {
-                "id": "custom.width",
-                "value": 110
-              },
-              {
                 "id": "custom.cellOptions",
                 "value": {
                   "type": "auto"
@@ -7872,6 +7934,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 110
               }
             ]
           },
@@ -7888,10 +7954,6 @@
               {
                 "id": "decimals",
                 "value": 3
-              },
-              {
-                "id": "custom.width",
-                "value": 120
               },
               {
                 "id": "thresholds",
@@ -7923,6 +7985,10 @@
               {
                 "id": "custom.align",
                 "value": "auto"
+              },
+              {
+                "id": "custom.width",
+                "value": 120
               }
             ]
           }
@@ -7952,7 +8018,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 121
+        "y": 122
       }
     },
     {
@@ -7965,9 +8031,9 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 129
+        "y": 130
       },
-      "id": 7,
+      "id": 8,
       "panels": [],
       "title": "Node, control plane and the monitoring stack",
       "type": "row"
@@ -7980,7 +8046,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 44,
+      "id": 45,
       "targets": [
         {
           "datasource": {
@@ -8044,7 +8110,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 130
+        "y": 131
       }
     },
     {
@@ -8055,7 +8121,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 45,
+      "id": 46,
       "targets": [
         {
           "datasource": {
@@ -8119,7 +8185,7 @@
         "h": 4,
         "w": 4,
         "x": 4,
-        "y": 130
+        "y": 131
       }
     },
     {
@@ -8130,7 +8196,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 46,
+      "id": 47,
       "targets": [
         {
           "datasource": {
@@ -8194,7 +8260,7 @@
         "h": 4,
         "w": 4,
         "x": 8,
-        "y": 130
+        "y": 131
       }
     },
     {
@@ -8205,7 +8271,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 47,
+      "id": 48,
       "targets": [
         {
           "datasource": {
@@ -8261,7 +8327,7 @@
         "h": 4,
         "w": 4,
         "x": 12,
-        "y": 130
+        "y": 131
       }
     },
     {
@@ -8272,7 +8338,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 48,
+      "id": 49,
       "targets": [
         {
           "datasource": {
@@ -8336,7 +8402,7 @@
         "h": 4,
         "w": 4,
         "x": 16,
-        "y": 130
+        "y": 131
       }
     },
     {
@@ -8347,7 +8413,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 49,
+      "id": 50,
       "targets": [
         {
           "datasource": {
@@ -8403,7 +8469,7 @@
         "h": 4,
         "w": 4,
         "x": 20,
-        "y": 130
+        "y": 131
       }
     },
     {
@@ -8414,7 +8480,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 50,
+      "id": 51,
       "targets": [
         {
           "datasource": {
@@ -8470,7 +8536,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 134
+        "y": 135
       }
     },
     {
@@ -8481,7 +8547,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 51,
+      "id": 52,
       "targets": [
         {
           "datasource": {
@@ -8545,7 +8611,7 @@
         "h": 4,
         "w": 4,
         "x": 4,
-        "y": 134
+        "y": 135
       }
     },
     {
@@ -8556,7 +8622,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 52,
+      "id": 53,
       "targets": [
         {
           "datasource": {
@@ -8612,7 +8678,7 @@
         "h": 4,
         "w": 4,
         "x": 8,
-        "y": 134
+        "y": 135
       }
     },
     {
@@ -8623,7 +8689,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 53,
+      "id": 54,
       "targets": [
         {
           "datasource": {
@@ -8679,7 +8745,7 @@
         "h": 4,
         "w": 4,
         "x": 12,
-        "y": 134
+        "y": 135
       }
     },
     {
@@ -8690,7 +8756,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 54,
+      "id": 55,
       "targets": [
         {
           "datasource": {
@@ -8754,7 +8820,7 @@
         "h": 4,
         "w": 4,
         "x": 16,
-        "y": 134
+        "y": 135
       }
     },
     {
@@ -8765,7 +8831,7 @@
         "type": "datasource",
         "uid": "${datasource}"
       },
-      "id": 55,
+      "id": 56,
       "targets": [
         {
           "datasource": {
@@ -8829,7 +8895,7 @@
         "h": 4,
         "w": 4,
         "x": 20,
-        "y": 134
+        "y": 135
       }
     }
   ],

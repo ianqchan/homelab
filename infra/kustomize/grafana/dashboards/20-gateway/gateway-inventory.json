@@ -178,8 +178,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 6
+    "x": 4,
+    "y": 1
    }
   },
   {
@@ -245,8 +245,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 11
+    "x": 8,
+    "y": 1
    }
   },
   {
@@ -312,8 +312,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 16
+    "x": 12,
+    "y": 1
    }
   },
   {
@@ -379,8 +379,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 21
+    "x": 16,
+    "y": 1
    }
   },
   {
@@ -446,14 +446,14 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 26
+    "x": 20,
+    "y": 1
    }
   },
   {
    "type": "table",
-   "title": "HTTPRoutes and their namespace",
-   "description": "From kube-state-metrics customResourceState. To read the hostname for any row, run `kubectl -n <namespace> get httproute <name> -o jsonpath=\"{.spec.hostnames}\"` - hostnames are not exported as a metric because kube-state-metrics CRState resolves array elements for numeric metrics, not for string labels.",
+   "title": "HTTPRoutes, the hostnames they serve",
+   "description": "Both columns come from the HTTPRoute objects through kube-state-metrics customResourceState: gatewayapi_httproute_info for the object and gatewayapi_httproute_hostname_info for each entry of .spec.hostnames (each.info.path walks the list; see infra/kustomize/kube-prometheus-stack/values.yaml). The Website column links straight to the site, one row per hostname. A route with no hostname is a mesh-internal route - reachable through the gateway only by path, not by host.",
    "datasource": {
     "type": "datasource",
     "uid": "${datasource}"
@@ -465,17 +465,77 @@
       "type": "datasource",
       "uid": "${datasource}"
      },
-     "expr": "gatewayapi_httproute_info",
-     "legendFormat": "route",
-     "format": "time_series",
-     "instant": false,
-     "refId": null,
+     "expr": "label_replace(label_join(gatewayapi_httproute_info, \"route\", \"/\", \"namespace\", \"name\"), \"obj\", \"$1\", \"namespace\", \"(.*)\")",
+     "legendFormat": "Namespace",
+     "format": "table",
+     "instant": true,
+     "refId": "A",
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "label_join(gatewayapi_httproute_hostname_info, \"route\", \"/\", \"namespace\", \"name\")",
+     "legendFormat": "Website",
+     "format": "table",
+     "instant": true,
+     "refId": "B",
      "interval": "1m",
      "exemplar": false,
      "hide": false
     }
    ],
-   "transformations": [],
+   "transformations": [
+    {
+     "id": "joinByField",
+     "options": {
+      "byField": "route",
+      "mode": "outerTabular"
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "Value #A": true,
+       "Value #B": true,
+       "Time 1": true,
+       "Time 2": true,
+       "Time 3": true,
+       "Time 4": true,
+       "namespace": true,
+       "name": true,
+       "le": true,
+       "container": true,
+       "endpoint": true,
+       "instance": true,
+       "job": true,
+       "pod": true,
+       "service": true,
+       "__name__": true,
+       "customresource_group": true,
+       "customresource_kind": true,
+       "customresource_version": true
+      },
+      "renameByName": {
+       "obj": "Namespace",
+       "hostname": "Website",
+       "route": "HTTPRoute (namespace/name)"
+      },
+      "indexByName": {
+       "route": 0,
+       "obj": 1,
+       "hostname": 2
+      },
+      "format": {}
+     }
+    }
+   ],
    "fieldConfig": {
     "defaults": {
      "custom": {
@@ -500,23 +560,72 @@
       ]
      }
     },
-    "overrides": []
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "HTTPRoute (namespace/name)"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "none"
+       },
+       {
+        "id": "custom.width",
+        "value": 170
+       },
+       {
+        "id": "custom.filterable",
+        "value": true
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Website"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 240
+       },
+       {
+        "id": "links",
+        "value": [
+         {
+          "title": "Open this website",
+          "url": "https://${__value.raw}",
+          "targetBlank": true
+         }
+        ]
+       }
+      ]
+     }
+    ]
    },
    "options": {
     "showHeader": true,
-    "sortBy": [],
+    "sortBy": [
+     {
+      "desc": false,
+      "displayName": "HTTPRoute (namespace/name)"
+     }
+    ],
     "footer": {
      "show": false,
      "reducer": [],
      "countRows": false,
      "fields": ""
-    }
+    },
+    "cellHeight": "sm"
    },
    "gridPos": {
-    "h": 12,
-    "w": 12,
+    "h": 10,
+    "w": 24,
     "x": 0,
-    "y": 31
+    "y": 6
    }
   },
   {
@@ -599,7 +708,7 @@
     "h": 6,
     "w": 12,
     "x": 0,
-    "y": 43
+    "y": 16
    }
   },
   {
@@ -667,8 +776,8 @@
    "gridPos": {
     "h": 6,
     "w": 12,
-    "x": 0,
-    "y": 49
+    "x": 12,
+    "y": 16
    }
   },
   {
@@ -681,7 +790,7 @@
     "h": 1,
     "w": 24,
     "x": 0,
-    "y": 55
+    "y": 22
    },
    "id": 3,
    "panels": [],
@@ -781,7 +890,7 @@
     "h": 8,
     "w": 12,
     "x": 0,
-    "y": 56
+    "y": 23
    }
   },
   {
@@ -876,8 +985,8 @@
    "gridPos": {
     "h": 8,
     "w": 12,
-    "x": 0,
-    "y": 64
+    "x": 12,
+    "y": 23
    }
   },
   {
@@ -890,7 +999,7 @@
     "h": 1,
     "w": 24,
     "x": 0,
-    "y": 72
+    "y": 31
    },
    "id": 4,
    "panels": [],
@@ -1007,7 +1116,7 @@
     "h": 8,
     "w": 12,
     "x": 0,
-    "y": 73
+    "y": 32
    }
   },
   {
@@ -1116,8 +1225,8 @@
    "gridPos": {
     "h": 8,
     "w": 12,
-    "x": 0,
-    "y": 81
+    "x": 12,
+    "y": 32
    }
   },
   {
@@ -1184,7 +1293,7 @@
     "h": 5,
     "w": 6,
     "x": 0,
-    "y": 89
+    "y": 40
    }
   },
   {
@@ -1258,8 +1367,8 @@
    "gridPos": {
     "h": 5,
     "w": 6,
-    "x": 0,
-    "y": 94
+    "x": 6,
+    "y": 40
    }
   }
  ],

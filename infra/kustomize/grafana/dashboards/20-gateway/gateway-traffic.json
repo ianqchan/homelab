@@ -48,7 +48,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 7,
+   "id": 3,
    "targets": [
     {
      "datasource": {
@@ -115,7 +115,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 8,
+   "id": 4,
    "targets": [
     {
      "datasource": {
@@ -170,8 +170,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 6
+    "x": 4,
+    "y": 1
    }
   },
   {
@@ -182,7 +182,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 9,
+   "id": 5,
    "targets": [
     {
      "datasource": {
@@ -245,8 +245,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 11
+    "x": 8,
+    "y": 1
    }
   },
   {
@@ -257,7 +257,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 10,
+   "id": 6,
    "targets": [
     {
      "datasource": {
@@ -320,8 +320,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 16
+    "x": 12,
+    "y": 1
    }
   },
   {
@@ -332,7 +332,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 11,
+   "id": 7,
    "targets": [
     {
      "datasource": {
@@ -399,8 +399,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 21
+    "x": 16,
+    "y": 1
    }
   },
   {
@@ -411,7 +411,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 12,
+   "id": 8,
    "targets": [
     {
      "datasource": {
@@ -466,8 +466,8 @@
    "gridPos": {
     "h": 5,
     "w": 4,
-    "x": 0,
-    "y": 26
+    "x": 20,
+    "y": 1
    }
   },
   {
@@ -480,12 +480,515 @@
     "h": 1,
     "w": 24,
     "x": 0,
-    "y": 31
+    "y": 6
    },
    "id": 3,
    "panels": [],
    "title": "Per website",
    "type": "row"
+  },
+  {
+   "type": "table",
+   "title": "Every website behind the gateway",
+   "description": "The Website column is the HTTPRoute's own .spec.hostnames, so it links to the site rather than to a metric. Rows are keyed namespace/name. A route with more than one hostname links to the first of them - Gateway Inventory lists them all. A route with no traffic in the range keeps its row and blanks the numbers - that is an idle site, not a broken one.",
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "id": 10,
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "label_join(gatewayapi_httproute_hostname_info, \"route\", \"/\", \"namespace\", \"name\")",
+     "legendFormat": "Website",
+     "format": "table",
+     "instant": true,
+     "refId": "A",
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (route) (label_replace(rate(envoy_cluster_upstream_rq_total{envoy_cluster_name=~\"httproute/.+\"}[$__rate_interval]), \"route\", \"$1/$2\", \"envoy_cluster_name\", \"httproute/([^/]+)/([^/]+)/.*\"))",
+     "legendFormat": "req/s",
+     "format": "table",
+     "instant": true,
+     "refId": "B",
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (route) (label_replace(increase(envoy_cluster_upstream_rq_total{envoy_cluster_name=~\"httproute/.+\"}[1h]), \"route\", \"$1/$2\", \"envoy_cluster_name\", \"httproute/([^/]+)/([^/]+)/.*\"))",
+     "legendFormat": "Requests (1h)",
+     "format": "table",
+     "instant": true,
+     "refId": "C",
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "histogram_quantile(0.50, sum by (le, route) (label_replace(rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/.+\"}[5m]), \"route\", \"$1/$2\", \"envoy_cluster_name\", \"httproute/([^/]+)/([^/]+)/.*\")))",
+     "legendFormat": "p50",
+     "format": "table",
+     "instant": true,
+     "refId": "D",
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "histogram_quantile(0.95, sum by (le, route) (label_replace(rate(envoy_cluster_upstream_rq_time_bucket{envoy_cluster_name=~\"httproute/.+\"}[5m]), \"route\", \"$1/$2\", \"envoy_cluster_name\", \"httproute/([^/]+)/([^/]+)/.*\")))",
+     "legendFormat": "p95",
+     "format": "table",
+     "instant": true,
+     "refId": "E",
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "sum by (route) (label_replace(rate(envoy_cluster_upstream_rq_xx{envoy_cluster_name=~\"httproute/.+\",envoy_response_code_class=\"5\"}[5m]), \"route\", \"$1/$2\", \"envoy_cluster_name\", \"httproute/([^/]+)/([^/]+)/.*\")) / clamp_min(sum by (route) (label_replace(rate(envoy_cluster_upstream_rq_total{envoy_cluster_name=~\"httproute/.+\"}[5m]), \"route\", \"$1/$2\", \"envoy_cluster_name\", \"httproute/([^/]+)/([^/]+)/.*\")), 0.001)",
+     "legendFormat": "5xx share",
+     "format": "table",
+     "instant": true,
+     "refId": "F",
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    },
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "expr": "max by (route) (label_replace(envoy_cluster_membership_healthy{envoy_cluster_name=~\"httproute/.+\"}, \"route\", \"$1/$2\", \"envoy_cluster_name\", \"httproute/([^/]+)/([^/]+)/.*\"))",
+     "legendFormat": "Healthy backends",
+     "format": "table",
+     "instant": true,
+     "refId": "G",
+     "interval": "1m",
+     "exemplar": false,
+     "hide": false
+    }
+   ],
+   "transformations": [
+    {
+     "id": "joinByField",
+     "options": {
+      "byField": "route",
+      "mode": "outer"
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "Time": true,
+       "Value #A": true,
+       "Time 1": true,
+       "Time 2": true,
+       "Time 3": true,
+       "Time 4": true,
+       "Time 5": true,
+       "Time 6": true,
+       "Time 7": true,
+       "Time 8": true,
+       "Time 9": true,
+       "envoy_cluster_name": true,
+       "namespace": true,
+       "name": true,
+       "le": true,
+       "envoy_response_code_class": true,
+       "envoy_cluster_id": true,
+       "envoy_cluster_version": true,
+       "container": true,
+       "endpoint": true,
+       "instance": true,
+       "job": true,
+       "pod": true,
+       "service": true,
+       "__name__": true,
+       "customresource_group": true,
+       "customresource_kind": true,
+       "customresource_version": true
+      },
+      "renameByName": {
+       "hostname": "Website",
+       "Value #B": "req/s",
+       "Value #C": "Requests (1h)",
+       "Value #D": "p50",
+       "Value #E": "p95",
+       "Value #F": "5xx share",
+       "Value #G": "Healthy backends",
+       "route": "HTTPRoute (namespace/name)"
+      },
+      "indexByName": {
+       "route": 0,
+       "hostname": 1
+      },
+      "format": {}
+     }
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      },
+      "filterable": false,
+      "inspect": false,
+      "minWidth": 90
+     },
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "HTTPRoute (namespace/name)"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "none"
+       },
+       {
+        "id": "custom.width",
+        "value": 170
+       },
+       {
+        "id": "custom.filterable",
+        "value": true
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Website"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 215
+       },
+       {
+        "id": "links",
+        "value": [
+         {
+          "title": "Open this website",
+          "url": "https://${__value.raw}",
+          "targetBlank": true
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "req/s"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "reqps"
+       },
+       {
+        "id": "decimals",
+        "value": 2
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "auto"
+        }
+       },
+       {
+        "id": "custom.align",
+        "value": "auto"
+       },
+       {
+        "id": "custom.width",
+        "value": 90
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Requests (1h)"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "short"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "auto"
+        }
+       },
+       {
+        "id": "custom.align",
+        "value": "auto"
+       },
+       {
+        "id": "custom.width",
+        "value": 140
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "p50"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "s"
+       },
+       {
+        "id": "decimals",
+        "value": 2
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "auto"
+        }
+       },
+       {
+        "id": "custom.align",
+        "value": "auto"
+       },
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "p95"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "s"
+       },
+       {
+        "id": "decimals",
+        "value": 2
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "green",
+           "value": null
+          },
+          {
+           "color": "orange",
+           "value": 1
+          },
+          {
+           "color": "red",
+           "value": 3
+          }
+         ]
+        }
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "custom.align",
+        "value": "auto"
+       },
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "5xx share"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "percentunit"
+       },
+       {
+        "id": "decimals",
+        "value": 2
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "green",
+           "value": null
+          },
+          {
+           "color": "orange",
+           "value": 0.005
+          },
+          {
+           "color": "red",
+           "value": 0.02
+          }
+         ]
+        }
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "custom.align",
+        "value": "auto"
+       },
+       {
+        "id": "custom.width",
+        "value": 110
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Healthy backends"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "short"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "green",
+           "value": null
+          },
+          {
+           "color": "red",
+           "value": null
+          },
+          {
+           "color": "green",
+           "value": 1
+          }
+         ]
+        }
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-background",
+         "mode": "basic"
+        }
+       },
+       {
+        "id": "custom.align",
+        "value": "auto"
+       },
+       {
+        "id": "custom.width",
+        "value": 150
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "sortBy": [
+     {
+      "desc": true,
+      "displayName": "Requests (1h)"
+     }
+    ],
+    "footer": {
+     "show": false,
+     "reducer": [],
+     "countRows": false,
+     "fields": ""
+    },
+    "cellHeight": "sm"
+   },
+   "gridPos": {
+    "h": 11,
+    "w": 24,
+    "x": 0,
+    "y": 7
+   }
   },
   {
    "type": "timeseries",
@@ -495,7 +998,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 14,
+   "id": 11,
    "targets": [
     {
      "datasource": {
@@ -580,7 +1083,7 @@
     "h": 10,
     "w": 12,
     "x": 0,
-    "y": 32
+    "y": 18
    }
   },
   {
@@ -591,7 +1094,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 15,
+   "id": 12,
    "targets": [
     {
      "datasource": {
@@ -675,8 +1178,8 @@
    "gridPos": {
     "h": 10,
     "w": 12,
-    "x": 0,
-    "y": 42
+    "x": 12,
+    "y": 18
    }
   },
   {
@@ -687,7 +1190,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 16,
+   "id": 13,
    "targets": [
     {
      "datasource": {
@@ -772,7 +1275,7 @@
     "h": 9,
     "w": 12,
     "x": 0,
-    "y": 52
+    "y": 28
    }
   },
   {
@@ -783,7 +1286,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 17,
+   "id": 14,
    "targets": [
     {
      "datasource": {
@@ -895,8 +1398,8 @@
    "gridPos": {
     "h": 9,
     "w": 12,
-    "x": 0,
-    "y": 61
+    "x": 12,
+    "y": 28
    }
   },
   {
@@ -907,7 +1410,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 18,
+   "id": 15,
    "targets": [
     {
      "datasource": {
@@ -992,7 +1495,7 @@
     "h": 10,
     "w": 24,
     "x": 0,
-    "y": 70
+    "y": 37
    }
   },
   {
@@ -1005,7 +1508,7 @@
     "h": 1,
     "w": 24,
     "x": 0,
-    "y": 80
+    "y": 47
    },
    "id": 4,
    "panels": [],
@@ -1020,7 +1523,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 20,
+   "id": 17,
    "targets": [
     {
      "datasource": {
@@ -1105,7 +1608,7 @@
     "h": 9,
     "w": 12,
     "x": 0,
-    "y": 81
+    "y": 48
    }
   },
   {
@@ -1116,7 +1619,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 21,
+   "id": 18,
    "targets": [
     {
      "datasource": {
@@ -1200,8 +1703,8 @@
    "gridPos": {
     "h": 9,
     "w": 12,
-    "x": 0,
-    "y": 90
+    "x": 12,
+    "y": 48
    }
   },
   {
@@ -1212,7 +1715,7 @@
     "type": "datasource",
     "uid": "${datasource}"
    },
-   "id": 22,
+   "id": 19,
    "targets": [
     {
      "datasource": {
@@ -1325,7 +1828,7 @@
     "h": 9,
     "w": 24,
     "x": 0,
-    "y": 99
+    "y": 57
    }
   }
  ],
