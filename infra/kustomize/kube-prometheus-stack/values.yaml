@@ -119,6 +119,12 @@ kube-state-metrics:
               version: v1
               kind: HTTPRoute
             metricNamePrefix: gatewayapi_httproute
+            # Resource-level: applied to every metric of this resource, resolved
+            # against the whole object. Needed by hostname_info, whose metric-level
+            # labels resolve against one list element instead.
+            labelsFromPath:
+              name: [metadata, name]
+              namespace: [metadata, namespace]
             metrics:
               - name: info
                 each:
@@ -127,6 +133,32 @@ kube-state-metrics:
                     labelsFromPath:
                       name: [metadata, name]
                       namespace: [metadata, namespace]
+              # gatewayapi_httproute_hostname_info{hostname,name,namespace} = 1,
+              # one series per entry of .spec.hostnames. This is the only place
+              # HTTPRoute hostnames reach Prometheus: Envoy exports no vhost or
+              # per-hostname metric (every __name__ value was checked - there is no
+              # envoy_vhost_* family), and route names do not derive from hosts
+              # (plane serves mgmt.62a.quanianitis.com, firefly serves finance...).
+              # Without it no dashboard can link a route to the site it serves.
+              #
+              # `path` goes INSIDE info:, not beside `type`: MetricMeta (which holds
+              # Path and LabelsFromPath) is embedded in MetricInfo, so each.info.path
+              # is what compiledInfo.Path() returns and what scrapeValuesFor resolves.
+              # A `path` written next to `type` parses into nothing - the generator
+              # then walks the top-level keys of the object and emits one series per
+              # key, which is how "hostname=HTTPRoute" and a hostname containing the
+              # entire printed object happen to look.
+              # With the path inside, each element of the string list is the value and
+              # the empty labelsFromPath path means "the element itself" (compilePath
+              # returns a nil path for zero segments, valuePath.Get hands the item back
+              # unchanged and addPathLabels formats it with %v).
+              - name: hostname_info
+                each:
+                  type: Info
+                  info:
+                    path: [spec, hostnames]
+                    labelsFromPath:
+                      hostname: []
           - groupVersionKind:
               group: gateway.networking.k8s.io
               version: v1
