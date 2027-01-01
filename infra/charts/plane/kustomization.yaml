@@ -28,6 +28,31 @@ patches:
   - path: patch-storage.yaml
     target:
       kind: StatefulSet
+  # The chart exposes no resources knob for its stateful components.
+  - path: patch-pgdb-resources.yaml
+    target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: plane-pgdb-wl
+  - path: patch-rabbitmq-resources.yaml
+    target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: plane-rabbitmq-wl
+  - path: patch-redis-resources.yaml
+    target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: plane-redis-wl
+  - path: patch-minio-resources.yaml
+    target:
+      group: apps
+      version: v1
+      kind: StatefulSet
+      name: plane-minio-wl
   # Cap the Celery prefork count; the chart exposes no concurrency knob and
   # Plane's app does not read CELERY_WORKER_CONCURRENCY. See the file for why
   # this overrides `command` instead of passing an env var.

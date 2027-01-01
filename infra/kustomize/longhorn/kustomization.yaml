@@ -11,3 +11,26 @@ helmCharts:
     namespace: longhorn-system
     includeCRDs: true
     valuesFile: values.yaml
+
+# The Longhorn chart exposes no resources values for its manager/UI/deployer
+# templates. The dynamically created CSI/instance-manager pods still have none:
+# Longhorn itself creates those and the chart offers no knobs for them.
+patches:
+  - path: patch-manager-resources.yaml
+    target:
+      group: apps
+      version: v1
+      kind: DaemonSet
+      name: longhorn-manager
+  - path: patch-ui-resources.yaml
+    target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: longhorn-ui
+  - path: patch-driver-deployer-resources.yaml
+    target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: longhorn-driver-deployer

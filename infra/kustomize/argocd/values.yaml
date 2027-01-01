@@ -26,11 +26,44 @@ applicationSet:
   # controller, override its Deployment via extraObjects with replicas: 0, or
   # delete the chart-rendered manifest in a kustomize patch.
   enabled: false
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
 server:
   service:
     type: NodePort
     nodePortHttp: 30080
     nodePortHttps: 30443
+  resources:
+    requests:
+      cpu: 50m
+      memory: 64Mi
+    limits:
+      memory: 256Mi
+controller:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 512Mi
+    limits:
+      memory: 1Gi
+repoServer:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 512Mi
+redis:
+  resources:
+    requests:
+      cpu: 25m
+      memory: 32Mi
+    limits:
+      memory: 128Mi
 configs:
   cm:
     users.anonymous.enabled: "true"

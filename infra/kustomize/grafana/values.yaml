@@ -2,6 +2,12 @@ persistence:
   enabled: false
 testFramework:
   enabled: false
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 512Mi
 service:
   type: NodePort
   nodePort: 31000
@@ -43,6 +49,12 @@ rbac:
 # value-provisioned, which is also what kube-prometheus-stack's
 # grafana.forceDeployDashboards expects (it emits labelled ConfigMaps).
 sidecar:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 16Mi
+    limits:
+      memory: 128Mi
   # image/tag intentionally not overridden - the chart pins k8s-sidecar, and a
   # guessed tag here is an ImagePullBackOff on a pod that serves every dashboard.
   dashboards:
