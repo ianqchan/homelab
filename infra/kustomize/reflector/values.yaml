@@ -10,10 +10,13 @@
 #
 # Defaults are fine for a single-node homelab: 1 replica, low
 # resource footprint, watches all namespaces cluster-wide.
-
+#
+# 2027-01-01: the 128Mi limit was OOMKilling the container roughly hourly
+# (28 restarts, working set 107Mi — the reflector caches every watched
+# Secret/ConfigMap cluster-wide). Raised to 256Mi to stop the churn.
 resources:
   requests:
     cpu: 10m
-    memory: 32Mi
+    memory: 64Mi
   limits:
-    memory: 128Mi
+    memory: 256Mi

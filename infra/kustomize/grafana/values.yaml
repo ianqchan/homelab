@@ -109,17 +109,6 @@ datasources:
           # does not silently produce gaps.
           timeInterval: 60s
           httpMethod: POST
-      # Exists only for the duration of the migration. The previous server held
-      # 15 days of envoy_*/node_*/apiserver_* series that cannot be imported into
-      # the operator's Prometheus (different TSDB path, /prometheus vs /data), so
-      # this keeps that history readable until the old release is pruned.
-      # Remove together with infra/kustomize/prometheus.
-      - name: Prometheus-legacy
-        type: prometheus
-        access: proxy
-        url: http://prometheus-server.monitoring.svc.cluster.local
-        uid: homelab-prometheus-legacy
-
       # Container logs, written by the Alloy daemonset in
       # infra/kustomize/logging over Elasticsearch's OTLP endpoint. Served at
       # logs.62a.quanianitis.com (see httproute.yaml); this is the "Elasticsearch

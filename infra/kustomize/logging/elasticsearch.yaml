@@ -95,17 +95,17 @@ spec:
             # Heap only. Everything else is a cluster/node setting below, so it
             # lands in elasticsearch.yml and shows up in _cluster/settings.
             #
-            # Sized from what the node actually had free at commit time (~1.9 GiB
-            # available, 16 GiB total, already ~1.2 GiB in swap): 768 MiB heap
+            # Sized from a 16 GiB node that is otherwise out of headroom
+            # (2027-01-01: ~0.9 GiB available, ~2.3 GiB in swap): 512 MiB heap
             # plus typical off-heap (threads, Lucene segments, netty) under the
-            # 1280 MiB limit. Elasticsearch is the component most likely to be
+            # 1024 MiB limit. Elasticsearch is the component most likely to be
             # the one that tips this node over, so the limit is a real limit.
             - name: ES_JAVA_OPTS
-              value: "-Xms768m -Xmx768m"
+              value: "-Xms512m -Xmx512m"
           resources:
             requests:
-              # Deliberately far below what Elasticsearch actually uses (~1.1 GiB
-              # resident with a 768 MiB heap). Two consequences are wanted:
+              # Deliberately far below what Elasticsearch actually uses (~900 MiB
+              # resident with a 512 MiB heap). Two consequences are wanted:
               #
               #   1. QoS is Burstable, not Guaranteed. kubelet's eviction order
               #      puts the pod whose usage most exceeds its requests first, so
@@ -113,15 +113,15 @@ spec:
               #      decision made in the comment on priorityClassName above, and
               #      requests == limits would have reversed it.
               #   2. The node keeps scheduling other things instead of treating
-              #      1.1 GiB as permanently reserved on a box that does not have
-              #      1.1 GiB spare.
+              #      the working set as permanently reserved on a box that does
+              #      not have that much spare.
               cpu: 50m
               memory: 256Mi
             limits:
               # No CPU limit: indexing is bursty and throttling it just makes
               # searches queue behind writes. The memory limit is the one that
               # matters, given the node's actual headroom.
-              memory: 1280Mi
+              memory: 1024Mi
           volumeMounts:
             - name: data
               mountPath: /usr/share/elasticsearch/data

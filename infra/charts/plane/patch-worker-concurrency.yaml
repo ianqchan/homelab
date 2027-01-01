@@ -1,0 +1,28 @@
+# Pin the Celery worker concurrency.
+#
+# The chart hardcodes the image entrypoint (./bin/docker-entrypoint-worker.sh,
+# which ends in a bare `celery -A plane worker -l info`), and neither the chart
+# nor Plane's Celery app reads a concurrency env: CELERY_WORKER_CONCURRENCY was
+# tested in the running pod and app.conf.worker_concurrency stays None even
+# when set. Without a flag, Celery defaults to the node's CPU count and forks
+# that many prefork children (~150 MiB RSS each), which is why worker was
+# sitting at ~720 MiB on this node. Two children cover the homelab's queue.
+#
+# The command mirrors the entrypoint's two wait steps and then execs celery,
+# so shutdown signals still reach the worker process.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: plane-worker-wl
+spec:
+  template:
+    spec:
+      containers:
+        - name: plane-worker
+          command:
+            - /bin/bash
+            - -c
+            - >-
+              python manage.py wait_for_db &&
+              python manage.py wait_for_migrations &&
+              exec celery -A plane worker -l info --concurrency=2

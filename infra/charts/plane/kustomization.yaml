@@ -28,6 +28,15 @@ patches:
   - path: patch-storage.yaml
     target:
       kind: StatefulSet
+  # Cap the Celery prefork count; the chart exposes no concurrency knob and
+  # Plane's app does not read CELERY_WORKER_CONCURRENCY. See the file for why
+  # this overrides `command` instead of passing an env var.
+  - path: patch-worker-concurrency.yaml
+    target:
+      group: apps
+      version: v1
+      kind: Deployment
+      name: plane-worker-wl
   # The chart stamps its render time into the migration Job's pod template, and
   # Job .spec.template is immutable — so every sync after the first one fails
   # with "field is immutable" and aborts the whole app. That is what stuck the

@@ -137,14 +137,12 @@ api:
 
 worker:
   replicas: 1
-  # 2026-06-24: bumped from 1000Mi → 2500Mi. Celery defaults concurrency
-  # to multiprocessing.cpu_count() which sees the *node's* CPU count
-  # (16 threads) even though our cgroup cpuLimit is 500m. Each prefork
-  # child loads the full plane codebase; 16 × ~150Mi RSS easily exceeds
-  # 1Gi and OOMKills with exit 137 within ~20s. Long-term cleaner fix
-  # is to pin CELERY_WORKER_CONCURRENCY via env, but the chart does not
-  # expose that knob; raising the limit is the minimal patch.
-  memoryLimit: 2500Mi
+  # 2027-01-01: concurrency is now pinned to 2 by patch-worker-concurrency.yaml
+  # (originally bumped 1000Mi → 2500Mi on 2026-06-24 because Celery forked a
+  # child per host CPU — 16 — despite the 500m cpuLimit, OOMKilling at 1Gi).
+  # With 2 prefork children instead of ~16, ~1Gi is ample; requests stay low so
+  # the pod remains first in line for eviction under node memory pressure.
+  memoryLimit: 1024Mi
   cpuLimit: 500m
   cpuRequest: 50m
   memoryRequest: 100Mi

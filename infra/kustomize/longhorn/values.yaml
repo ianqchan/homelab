@@ -8,6 +8,15 @@ persistence:
   defaultClassReplicaCount: 1
   reclaimPolicy: Retain
 
+# One node: the chart default of 3 leads/holders for each CSI sidecar is pure
+# duplication (12 pods, ~160 MiB). One of each is enough and the rest scale out
+# when real worker nodes exist.
+csi:
+  attacherReplicaCount: 1
+  provisionerReplicaCount: 1
+  resizerReplicaCount: 1
+  snapshotterReplicaCount: 1
+
 ingress:
   enabled: false
 
