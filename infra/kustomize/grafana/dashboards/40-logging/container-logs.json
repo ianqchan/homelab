@@ -1,0 +1,100 @@
+{
+ "annotations": {
+  "list": [
+   {
+    "builtIn": 1,
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "enable": true,
+    "hide": true,
+    "iconColor": "rgba(0, 211, 255, 1)",
+    "name": "Annotations & Alerts",
+    "type": "dashboard"
+   }
+  ]
+ },
+ "description": "Container stdout/stderr for this node, collected by the Alloy daemonset and stored in Elasticsearch. Served at logs.62a.quanianitis.com.",
+ "editable": true,
+ "fiscalYearStartMonth": 0,
+ "graphTooltip": 1,
+ "id": null,
+ "links": [],
+ "liveNow": false,
+ "panels": [
+  {
+   "datasource": {
+    "type": "elasticsearch",
+    "uid": "homelab-elasticsearch"
+   },
+   "description": "Newest lines first, across every namespace. The query bar is Lucene against the field names a stored document actually has: resource.attributes.k8s.namespace.name:\"monitoring\", resource.attributes.pod.name:\"alloy-0\", resource.attributes.stream:\"stderr\", or a bare word. The target carries no index - it reads the database set on the Elasticsearch datasource (logs-container.otel-homelab), so repointing the datasource repoints this panel. Limit is a row count, not a time window: widen the time range and you still get the newest 500 lines.",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {}
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 24,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "id": 1,
+   "options": {
+    "dedupStrategy": "none",
+    "enableLogDetails": true,
+    "minLineHeight": false,
+    "prettifyLogMessage": false,
+    "showCommonLabels": false,
+    "showLabels": false,
+    "showTime": true,
+    "sortOrder": "Descending",
+    "wrapLogMessage": false
+   },
+   "targets": [
+    {
+     "bucketAggs": [],
+     "datasource": {
+      "type": "elasticsearch",
+      "uid": "homelab-elasticsearch"
+     },
+     "metrics": [
+      {
+       "id": "1",
+       "settings": {
+        "limit": "500"
+       },
+       "type": "logs"
+      }
+     ],
+     "query": "",
+     "refId": "A",
+     "timeField": "@timestamp"
+    }
+   ],
+   "title": "Container logs",
+   "type": "logs"
+  }
+ ],
+ "refresh": "1m",
+ "schemaVersion": 39,
+ "tags": [
+  "homelab",
+  "logs"
+ ],
+ "templating": {
+  "list": []
+ },
+ "time": {
+  "from": "now-1h",
+  "to": "now"
+ },
+ "timepicker": {},
+ "timezone": "browser",
+ "title": "Container Logs",
+ "uid": "container-logs",
+ "version": 1,
+ "weekStart": ""
+}

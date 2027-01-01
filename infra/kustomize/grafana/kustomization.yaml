@@ -38,6 +38,13 @@ helmCharts:
 #
 # `id` is null and `uid` is set in every JSON, so re-provisioning updates the
 # same dashboard row instead of creating a duplicate.
+#
+# The 06 Logging dashboard is the one that does not use the $datasource variable
+# the others do. Its panel only makes sense against Elasticsearch: the query
+# targets a log query with no index of its own and relies on the datasource's
+# database (logs-container.otel-homelab). A variable that lists every datasource
+# would default to Prometheus there and render an empty panel, so the uid is
+# pinned in the JSON instead.
 generatorOptions:
   disableNameSuffixHash: true
   labels:
@@ -129,6 +136,11 @@ configMapGenerator:
     files:
       - dashboards/30-network/envoy-l7.json
 
+  # 06 Logging - container stdout/stderr from Elasticsearch
+  - name: dash-logging-container-logs
+    files:
+      - dashboards/40-logging/container-logs.json
+
 patches:
   - target:
       kind: ConfigMap
@@ -170,3 +182,11 @@ patches:
         path: /metadata/annotations
         value:
           grafana_folder: 05 Network
+  - target:
+      kind: ConfigMap
+      name: dash-logging-.*
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          grafana_folder: 06 Logging
