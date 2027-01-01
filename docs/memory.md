@@ -6,23 +6,27 @@ manifests must keep, and the conventions for adding VPS worker nodes.
 
 ## QoS rule (do not regress)
 
-Application workloads stay **Burstable with a deliberately low request** (or
-BestEffort where intended). Do **not** make them Guaranteed by setting
-`requests.memory == limits.memory`.
+Application workloads stay **BestEffort** (no requests/limits) where possible;
+do not add requests just to satisfy an audit. Do **not** make them Guaranteed by
+setting `requests.memory == limits.memory`.
 
-- **Elasticsearch** is the canonical example: `requests.memory: 256Mi` with
-  `limits.memory: 1024Mi` and a 512 MiB heap. The low request keeps its QoS
-  Burstable so kubelet evicts it first when the node runs out of memory.
-  Raising the request "to be safe" changes eviction order and is a regression.
+- **Elasticsearch** is the deliberate low-request Burstable exception:
+  `requests.memory: 256Mi` with `limits.memory: 1024Mi` and a 512 MiB heap. The
+  low request keeps its QoS Burstable so kubelet evicts it first when the node
+  runs out of memory. Raising the request "to be safe" changes eviction order
+  and is a regression.
 - A memory request is for scheduling and eviction ranking, not a reservation of
   the working set. Keep requests below actual steady-state usage for
   evict-first workloads; keep limits as a runaway guard.
-- Cilium/Longhorn/cert-manager/etc. are infrastructure, but they still follow
-  Burstable (`request < limit`) unless there is a specific reason not to.
+- Application workloads (Plane statefulsets, httpbin, grafana,
+  kubernetes-dashboard, etc.) are intentionally left BestEffort with no
+  requests/limits.
+- Cilium/Longhorn/cert-manager/argocd/external-secrets/etc. are infrastructure;
+  they carry Burstable requests (`request < limit`) so the scheduler and VPS
+  workers have a realistic placement floor.
 
-All long-running workloads rendered from the repo now carry explicit memory
-requests except these known exceptions, which are created outside the manifests
-and cannot carry requests through chart values today:
+Known exceptions without memory requests, created outside the manifests and
+unable to carry requests through chart values today:
 
 - Longhorn's dynamically created `csi-*` Deployments, `longhorn-csi-plugin`
   DaemonSet, `engine-image-ei-*` DaemonSet, and `instance-manager-*` pods. The
