@@ -1,6 +1,9 @@
 operator:
   replicas: 1
 
+extraArgs:
+  - --allow-localhost=always
+
 kubeProxyReplacement: true
 
 k8sServiceHost: 192.168.1.62
@@ -31,4 +34,6 @@ l2announcements:
   enabled: false
 
 bpf:
+  hostLegacyRouting: true
+  masquerade: true
   tproxy: true

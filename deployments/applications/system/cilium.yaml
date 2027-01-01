@@ -22,6 +22,23 @@ spec:
       kind: Deployment
       jsonPointers:
         - /status
+    # The chart mints a fresh CA/cert on every render, so these always differ
+    # from live. Keeping the existing ones avoids rotating Hubble's TLS on sync.
+    - group: ""
+      kind: Secret
+      name: cilium-ca
+      jsonPointers:
+        - /data
+    - group: ""
+      kind: Secret
+      name: hubble-relay-client-certs
+      jsonPointers:
+        - /data
+    - group: ""
+      kind: Secret
+      name: hubble-server-certs
+      jsonPointers:
+        - /data
   syncPolicy:
     # Manual only. The two blockers to automated sync are cleared: the chart
     # now matches the node (1.20.5) and k8sServiceHost is the live node IP
