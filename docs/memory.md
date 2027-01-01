@@ -20,9 +20,9 @@ BestEffort where intended). Do **not** make them Guaranteed by setting
 - Cilium/Longhorn/cert-manager/etc. are infrastructure, but they still follow
   Burstable (`request < limit`) unless there is a specific reason not to.
 
-All workloads in the repo now carry explicit memory requests except these
-known exceptions, which are created outside the manifests and cannot carry
-requests through chart values today:
+All long-running workloads rendered from the repo now carry explicit memory
+requests except these known exceptions, which are created outside the manifests
+and cannot carry requests through chart values today:
 
 - Longhorn's dynamically created `csi-*` Deployments, `longhorn-csi-plugin`
   DaemonSet, `engine-image-ei-*` DaemonSet, and `instance-manager-*` pods. The
