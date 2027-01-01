@@ -28,7 +28,7 @@
     "type": "elasticsearch",
     "uid": "homelab-elasticsearch"
    },
-   "description": "Newest lines first, across every namespace. The query bar is Lucene against the field names a stored document actually has: resource.attributes.k8s.namespace.name:\"monitoring\", resource.attributes.pod.name:\"alloy-0\", resource.attributes.stream:\"stderr\", or a bare word. The target carries no index - it reads the database set on the Elasticsearch datasource (logs-container.otel-homelab), so repointing the datasource repoints this panel. Limit is a row count, not a time window: widen the time range and you still get the newest 500 lines.",
+   "description": "Newest lines first, across every namespace. Type into the Query box in the bar above - the panel's own query field is only reachable from Edit in 8.8, so that header box is the query interface, and * (the default) means everything. It is Lucene against the field names a stored document actually has: resource.attributes.k8s.namespace.name:(monitoring), resource.attributes.k8s.pod.name:(alloy-jq86m), resource.attributes.k8s.container.name:(envoy), resource.attributes.stream:(stderr), body.text:(refused OR timeout), body.text:\"connection refused\", a bare word, and NOT to exclude. Combine with uppercase AND - lowercase and is searched for as a word, so it widens the results instead of narrowing them. The target carries no index: it reads the database set on the Elasticsearch datasource (logs-container.otel-homelab). Limit is a row count, not a time window: widen the time range and you still get the newest 500 lines.",
    "fieldConfig": {
     "defaults": {
      "custom": {}
@@ -69,7 +69,7 @@
        "type": "logs"
       }
      ],
-     "query": "",
+     "query": "$search",
      "refId": "A",
      "timeField": "@timestamp"
     }
@@ -85,7 +85,28 @@
   "logs"
  ],
  "templating": {
-  "list": []
+  "list": [
+   {
+    "current": {
+     "selected": true,
+     "text": "*",
+     "value": "*"
+    },
+    "hide": 0,
+    "label": "Query (Lucene)",
+    "name": "search",
+    "options": [
+     {
+      "selected": true,
+      "text": "*",
+      "value": "*"
+     }
+    ],
+    "query": "*",
+    "skipUrlSync": false,
+    "type": "textbox"
+   }
+  ]
  },
  "time": {
   "from": "now-1h",
