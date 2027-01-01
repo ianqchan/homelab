@@ -28,7 +28,7 @@
     "type": "elasticsearch",
     "uid": "homelab-elasticsearch"
    },
-   "description": "Newest lines first, across every namespace. The query bar is Lucene against the field names a stored document actually has: resource.attributes.k8s.namespace.name:\"monitoring\", resource.attributes.pod.name:\"alloy-0\", resource.attributes.stream:\"stderr\", or a bare word. The target carries no index - it reads the database set on the Elasticsearch datasource (logs-container.otel-homelab), so repointing the datasource repoints this panel. Limit is a row count, not a time window: widen the time range and you still get the newest 500 lines.",
+   "description": "Newest lines first. Filter from the bar above: Namespace / Pod / Container / Stream dropdowns and a Search box. In 8.8 the panel's own query field is only reachable from Edit, so those header controls are the query interface. Search matches the message text (body.text) - words or a \"quoted phrase\". The dropdown choices come from a terms aggregation over the current time range, so a pod that stopped logging disappears when the range moves past it. The target carries no index: it reads the database set on the Elasticsearch datasource (logs-container.otel-homelab). Limit is a row count, not a time window - widen the range and you still get the newest 500 lines.",
    "fieldConfig": {
     "defaults": {
      "custom": {}
@@ -36,7 +36,7 @@
     "overrides": []
    },
    "gridPos": {
-    "h": 24,
+    "h": 22,
     "w": 24,
     "x": 0,
     "y": 0
@@ -69,7 +69,7 @@
        "type": "logs"
       }
      ],
-     "query": "",
+     "query": "resource.attributes.k8s.namespace.name:($namespace) and resource.attributes.k8s.pod.name:($pod) and resource.attributes.k8s.container.name:($container) and resource.attributes.stream:($stream) and body.text:($search)",
      "refId": "A",
      "timeField": "@timestamp"
     }
@@ -85,7 +85,244 @@
   "logs"
  ],
  "templating": {
-  "list": []
+  "list": [
+   {
+    "current": {
+     "selected": true,
+     "text": [
+      "All"
+     ],
+     "value": [
+      "$__all"
+     ]
+    },
+    "datasource": {
+     "type": "elasticsearch",
+     "uid": "homelab-elasticsearch"
+    },
+    "definition": "{\"metrics\":[{\"id\":\"1\",\"type\":\"count\",\"settings\":{}}],\"bucketAggs\":[{\"type\":\"terms\",\"field\":\"resource.attributes.k8s.namespace.name\",\"id\":\"2\",\"enabled\":true,\"settings\":{\"size\":\"500\",\"order\":\"desc\",\"orderBy\":\"1\",\"missingBucket\":false,\"missing\":\"Other\"}}],\"query\":\"\",\"timeField\":\"@timestamp\"}",
+    "hide": 0,
+    "includeAll": true,
+    "allValue": "*",
+    "label": "Namespace",
+    "multi": true,
+    "name": "namespace",
+    "options": [],
+    "query": {
+     "bucketAggs": [
+      {
+       "enabled": true,
+       "field": "resource.attributes.k8s.namespace.name",
+       "id": "2",
+       "settings": {
+        "missing": "Other",
+        "missingBucket": false,
+        "order": "desc",
+        "orderBy": "1",
+        "size": "500"
+       },
+       "type": "terms"
+      }
+     ],
+     "metrics": [
+      {
+       "id": "1",
+       "settings": {},
+       "type": "count"
+      }
+     ],
+     "query": "",
+     "timeField": "@timestamp"
+    },
+    "refresh": 2,
+    "regex": "",
+    "skipUrlSync": false,
+    "sort": 1,
+    "type": "query"
+   },
+   {
+    "current": {
+     "selected": true,
+     "text": [
+      "All"
+     ],
+     "value": [
+      "$__all"
+     ]
+    },
+    "datasource": {
+     "type": "elasticsearch",
+     "uid": "homelab-elasticsearch"
+    },
+    "definition": "{\"metrics\":[{\"id\":\"1\",\"type\":\"count\",\"settings\":{}}],\"bucketAggs\":[{\"type\":\"terms\",\"field\":\"resource.attributes.k8s.pod.name\",\"id\":\"2\",\"enabled\":true,\"settings\":{\"size\":\"500\",\"order\":\"desc\",\"orderBy\":\"1\",\"missingBucket\":false,\"missing\":\"Other\"}}],\"query\":\"\",\"timeField\":\"@timestamp\"}",
+    "hide": 0,
+    "includeAll": true,
+    "allValue": "*",
+    "label": "Pod",
+    "multi": true,
+    "name": "pod",
+    "options": [],
+    "query": {
+     "bucketAggs": [
+      {
+       "enabled": true,
+       "field": "resource.attributes.k8s.pod.name",
+       "id": "2",
+       "settings": {
+        "missing": "Other",
+        "missingBucket": false,
+        "order": "desc",
+        "orderBy": "1",
+        "size": "500"
+       },
+       "type": "terms"
+      }
+     ],
+     "metrics": [
+      {
+       "id": "1",
+       "settings": {},
+       "type": "count"
+      }
+     ],
+     "query": "",
+     "timeField": "@timestamp"
+    },
+    "refresh": 2,
+    "regex": "",
+    "skipUrlSync": false,
+    "sort": 1,
+    "type": "query"
+   },
+   {
+    "current": {
+     "selected": true,
+     "text": [
+      "All"
+     ],
+     "value": [
+      "$__all"
+     ]
+    },
+    "datasource": {
+     "type": "elasticsearch",
+     "uid": "homelab-elasticsearch"
+    },
+    "definition": "{\"metrics\":[{\"id\":\"1\",\"type\":\"count\",\"settings\":{}}],\"bucketAggs\":[{\"type\":\"terms\",\"field\":\"resource.attributes.k8s.container.name\",\"id\":\"2\",\"enabled\":true,\"settings\":{\"size\":\"500\",\"order\":\"desc\",\"orderBy\":\"1\",\"missingBucket\":false,\"missing\":\"Other\"}}],\"query\":\"\",\"timeField\":\"@timestamp\"}",
+    "hide": 0,
+    "includeAll": true,
+    "allValue": "*",
+    "label": "Container",
+    "multi": true,
+    "name": "container",
+    "options": [],
+    "query": {
+     "bucketAggs": [
+      {
+       "enabled": true,
+       "field": "resource.attributes.k8s.container.name",
+       "id": "2",
+       "settings": {
+        "missing": "Other",
+        "missingBucket": false,
+        "order": "desc",
+        "orderBy": "1",
+        "size": "500"
+       },
+       "type": "terms"
+      }
+     ],
+     "metrics": [
+      {
+       "id": "1",
+       "settings": {},
+       "type": "count"
+      }
+     ],
+     "query": "",
+     "timeField": "@timestamp"
+    },
+    "refresh": 2,
+    "regex": "",
+    "skipUrlSync": false,
+    "sort": 1,
+    "type": "query"
+   },
+   {
+    "current": {
+     "selected": true,
+     "text": [
+      "All"
+     ],
+     "value": [
+      "$__all"
+     ]
+    },
+    "datasource": {
+     "type": "elasticsearch",
+     "uid": "homelab-elasticsearch"
+    },
+    "definition": "{\"metrics\":[{\"id\":\"1\",\"type\":\"count\",\"settings\":{}}],\"bucketAggs\":[{\"type\":\"terms\",\"field\":\"resource.attributes.stream\",\"id\":\"2\",\"enabled\":true,\"settings\":{\"size\":\"500\",\"order\":\"desc\",\"orderBy\":\"1\",\"missingBucket\":false,\"missing\":\"Other\"}}],\"query\":\"\",\"timeField\":\"@timestamp\"}",
+    "hide": 0,
+    "includeAll": true,
+    "allValue": "*",
+    "label": "Stream",
+    "multi": true,
+    "name": "stream",
+    "options": [],
+    "query": {
+     "bucketAggs": [
+      {
+       "enabled": true,
+       "field": "resource.attributes.stream",
+       "id": "2",
+       "settings": {
+        "missing": "Other",
+        "missingBucket": false,
+        "order": "desc",
+        "orderBy": "1",
+        "size": "500"
+       },
+       "type": "terms"
+      }
+     ],
+     "metrics": [
+      {
+       "id": "1",
+       "settings": {},
+       "type": "count"
+      }
+     ],
+     "query": "",
+     "timeField": "@timestamp"
+    },
+    "refresh": 2,
+    "regex": "",
+    "skipUrlSync": false,
+    "sort": 1,
+    "type": "query"
+   },
+   {
+    "current": {
+     "selected": true,
+     "text": "*",
+     "value": "*"
+    },
+    "hide": 0,
+    "label": "Search",
+    "name": "search",
+    "options": [
+     {
+      "selected": true,
+      "text": "*",
+      "value": "*"
+     }
+    ],
+    "query": "*",
+    "skipUrlSync": false,
+    "type": "textbox"
+   }
+  ]
  },
  "time": {
   "from": "now-1h",
