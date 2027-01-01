@@ -121,6 +121,14 @@ configMapGenerator:
     files:
       - dashboards/services/svc-rook-ceph.json
 
+  # 05 Network - Hubble flow/DNS/drop metrics and Envoy L7 HTTP metrics
+  - name: dash-network-hubble-traffic
+    files:
+      - dashboards/30-network/hubble-traffic.json
+  - name: dash-network-envoy-l7
+    files:
+      - dashboards/30-network/envoy-l7.json
+
 patches:
   - target:
       kind: ConfigMap
@@ -154,3 +162,11 @@ patches:
         path: /metadata/annotations
         value:
           grafana_folder: 04 Services
+  - target:
+      kind: ConfigMap
+      name: dash-network-.*
+    patch: |-
+      - op: add
+        path: /metadata/annotations
+        value:
+          grafana_folder: 05 Network

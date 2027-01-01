@@ -1,0 +1,2073 @@
+{
+ "annotations": {
+  "list": [
+   {
+    "builtIn": 1,
+    "datasource": {
+     "type": "grafana",
+     "uid": "-- Grafana --"
+    },
+    "enable": true,
+    "hide": true,
+    "iconColor": "rgba(0, 211, 255, 1)",
+    "name": "Annotations & Alerts",
+    "type": "dashboard"
+   }
+  ]
+ },
+ "description": "Cilium Hubble network flow, DNS, drop and L4 metrics exported by the Cilium agents. HTTP/L7 request metrics are on the Envoy L7 dashboard.",
+ "editable": true,
+ "fiscalYearStartMonth": 0,
+ "graphTooltip": 1,
+ "id": null,
+ "links": [],
+ "liveNow": false,
+ "panels": [
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 0
+   },
+   "id": 2,
+   "panels": [],
+   "title": "Overview",
+   "type": "row"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Total flows processed per second across all Cilium endpoints.",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "thresholds"
+     },
+     "decimals": 2,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 6,
+    "x": 0,
+    "y": 1
+   },
+   "id": 3,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "area",
+    "justifyMode": "auto",
+    "orientation": "auto",
+    "perField": false,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "richContent": true,
+    "textMode": "auto"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum(rate(hubble_flows_processed_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "value",
+     "refId": null
+    }
+   ],
+   "title": "Flows / sec",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Dropped packets per second as reported by Hubble.",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "thresholds"
+     },
+     "decimals": 2,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 6,
+    "x": 6,
+    "y": 1
+   },
+   "id": 4,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "area",
+    "justifyMode": "auto",
+    "orientation": "auto",
+    "perField": false,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "richContent": true,
+    "textMode": "auto"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum(rate(hubble_drop_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "value",
+     "refId": null
+    }
+   ],
+   "title": "Drops / sec",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "DNS queries observed on the cluster.",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "thresholds"
+     },
+     "decimals": 2,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 6,
+    "x": 12,
+    "y": 1
+   },
+   "id": 5,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "area",
+    "justifyMode": "auto",
+    "orientation": "auto",
+    "perField": false,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "richContent": true,
+    "textMode": "auto"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum(rate(hubble_dns_queries_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "value",
+     "refId": null
+    }
+   ],
+   "title": "DNS queries / sec",
+   "type": "stat"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Events the Hubble metrics exporter dropped before exporting. Non-zero means the dashboards under-count.",
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "thresholds"
+     },
+     "decimals": 0,
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       }
+      ]
+     },
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 5,
+    "w": 6,
+    "x": 18,
+    "y": 1
+   },
+   "id": 6,
+   "options": {
+    "colorMode": "value",
+    "graphMode": "area",
+    "justifyMode": "auto",
+    "orientation": "auto",
+    "perField": false,
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "richContent": true,
+    "textMode": "auto"
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum(increase(hubble_lost_events_total[1h]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "value",
+     "refId": null
+    }
+   ],
+   "title": "Lost events (1h)",
+   "type": "stat"
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 6
+   },
+   "id": 7,
+   "panels": [],
+   "title": "Flows",
+   "type": "row"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Verdict is forwarded, dropped, error or audit.",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 7
+   },
+   "id": 8,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (verdict) (rate(hubble_flows_processed_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{verdict}}",
+     "refId": null
+    }
+   ],
+   "title": "Flows / sec by verdict",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 7
+   },
+   "id": 9,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (protocol) (rate(hubble_flows_processed_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{protocol}}",
+     "refId": null
+    }
+   ],
+   "title": "Flows / sec by protocol",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "l3_l4 for L3/L4 flows; l7 only when L7 visibility is enabled.",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 16
+   },
+   "id": 10,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (type) (rate(hubble_flows_processed_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{type}}",
+     "refId": null
+    }
+   ],
+   "title": "Flows / sec by type",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Source workloads sending the most flows.",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 16
+   },
+   "id": 11,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "topk(8, sum by (source_namespace, source_workload) (rate(hubble_flows_processed_total{source_workload!=\"\"}[$__rate_interval])))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{source_namespace}}/{{source_workload}}",
+     "refId": null
+    }
+   ],
+   "title": "Top source workloads",
+   "type": "timeseries"
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 25
+   },
+   "id": 12,
+   "panels": [],
+   "title": "DNS",
+   "type": "row"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 26
+   },
+   "id": 13,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (qtypes) (rate(hubble_dns_queries_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{qtypes}}",
+     "refId": null
+    }
+   ],
+   "title": "DNS queries / sec by query type",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 26
+   },
+   "id": 14,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (rcode) (rate(hubble_dns_responses_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{rcode}}",
+     "refId": null
+    }
+   ],
+   "title": "DNS responses / sec by rcode",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Share of DNS responses that were not NOERROR (NXDOMAIN, SERVFAIL, ...).",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "percentunit"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 35
+   },
+   "id": 15,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum(rate(hubble_dns_responses_total{rcode!=\"NOERROR\"}[$__rate_interval])) / clamp_min(sum(rate(hubble_dns_responses_total[$__rate_interval])), 0.001)",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "non-NOERROR",
+     "refId": null
+    }
+   ],
+   "title": "DNS error share",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Needs the query option on the dns Hubble metric (dns:query;ignoreAAAA).",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 35
+   },
+   "id": 16,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "topk(15, sum by (query) (rate(hubble_dns_queries_total[$__rate_interval])))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{query}}",
+     "refId": null
+    }
+   ],
+   "title": "Top queried domains",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Answer record types returned (A, AAAA, CNAME, ...).",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 44
+   },
+   "id": 17,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (type) (rate(hubble_dns_response_types_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{type}}",
+     "refId": null
+    }
+   ],
+   "title": "DNS response types / sec",
+   "type": "timeseries"
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 53
+   },
+   "id": 18,
+   "panels": [],
+   "title": "Drops",
+   "type": "row"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 54
+   },
+   "id": 19,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (reason) (rate(hubble_drop_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{reason}}",
+     "refId": null
+    }
+   ],
+   "title": "Drops / sec by reason",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 54
+   },
+   "id": 20,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (protocol) (rate(hubble_drop_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{protocol}}",
+     "refId": null
+    }
+   ],
+   "title": "Drops / sec by protocol",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 63
+   },
+   "id": 21,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "topk(8, sum by (source_namespace, source_workload) (rate(hubble_drop_total{source_workload!=\"\"}[$__rate_interval])))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{source_namespace}}/{{source_workload}}",
+     "refId": null
+    }
+   ],
+   "title": "Top dropped source workloads",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 63
+   },
+   "id": 22,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "topk(8, sum by (source_namespace, source_workload, destination_namespace, destination_workload) (rate(hubble_drop_total{source_workload!=\"\",destination_workload!=\"\"}[$__rate_interval])))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{source_namespace}}/{{source_workload}} -> {{destination_namespace}}/{{destination_workload}}",
+     "refId": null
+    }
+   ],
+   "title": "Top dropped workload pairs",
+   "type": "timeseries"
+  },
+  {
+   "collapsed": false,
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "gridPos": {
+    "h": 1,
+    "w": 24,
+    "x": 0,
+    "y": 72
+   },
+   "id": 23,
+   "panels": [],
+   "title": "L4, ports and ICMP",
+   "type": "row"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 73
+   },
+   "id": 24,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (flag) (rate(hubble_tcp_flags_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{flag}}",
+     "refId": null
+    }
+   ],
+   "title": "TCP flags / sec",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 73
+   },
+   "id": 25,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "topk(10, sum by (protocol, port) (rate(hubble_port_distribution_total[$__rate_interval])))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{protocol}}/{{port}}",
+     "refId": null
+    }
+   ],
+   "title": "Top destination ports",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 0,
+    "y": 82
+   },
+   "id": 26,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (type) (rate(hubble_icmp_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{type}}",
+     "refId": null
+    }
+   ],
+   "title": "ICMP / sec by type",
+   "type": "timeseries"
+  },
+  {
+   "datasource": {
+    "type": "datasource",
+    "uid": "${datasource}"
+   },
+   "description": "Exporter sources that are dropping events; see the Cilium agent logs for the cause.",
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "axisCenteredZero": false,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0,
+      "barAlignment": 0,
+      "drawStyle": "line",
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "hideFrom": {
+       "legend": false,
+       "tooltip": false,
+       "viz": false
+      },
+      "lineInterpolation": "linear",
+      "lineWidth": 1,
+      "pointSize": 5,
+      "scaleDistribution": {
+       "type": "linear"
+      },
+      "showPoints": "never",
+      "spanNulls": true,
+      "stacking": {
+       "group": "A",
+       "mode": "none"
+      },
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "decimals": null,
+     "legend": {
+      "calcs": [
+       "lastNotNull",
+       "max"
+      ],
+      "displayMode": "table",
+      "placement": "bottom",
+      "showLegend": true
+     },
+     "tooltip": {
+      "mode": "multi",
+      "sort": "desc"
+     },
+     "unit": "ops"
+    },
+    "overrides": []
+   },
+   "gridPos": {
+    "h": 9,
+    "w": 12,
+    "x": 12,
+    "y": 82
+   },
+   "id": 27,
+   "options": {
+    "legend": {
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ],
+     "displayMode": "table",
+     "placement": "bottom",
+     "showLegend": true
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   },
+   "targets": [
+    {
+     "datasource": {
+      "type": "datasource",
+      "uid": "${datasource}"
+     },
+     "exemplar": false,
+     "expr": "sum by (source) (rate(hubble_lost_events_total[$__rate_interval]))",
+     "format": "time_series",
+     "hide": false,
+     "instant": false,
+     "interval": "1m",
+     "legendFormat": "{{source}}",
+     "refId": null
+    }
+   ],
+   "title": "Lost events / sec by source",
+   "type": "timeseries"
+  }
+ ],
+ "refresh": "1m",
+ "schemaVersion": 39,
+ "tags": [
+  "homelab",
+  "network",
+  "hubble"
+ ],
+ "templating": {
+  "list": [
+   {
+    "current": {
+     "selected": false,
+     "text": "Prometheus",
+     "value": "homelab-prometheus"
+    },
+    "hide": 0,
+    "includeAll": false,
+    "label": "Data source",
+    "multi": false,
+    "name": "datasource",
+    "options": [],
+    "query": "prometheus",
+    "refresh": 1,
+    "regex": "",
+    "skipUrlSync": false,
+    "type": "datasource"
+   },
+   {
+    "current": {
+     "selected": true,
+     "text": "1m",
+     "value": "1m"
+    },
+    "hide": 0,
+    "label": "Resolution",
+    "name": "interval",
+    "options": [
+     {
+      "selected": true,
+      "text": "1m",
+      "value": "1m"
+     }
+    ],
+    "query": "30s,1m,5m,15m,30m,1h",
+    "skipUrlSync": false,
+    "text": "1m",
+    "type": "interval",
+    "val": ""
+   }
+  ]
+ },
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "timepicker": {},
+ "timezone": "browser",
+ "title": "Hubble Traffic",
+ "uid": "hubble-traffic",
+ "version": 1,
+ "weekStart": ""
+}

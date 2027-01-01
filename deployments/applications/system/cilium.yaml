@@ -23,12 +23,14 @@ spec:
       jsonPointers:
         - /status
   syncPolicy:
-    # Manual only. Two reasons, both must be cleared before automated is safe:
-    # this path pins cilium 1.17.3 while the node runs 1.20.5, and values.yaml
-    # still sets k8sServiceHost to the pre-rebuild hostname quanianitis-01.
-    # On 2026-12-19 an automated sync here downgraded the only node's CNI.
+    # Manual only. The two blockers to automated sync are cleared: the chart
+    # now matches the node (1.20.5) and k8sServiceHost is the live node IP
+    # instead of the pre-rebuild hostname quanianitis-01. On 2026-12-19 an
+    # automated sync here downgraded the only node's CNI, so this stays manual
+    # until a human has watched one clean sync.
     syncOptions:
       - DisableAutoSync=true
       - RespectIgnoreDifferences=true
       - CreateNamespace=true
       - ServerSideApply=true
+      - ForceConflicts=true

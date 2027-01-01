@@ -219,10 +219,9 @@ spec:
         - targetLabel: job
           replacement: cert-manager-webhook
 ---
-# cilium-operator has no Service, so it needs a PodMonitor. The cilium agent
-# itself is not scraped: it has no prometheus.io annotations here and enabling
-# agent metrics is a values change inside the manually-synced cilium app, which
-# is deliberately left alone.
+# cilium-operator has no Service, so it needs a PodMonitor. The cilium agent's
+# own Prometheus endpoint (9962) is still not scraped; the agent's Hubble flow
+# metrics (9965) are scraped below through the hubble-metrics Service instead.
 apiVersion: monitoring.coreos.com/v1
 kind: PodMonitor
 metadata:
@@ -246,6 +245,36 @@ spec:
       relabelings:
         - targetLabel: job
           replacement: cilium-operator
+---
+# Hubble network-flow metrics (hubble_flows_processed_total, hubble_drop_total,
+# hubble_dns_*_total, ...) served by the cilium agent on 9965 and exposed
+# cluster-wide by the headless hubble-metrics Service the cilium chart creates
+# once hubble.metrics.enabled is non-empty (infra/kustomize/cilium/values.yaml).
+# The Service selects k8s-app=hubble on the hubble-metrics port only, so
+# hubble-relay and hubble-ui are not scraped here.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: hubble
+  namespace: monitoring
+  labels:
+    app.kubernetes.io/name: hubble
+    app.kubernetes.io/part-of: homelab
+    homelab.io/monitor: "true"
+spec:
+  namespaceSelector:
+    matchNames: [cilium-system]
+  selector:
+    matchLabels:
+      k8s-app: hubble
+  endpoints:
+    - port: hubble-metrics
+      path: /metrics
+      interval: 60s
+      scrapeTimeout: 30s
+      relabelings:
+        - targetLabel: job
+          replacement: hubble
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
