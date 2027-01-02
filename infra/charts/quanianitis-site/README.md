@@ -7,6 +7,11 @@ This document is the maintenance manual. The goal is that someone who has never
 seen this chart can deploy, roll back, rotate a credential, or debug a 502
 without reading the commit history.
 
+For a diagram-first walkthrough of the whole setup (request path, CI pipeline,
+pointer chain, pod internals, storage, secrets, failure modes, production
+boundary), open [`docs/architecture/index.html`](../../../docs/architecture/index.html)
+in a browser — one self-contained HTML file with inline SVG diagrams.
+
 ## 1. What is running where
 
 ```

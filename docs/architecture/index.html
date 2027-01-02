@@ -1,0 +1,1419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>staging.quanianitis.com — how it works</title>
+<style>
+:root{
+  --bg:#070b14; --panel:#0d1526; --line:#1c2840; --line2:#2a3a57;
+  --text:#e6edf7; --muted:#94a5bf; --faint:#5f7190;
+  --cyan:#22d3ee; --sky:#38bdf8; --amber:#fbbf24; --violet:#a78bfa;
+  --magenta:#e879f9; --pink:#f472b6; --green:#34d399; --red:#f87171; --slate:#94a3b8;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{
+  margin:0;color:var(--text);font-family:var(--sans);line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(1100px 560px at 82% -8%, rgba(34,211,238,.10), transparent 62%),
+    radial-gradient(900px 520px at -4% 0%, rgba(232,121,249,.07), transparent 56%),
+    var(--bg);
+}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font-family:var(--mono);font-size:.9em;color:#cbd5e1;background:rgba(148,163,184,.10);border:1px solid rgba(148,163,184,.14);padding:1px 5px;border-radius:5px;white-space:nowrap}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px 24px;background:rgba(7,11,20,.84);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12.5px;color:var(--muted);white-space:nowrap}
+.brand svg{flex:none}
+.brand b{color:var(--text);font-weight:600}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+nav::-webkit-scrollbar{display:none}
+nav a{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:6px 10px;border-radius:7px;white-space:nowrap}
+nav a:hover{color:var(--text);background:rgba(148,163,184,.10);text-decoration:none}
+nav a.act{color:var(--cyan);background:rgba(34,211,238,.10)}
+
+main{max-width:1340px;margin:0 auto;padding:0 28px 90px}
+
+/* ---------- hero ---------- */
+.hero{padding:76px 0 26px;max-width:980px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+h1{font-size:clamp(36px,5.4vw,62px);line-height:1.04;letter-spacing:-.022em;margin:16px 0 20px;font-weight:750}
+h1 em{font-style:normal;color:transparent;background:linear-gradient(92deg,var(--cyan),var(--violet) 52%,var(--magenta));-webkit-background-clip:text;background-clip:text}
+.lede{font-size:18px;color:var(--muted);max-width:780px}
+.lede strong{color:var(--text);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{font-family:var(--mono);font-size:12px;color:#cbd5e1;border:1px solid var(--line2);background:#0b1322;border-radius:999px;padding:6px 13px;white-space:nowrap}
+.chip b{color:var(--cyan);font-weight:600}
+.chip.g b{color:var(--green)} .chip.a b{color:var(--amber)} .chip.m b{color:var(--magenta)}
+
+/* ---------- sections ---------- */
+section{padding:62px 0 6px;border-top:1px solid var(--line);margin-top:44px}
+.sec-head{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-bottom:12px}
+.sec-n{font-family:var(--mono);font-size:12px;color:var(--cyan);letter-spacing:.14em}
+h2{font-size:clamp(24px,3vw,35px);margin:0;letter-spacing:-.016em;font-weight:700}
+.sec-sub{color:var(--muted);max-width:860px;font-size:16px;margin:6px 0 0}
+.prose{max-width:860px;color:var(--muted);font-size:15.5px}
+.prose p{margin:12px 0}
+.prose strong{color:var(--text);font-weight:600}
+.prose em{color:#cbd5e1;font-style:normal;border-bottom:1px dotted var(--faint)}
+
+/* ---------- figures ---------- */
+.fig{margin:26px 0 10px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,#0b1222,#080d19);overflow:hidden;box-shadow:0 24px 60px -30px rgba(0,0,0,.7)}
+.fig-scroll{overflow-x:auto;padding:10px 10px 2px;background-image:radial-gradient(rgba(148,163,184,.07) 1px, transparent 1.4px);background-size:22px 22px}
+.fig svg{display:block;width:100%;min-width:1020px;height:auto}
+figcaption{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.fig-n{font-family:var(--mono);font-size:11px;letter-spacing:.13em;color:var(--cyan);border:1px solid rgba(34,211,238,.35);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.fig-t{color:#cbd5e1}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto;font-family:var(--mono);font-size:11px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px;vertical-align:baseline}
+
+/* ---------- svg vocabulary ---------- */
+.dg text{font-family:var(--mono);fill:var(--text)}
+.dg .h{font-family:var(--sans);font-weight:650;font-size:13px}
+.dg .hh{font-family:var(--sans);font-weight:700;font-size:14.5px}
+.dg .s{font-size:10.5px;fill:var(--muted)}
+.dg .n{font-size:10px;fill:var(--muted)}
+.dg .m{font-size:11.5px;fill:#dbe6f5}
+.dg .cl{font-size:10.5px;fill:#7dd3fc;letter-spacing:.05em}
+.dg .lbl{font-size:10.5px;fill:#cbd5e1;stroke:#070b14;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.dg .lbl-g{fill:#6ee7b7} .dg .lbl-a{fill:#fde68a} .dg .lbl-m{fill:#f0abfc}
+.dg .lbl-c{fill:#a5f3fc} .dg .lbl-v{fill:#c4b5fd} .dg .lbl-r{fill:#fca5a5}
+.bx{fill:#0d1526;stroke:#334155;stroke-width:1.4}
+.a-cf{fill:#1d1407;stroke:#f59e0b;stroke-width:1.5}
+.a-vps{fill:#161029;stroke:#a78bfa;stroke-width:1.5}
+.a-gw{fill:#071b2a;stroke:#38bdf8;stroke-width:1.5}
+.podc{fill:#061a22;stroke:#22d3ee;stroke-width:1.8}
+.a-pod{fill:#0a2b3a;stroke:#22d3ee;stroke-width:1.4}
+.a-ceph{fill:#052018;stroke:#34d399;stroke-width:1.5}
+.a-bucket{fill:#081a2b;stroke:#38bdf8;stroke-width:1.5}
+.a-ci{fill:#23102a;stroke:#e879f9;stroke-width:1.5}
+.a-git{fill:#221906;stroke:#fbbf24;stroke-width:1.5}
+.a-red{fill:#2a1116;stroke:#f87171;stroke-width:1.4}
+.a-out{fill:#0d1526;stroke:#64748b;stroke-width:1.4}
+.vol{fill:#0e1a2c;stroke:#475569;stroke-width:1.2;stroke-dasharray:5 4}
+.cluster{fill:rgba(34,211,238,.025);stroke:#1e3a4a;stroke-width:1.5}
+.panel{fill:#0a1322;stroke:#243044;stroke-width:1.2}
+.callout{fill:#0b1626;stroke:#22d3ee;stroke-width:1.2;stroke-dasharray:6 4}
+.ln{fill:none;stroke:#64748b;stroke-width:1.6}
+.ln-d{stroke-dasharray:5 4}
+.ln-c{stroke:#22d3ee} .ln-a{stroke:#fbbf24} .ln-m{stroke:#e879f9} .ln-g{stroke:#34d399}
+.ln-v{stroke:#a78bfa} .ln-r{stroke:#f87171} .ln-p{stroke:#f472b6} .ln-b{stroke:#38bdf8}
+.lifeline{stroke:#22314a;stroke-width:1.3;stroke-dasharray:4 5}
+.dg text.bad{fill:#f87171} .dg text.good{fill:#34d399} .dg text.warn{fill:#fbbf24}
+.dg text.tc{fill:#a5f3fc} .dg text.tg{fill:#6ee7b7} .dg text.ta{fill:#fcd34d}
+.dg text.tv{fill:#c4b5fd} .dg text.tp{fill:#f0abfc} .dg text.tb{fill:#7dd3fc}
+.dg text.em{fill:#fca5a5}
+
+/* ---------- cards / callouts ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:24px 0 6px}
+.card{border:1px solid var(--line);border-radius:13px;padding:15px 17px;background:var(--panel)}
+.card h3{margin:0 0 7px;font-size:14px;letter-spacing:.01em;display:flex;align-items:center;gap:8px}
+.card h3 i{width:8px;height:8px;border-radius:3px;background:var(--cyan);flex:none}
+.card p{margin:0;font-size:13.5px;color:var(--muted)}
+.card p + p{margin-top:7px}
+.card.ok{border-color:rgba(52,211,153,.35)} .card.ok h3 i{background:var(--green)}
+.card.warn{border-color:rgba(251,191,36,.35)} .card.warn h3 i{background:var(--amber)}
+.card.bad{border-color:rgba(248,113,113,.35)} .card.bad h3 i{background:var(--red)}
+.card.m{border-color:rgba(232,121,249,.3)} .card.m h3 i{background:var(--magenta)}
+
+pre.code{font-family:var(--mono);font-size:12.5px;line-height:1.6;background:#0a1120;border:1px solid var(--line);border-radius:12px;padding:14px 17px;overflow-x:auto;color:#cbd5e1;margin:16px 0}
+pre.code .c{color:#61748f}
+pre.code .p{color:var(--cyan)}
+
+table.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:18px 0}
+table.tbl th{text-align:left;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line2)}
+table.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted)}
+table.tbl td:first-child{color:var(--text);white-space:nowrap}
+table.tbl td code{white-space:normal;word-break:break-word}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding:26px 28px 70px;color:var(--faint);font-size:12.5px;font-family:var(--mono)}
+footer .in{max-width:1340px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between}
+
+/* scroll reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- shared arrowhead markers (referenced by id from every inline diagram) -->
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="ar-c" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3ee"/></marker>
+    <marker id="ar-a" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker>
+    <marker id="ar-m" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e879f9"/></marker>
+    <marker id="ar-g" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#34d399"/></marker>
+    <marker id="ar-b" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker>
+    <marker id="ar-p" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker>
+    <marker id="ar-r" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5.6" markerHeight="5.6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+  </defs>
+</svg>
+
+<header class="top">
+  <div class="brand">
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="7" height="7" rx="2" fill="#22d3ee"/><rect x="11" y="2" width="7" height="7" rx="2" fill="#34d399"/><rect x="2" y="11" width="7" height="7" rx="2" fill="#e879f9"/><rect x="11" y="11" width="7" height="7" rx="2" fill="#fbbf24"/></svg>
+    <span><b>homelab</b> · quanianitis-site</span>
+  </div>
+  <nav id="nav">
+    <a href="#path">Request path</a>
+    <a href="#pipeline">Pipeline</a>
+    <a href="#pointer">Pointer</a>
+    <a href="#pod">Pod &amp; nginx</a>
+    <a href="#storage">Storage</a>
+    <a href="#secrets">Secrets</a>
+    <a href="#failure">Failure modes</a>
+    <a href="#cutover">Cutover</a>
+    <a href="#ops">Ops</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ======================= HERO ======================= -->
+<section class="hero" style="border:0;margin:0;padding-top:76px" id="top">
+  <div class="eyebrow">homelab · ceph s3 · envoy gateway · github actions</div>
+  <h1>How <em>staging.quanianitis.com</em> is served from a single-node homelab</h1>
+  <p class="lede">
+    The blog is a static export. Publishing it is <strong>an <code>rclone copy</code> into Ceph</strong> plus
+    <strong>a one-line commit</strong> to the homelab repo. Rollback is that line, edited back.
+    No image builds, no database, no persistent volume, no backup — everything is derived from git.
+  </p>
+  <div class="chips">
+    <span class="chip g"><b>1</b> node · <b>1</b> OSD · <b>3 GiB</b></span>
+    <span class="chip"><b>146</b> objects = <b>15.5 MiB</b> / release</span>
+    <span class="chip a"><b>pointer</b> = deploy &amp; rollback</span>
+    <span class="chip m"><b>0</b> PVC · <b>0</b> DB</span>
+    <span class="chip"><b>fail-closed</b> mirror</span>
+  </div>
+</section>
+
+<!-- ======================= 01 REQUEST PATH ======================= -->
+<section id="path">
+  <div class="sec-head"><span class="sec-n">01</span><h2>The request path</h2></div>
+  <p class="sec-sub">A reader's request crosses four systems before it reaches a file on disk — and none of them is object storage at request time.</p>
+
+  <figure class="fig rv">
+    <div class="fig-scroll">
+    <svg class="dg" viewBox="0 0 1280 500" role="img" aria-labelledby="d1t">
+      <title id="d1t">Request path from a reader through Cloudflare, the VPS frp tunnel, Envoy Gateway, HTTPRoute, Service and the quanianitis-site pod to nginx; the pod mirrors its content from the Ceph RGW bucket at start.</title>
+
+      <!-- cluster container -->
+      <rect class="cluster" x="466" y="20" width="798" height="458" rx="18"/>
+      <text x="486" y="46" class="cl">homelab · k3s · single node · namespace quanianitis-site</text>
+
+      <!-- reader -->
+      <rect class="bx" x="18" y="170" width="100" height="96" rx="12"/>
+      <text x="68" y="202" text-anchor="middle" class="h">Reader</text>
+      <text x="68" y="222" text-anchor="middle" class="s">browser</text>
+      <text x="68" y="240" text-anchor="middle" class="s">anywhere</text>
+
+      <!-- cloudflare -->
+      <rect class="a-cf" x="164" y="126" width="140" height="184" rx="12"/>
+      <text x="234" y="154" text-anchor="middle" class="h ta">Cloudflare</text>
+      <text x="234" y="176" text-anchor="middle" class="s">DNS proxied</text>
+      <text x="234" y="194" text-anchor="middle" class="s">Access app</text>
+      <text x="234" y="212" text-anchor="middle" class="n">staging_quanianitis_com</text>
+      <text x="234" y="230" text-anchor="middle" class="n">no session → 302 login</text>
+      <text x="234" y="254" text-anchor="middle" class="n">edge TLS</text>
+      <text x="234" y="276" text-anchor="middle" class="n">only gates proxied</text>
+      <text x="234" y="290" text-anchor="middle" class="n">hostnames</text>
+
+      <!-- vps -->
+      <rect class="a-vps" x="340" y="152" width="110" height="136" rx="12"/>
+      <text x="395" y="181" text-anchor="middle" class="h tv">VPS</text>
+      <text x="395" y="202" text-anchor="middle" class="m">47.250.55.24</text>
+      <text x="395" y="221" text-anchor="middle" class="s">:443</text>
+      <text x="395" y="245" text-anchor="middle" class="s">frps</text>
+      <text x="395" y="262" text-anchor="middle" class="n">tunnel server</text>
+
+      <!-- frpc -->
+      <rect class="a-vps" x="482" y="176" width="100" height="88" rx="10"/>
+      <text x="532" y="206" text-anchor="middle" class="m">frpc</text>
+      <text x="532" y="224" text-anchor="middle" class="n">tunnel</text>
+      <text x="532" y="240" text-anchor="middle" class="n">client</text>
+
+      <!-- envoy gateway -->
+      <rect class="a-gw" x="614" y="116" width="176" height="196" rx="12"/>
+      <text x="702" y="144" text-anchor="middle" class="h tb">Envoy Gateway</text>
+      <text x="702" y="163" text-anchor="middle" class="s">public</text>
+      <text x="702" y="190" text-anchor="middle" class="s">listener</text>
+      <text x="702" y="208" text-anchor="middle" class="m">site-staging</text>
+      <text x="702" y="236" text-anchor="middle" class="n">TLS terminates here</text>
+      <text x="702" y="253" text-anchor="middle" class="n">LE cert · DNS-01</text>
+      <text x="702" y="272" text-anchor="middle" class="n">SecurityPolicy</text>
+      <text x="702" y="288" text-anchor="middle" class="n">site-noauth · no auth</text>
+
+      <!-- httproute -->
+      <rect class="a-gw" x="824" y="136" width="128" height="72" rx="10"/>
+      <text x="888" y="162" text-anchor="middle" class="m">HTTPRoute</text>
+      <text x="888" y="180" text-anchor="middle" class="n">quanianitis-site</text>
+      <text x="888" y="196" text-anchor="middle" class="n">matches host</text>
+
+      <!-- service -->
+      <rect class="a-gw" x="824" y="240" width="128" height="66" rx="10"/>
+      <text x="888" y="264" text-anchor="middle" class="m">Service</text>
+      <text x="888" y="281" text-anchor="middle" class="n">ClusterIP :80</text>
+      <text x="888" y="296" text-anchor="middle" class="n">→ pod :8080</text>
+
+      <!-- pod -->
+      <rect class="podc" x="1000" y="96" width="252" height="300" rx="14"/>
+      <text x="1014" y="120" class="h tc">Pod quanianitis-site</text>
+      <rect class="a-out" x="1014" y="132" width="224" height="74" rx="10"/>
+      <text x="1126" y="154" text-anchor="middle" class="m">init · mirror-release</text>
+      <text x="1126" y="172" text-anchor="middle" class="n">rclone lsf guard</text>
+      <text x="1126" y="188" text-anchor="middle" class="n">rclone copy → /srv/site</text>
+      <rect class="vol" x="1014" y="222" width="224" height="54" rx="10"/>
+      <text x="1126" y="244" text-anchor="middle" class="m">/srv/site</text>
+      <text x="1126" y="262" text-anchor="middle" class="n">emptyDir · 256Mi</text>
+      <rect class="a-pod" x="1014" y="300" width="224" height="80" rx="10"/>
+      <text x="1126" y="328" text-anchor="middle" class="m">nginx :8080</text>
+      <text x="1126" y="346" text-anchor="middle" class="n">nginx-unprivileged</text>
+      <text x="1126" y="363" text-anchor="middle" class="n">probe /healthz</text>
+      <line class="ln ln-c" x1="1126" y1="206" x2="1126" y2="220" marker-end="url(#ar-c)"/>
+      <line class="ln ln-c" x1="1126" y1="276" x2="1126" y2="298" marker-end="url(#ar-c)"/>
+
+      <!-- rgw -->
+      <rect class="a-ceph" x="614" y="352" width="336" height="112" rx="12"/>
+      <text x="782" y="378" text-anchor="middle" class="h tg">Rook · Ceph RGW · ns rook-ceph</text>
+      <text x="782" y="398" text-anchor="middle" class="m">rook-ceph-rgw-site.rook-ceph.svc:80</text>
+      <text x="782" y="420" text-anchor="middle" class="s">bucket quanianitis-site · owner site-publisher</text>
+      <text x="782" y="438" text-anchor="middle" class="n">releases/&lt;sha&gt;/ · 146 objects · 15.5 MiB</text>
+      <text x="782" y="456" text-anchor="middle" class="n">source of truth · plain HTTP, pod network only</text>
+
+      <!-- edges -->
+      <line class="ln" x1="118" y1="218" x2="160" y2="218" marker-end="url(#ar)"/>
+      <text class="lbl" x="139" y="208" text-anchor="middle">HTTPS</text>
+      <line class="ln" x1="304" y1="218" x2="336" y2="218" marker-end="url(#ar)"/>
+      <text class="lbl" x="320" y="208" text-anchor="middle">origin</text>
+      <line class="ln" x1="450" y1="218" x2="478" y2="218" marker-end="url(#ar)"/>
+      <text class="lbl" x="464" y="208" text-anchor="middle">frp</text>
+      <line class="ln" x1="582" y1="218" x2="610" y2="218" marker-end="url(#ar)"/>
+      <text class="lbl" x="596" y="208" text-anchor="middle">TCP</text>
+      <line class="ln" x1="790" y1="172" x2="821" y2="172" marker-end="url(#ar)"/>
+      <line class="ln" x1="888" y1="208" x2="888" y2="238" marker-end="url(#ar)"/>
+      <text class="lbl" x="896" y="228">backend :80</text>
+
+      <!-- corridor arrows: service -> nginx, RGW -> init -->
+      <path class="ln ln-c" d="M952 273 H982 V340 H1014" marker-end="url(#ar-c)"/>
+      <path class="ln ln-g" d="M950 388 H966 V169 H1014" marker-end="url(#ar-g)"/>
+    </svg>
+    </div>
+    <figcaption>
+      <span class="fig-n">FIG 1</span>
+      <span class="fig-t">Request path: Cloudflare → VPS frp tunnel → Envoy Gateway → HTTPRoute → Service → nginx. Green = content pulled from Ceph at pod start, not per request.</span>
+      <span class="legend">
+        <span><i style="background:#f59e0b"></i>edge / Access</span>
+        <span><i style="background:#a78bfa"></i>tunnel</span>
+        <span><i style="background:#38bdf8"></i>Envoy Gateway</span>
+        <span><i style="background:#22d3ee"></i>pod / nginx</span>
+        <span><i style="background:#34d399"></i>Ceph</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="prose">
+    <p><strong>Cloudflare is the front door</strong> and the only place a login is demanded: <code>staging.quanianitis.com</code> is a proxied A record to the VPS, and the Access application <code>staging_quanianitis_com</code> only evaluates proxied hostnames. DNS-only would silently open the preview. (Production <code>quanianitis.com</code> is also proxied but has no Access app — it is a public blog.)</p>
+    <p><strong>The origin has a real certificate.</strong> cert-manager issues a Let's Encrypt cert for the single name via DNS-01 through Cloudflare (<code>gateway/staging-quanianitis-com-tls</code>, ECDSA, renewed 360h before expiry). Envoy's listener <code>site-staging</code> terminates TLS on 443; nothing listens on 80.</p>
+    <p><strong>Two cluster-level details make this hostname different from every other one on the gateway.</strong> A route must bind to the dedicated listener (hostname match is exact), and the listener carries a no-op <code>SecurityPolicy</code> that overrides the gateway-wide Dex OIDC + allowlist policy. Without it, every visitor would be bounced through a login the blog does not need — Access one layer up is the gate.</p>
+    <p><strong>The pod is self-contained by the time a request arrives.</strong> The init container mirrors the release prefix from Ceph into an <code>emptyDir</code>; nginx serves those bytes. If the RGW pod is down, readers do not notice — the only thing that touches Ceph on the request path is a pod restart.</p>
+  </div>
+</section>
+
+<!-- ======================= 02 PIPELINE ======================= -->
+<section id="pipeline">
+  <div class="sec-head"><span class="sec-n">02</span><h2>Publishing: from git push to live</h2></div>
+  <p class="sec-sub">One GitHub Actions workflow owns the whole thing. The order of the steps <em>is</em> the safety model: bytes land in an immutable prefix first, and nothing is served until a separate commit points at them.</p>
+
+  <figure class="fig rv">
+    <div class="fig-scroll">
+    <svg class="dg" viewBox="0 0 1280 640" role="img" aria-labelledby="d2t">
+      <title id="d2t">Sequence diagram of the upload workflow: blog push triggers build, rclone upload to an immutable release prefix, rclone check, pointer commit to the homelab repo, ArgoCD sync, new pod mirrors and becomes ready, old pod terminates, then old releases are pruned.</title>
+
+      <!-- actors -->
+      <rect class="a-pod" x="10" y="14" width="164" height="62" rx="10"/>
+      <text x="92" y="38" text-anchor="middle" class="h tc">blog repo</text>
+      <text x="92" y="56" text-anchor="middle" class="n">ianqchan/quanianitis.com</text>
+
+      <rect class="a-ci" x="210" y="14" width="164" height="62" rx="10"/>
+      <text x="292" y="38" text-anchor="middle" class="h tp">GitHub Actions</text>
+      <text x="292" y="56" text-anchor="middle" class="n">upload.yaml</text>
+
+      <rect class="a-ceph" x="420" y="14" width="164" height="62" rx="10"/>
+      <text x="502" y="38" text-anchor="middle" class="h tg">Ceph bucket</text>
+      <text x="502" y="56" text-anchor="middle" class="n">quanianitis-site</text>
+
+      <rect class="a-git" x="630" y="14" width="164" height="62" rx="10"/>
+      <text x="712" y="38" text-anchor="middle" class="h ta">homelab git</text>
+      <text x="712" y="56" text-anchor="middle" class="n">release.conf</text>
+
+      <rect class="a-gw" x="840" y="14" width="164" height="62" rx="10"/>
+      <text x="922" y="38" text-anchor="middle" class="h tb">ArgoCD</text>
+      <text x="922" y="56" text-anchor="middle" class="n">auto-sync</text>
+
+      <rect class="a-pod" x="1052" y="14" width="164" height="62" rx="10"/>
+      <text x="1134" y="38" text-anchor="middle" class="h tc">Pod</text>
+      <text x="1134" y="56" text-anchor="middle" class="n">quanianitis-site</text>
+
+      <!-- lifelines -->
+      <line class="lifeline" x1="92" y1="76" x2="92" y2="600"/>
+      <line class="lifeline" x1="292" y1="76" x2="292" y2="600"/>
+      <line class="lifeline" x1="502" y1="76" x2="502" y2="600"/>
+      <line class="lifeline" x1="712" y1="76" x2="712" y2="600"/>
+      <line class="lifeline" x1="922" y1="76" x2="922" y2="600"/>
+      <line class="lifeline" x1="1134" y1="76" x2="1134" y2="600"/>
+
+      <!-- 1 push -->
+      <line class="ln ln-p" x1="92" y1="118" x2="288" y2="118" marker-end="url(#ar-p)"/>
+      <text class="lbl" x="192" y="94" text-anchor="middle">push: data/** · public/**</text>
+      <text class="lbl" x="192" y="107" text-anchor="middle">or workflow_dispatch</text>
+
+      <!-- 2 build self-call -->
+      <path class="ln ln-m" d="M292 150 H344 V180 H300" marker-end="url(#ar-m)"/>
+      <text class="lbl" x="352" y="160">yarn build (EXPORT=1)</text>
+      <text class="lbl" x="352" y="174">→ ./out · 146 files</text>
+
+      <!-- 3 upload -->
+      <line class="ln ln-g" x1="292" y1="214" x2="498" y2="214" marker-end="url(#ar-g)"/>
+      <text class="lbl lbl-g" x="397" y="190" text-anchor="middle">rclone copy ./out → releases/&lt;sha&gt;/</text>
+      <text class="lbl" x="397" y="203" text-anchor="middle">immutable prefix · nothing served yet</text>
+
+      <!-- 4 check -->
+      <line class="ln ln-g" x1="292" y1="262" x2="498" y2="262" marker-end="url(#ar-g)"/>
+      <text class="lbl lbl-g" x="397" y="238" text-anchor="middle">rclone check --one-way</text>
+      <text class="lbl" x="397" y="251" text-anchor="middle">every file present · same size + MD5</text>
+
+      <!-- 5 pointer commit -->
+      <line class="ln ln-a" x1="292" y1="310" x2="708" y2="310" marker-end="url(#ar-a)"/>
+      <text class="lbl lbl-a" x="502" y="286" text-anchor="middle">commit prefix=releases/&lt;sha&gt; → push main</text>
+      <text class="lbl" x="502" y="299" text-anchor="middle">this commit is the deploy</text>
+
+      <!-- 6 argo sync -->
+      <line class="ln ln-a" x1="712" y1="358" x2="918" y2="358" marker-end="url(#ar-a)"/>
+      <text class="lbl lbl-a" x="817" y="334" text-anchor="middle">auto-sync (poll ≤ 3 min)</text>
+      <text class="lbl" x="817" y="347" text-anchor="middle">renders kustomize from HEAD</text>
+
+      <!-- 7 new replicaset -->
+      <line class="ln ln-c" x1="922" y1="404" x2="1130" y2="404" marker-end="url(#ar-c)"/>
+      <text class="lbl lbl-c" x="1026" y="380" text-anchor="middle">new ConfigMap hash → new ReplicaSet</text>
+      <text class="lbl" x="1026" y="393" text-anchor="middle">maxSurge 1 · maxUnavailable 0</text>
+
+      <!-- 8 mirror -->
+      <line class="ln ln-g" x1="1134" y1="450" x2="506" y2="450" marker-end="url(#ar-g)"/>
+      <text class="lbl lbl-g" x="817" y="426" text-anchor="middle">init: rclone lsf guard, then rclone copy</text>
+      <text class="lbl" x="817" y="439" text-anchor="middle">old pod still serving while mirroring</text>
+
+      <!-- 9 ready self-call -->
+      <path class="ln ln-c" d="M1134 476 H1082 V504 H1128" marker-end="url(#ar-c)"/>
+      <text class="lbl lbl-c" x="1072" y="486" text-anchor="end">readiness /healthz</text>
+      <text class="lbl lbl-c" x="1072" y="499" text-anchor="end">→ Ready</text>
+
+      <!-- 10 prune -->
+      <line class="ln ln-g ln-d" x1="292" y1="560" x2="498" y2="560" marker-end="url(#ar-g)"/>
+      <text class="lbl lbl-g" x="397" y="536" text-anchor="middle">prune releases older than 90 days</text>
+      <text class="lbl" x="397" y="549" text-anchor="middle">best effort · never the live sha</text>
+
+      <!-- fail closed callout -->
+      <rect class="callout" x="1030" y="530" width="236" height="76" rx="10"/>
+      <text x="1046" y="550" class="n tc">fail closed</text>
+      <text x="1046" y="566" class="n">prefix empty / missing →</text>
+      <text x="1046" y="580" class="n">init exits 1 → never Ready →</text>
+      <text x="1046" y="594" class="n">old pod keeps serving</text>
+    </svg>
+    </div>
+    <figcaption>
+      <span class="fig-n">FIG 2</span>
+      <span class="fig-t">upload.yaml, top to bottom. Visitors only ever see one complete release: the switch happens at the "Ready" step, never before.</span>
+      <span class="legend">
+        <span><i style="background:#f472b6"></i>blog trigger</span>
+        <span><i style="background:#e879f9"></i>Actions</span>
+        <span><i style="background:#34d399"></i>bucket</span>
+        <span><i style="background:#fbbf24"></i>homelab git / ArgoCD</span>
+        <span><i style="background:#22d3ee"></i>pod</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="prose">
+    <p><strong>Two steps, and the order is the design.</strong> The export is uploaded to <code>releases/&lt;git-sha&gt;/</code> and then verified one-way (every local file exists remotely with the same size and MD5). Nothing points at it yet, so a partial or failed upload is invisible. Only then does the workflow clone the homelab repo, rewrite the single <code>prefix=</code> line, and push — that commit is the deploy.</p>
+    <p><strong>The guard before the <code>sed</code></strong> rejects anything that is not a bare hex sha, because the value is interpolated into a sed replacement, a commit message and an object key. A no-diff check makes re-runs of an already-deployed sha a quiet success rather than a failed commit.</p>
+    <p><strong>Pruning is deliberately best-effort</strong> (<code>continue-on-error</code>) and explicitly excludes the sha being deployed: the cluster has one 3 GiB OSD, so old releases are a real cost, but failing to tidy up must never fail a publish — and a blog left untouched for months must not prune its own live release.</p>
+    <p><strong>Workflow triggers:</strong> pushes touching <code>data/**</code> or <code>public/**</code>, <code>workflow_dispatch</code>, and GitHub <code>release</code> events. Release events run a different job (<code>deploy-production</code>) that uploads to GCS with Workload Identity — that is production, and it is untouched.</p>
+  </div>
+</section>
+
+<!-- ======================= 03 POINTER ======================= -->
+<section id="pointer">
+  <div class="sec-head"><span class="sec-n">03</span><h2>The pointer, and why rollback is instant</h2></div>
+  <p class="sec-sub">The whole deployment state of the site is one line in one committed file. Kubernetes has no idea what a release is — it only sees a ConfigMap whose <em>name</em> changes when that line changes.</p>
+
+  <figure class="fig rv">
+    <div class="fig-scroll">
+    <svg class="dg" viewBox="0 0 1280 560" role="img" aria-labelledby="d3t">
+      <title id="d3t">The pointer chain: release.conf prefix selects an immutable release prefix in the bucket; kustomize content-hashes the ConfigMap name, which changes the pod template and creates a new ReplicaSet. Prev, rollback flips the prefix back and the same chain produces a pod that mirrors the previous release.</title>
+
+      <!-- bucket -->
+      <rect class="panel" x="20" y="56" width="230" height="464" rx="12"/>
+      <text x="36" y="82" class="h tb">bucket quanianitis-site</text>
+      <text x="36" y="100" class="n">immutable prefixes under releases/</text>
+
+      <rect class="a-bucket" x="40" y="130" width="190" height="92" rx="10"/>
+      <text x="135" y="154" text-anchor="middle" class="m">releases/278e17c</text>
+      <text x="135" y="172" text-anchor="middle" class="n">146 objects · 15.5 MiB</text>
+      <text x="135" y="188" text-anchor="middle" class="n">mirrored when the</text>
+      <text x="135" y="204" text-anchor="middle" class="n">ConfigMap hash is 959t7mmb7k</text>
+
+      <rect class="a-bucket" x="40" y="310" width="190" height="92" rx="10"/>
+      <text x="135" y="334" text-anchor="middle" class="m">releases/1c9ca2950…</text>
+      <text x="135" y="352" text-anchor="middle" class="n">146 objects · 15.5 MiB</text>
+      <text x="135" y="368" text-anchor="middle" class="n">mirrored when the</text>
+      <text x="135" y="384" text-anchor="middle" class="n">ConfigMap hash is 96847hfcbg</text>
+
+      <text x="36" y="440" class="n">written once by rclone copy,</text>
+      <text x="36" y="456" class="n">never overwritten in place.</text>
+      <text x="36" y="478" class="n">a rollback re-points; no</text>
+      <text x="36" y="494" class="n">bytes move.</text>
+
+      <!-- commit cards -->
+      <rect class="a-git" x="300" y="90" width="270" height="168" rx="12"/>
+      <text x="316" y="116" class="h ta">commit A · release.conf</text>
+      <rect class="bx" x="316" y="126" width="238" height="40" rx="7"/>
+      <text x="326" y="143" class="m">prefix=releases/278e17c…</text>
+      <text x="326" y="158" class="n">(40-char git sha)</text>
+      <text x="316" y="190" class="n">configMapGenerator name hash:</text>
+      <text x="316" y="208" class="m tc">quanianitis-site-s3-959t7mmb7k</text>
+      <text x="316" y="236" class="n">pushed by CI as quanianitis-ci</text>
+
+      <rect class="a-git" x="300" y="310" width="270" height="168" rx="12"/>
+      <text x="316" y="336" class="h ta">commit B · release.conf</text>
+      <rect class="bx" x="316" y="346" width="238" height="40" rx="7"/>
+      <text x="326" y="363" class="m">prefix=releases/1c9ca2950…</text>
+      <text x="326" y="378" class="n">(40-char git sha)</text>
+      <text x="316" y="410" class="n">configMapGenerator name hash:</text>
+      <text x="316" y="428" class="m tp">quanianitis-site-s3-96847hfcbg</text>
+      <text x="316" y="456" class="n">pushed by CI or by rollback</text>
+
+      <!-- card -> bucket -->
+      <path class="ln ln-a" d="M300 176 H236" marker-end="url(#ar-a)"/>
+      <path class="ln ln-a" d="M300 394 H266 V356 H236" marker-end="url(#ar-a)"/>
+
+      <!-- card -> panel -->
+      <path class="ln ln-a" d="M572 175 H616" marker-end="url(#ar-a)"/>
+      <path class="ln ln-a" d="M572 394 H616" marker-end="url(#ar-a)"/>
+
+      <!-- panel A -->
+      <rect class="panel" x="620" y="90" width="640" height="170" rx="12"/>
+      <text x="636" y="114" class="h tb">When prefix = releases/278e17c</text>
+
+      <rect class="a-gw" x="636" y="146" width="180" height="66" rx="10"/>
+      <text x="726" y="170" text-anchor="middle" class="m">ConfigMap</text>
+      <text x="726" y="187" text-anchor="middle" class="n">quanianitis-site-s3-</text>
+      <text x="726" y="201" text-anchor="middle" class="n tc">959t7mmb7k</text>
+
+      <rect class="a-pod" x="846" y="146" width="180" height="66" rx="10"/>
+      <text x="936" y="170" text-anchor="middle" class="m">new pod template</text>
+      <text x="936" y="187" text-anchor="middle" class="n">content hash changed</text>
+      <text x="936" y="201" text-anchor="middle" class="n">→ new ReplicaSet</text>
+
+      <rect class="a-bucket" x="1056" y="146" width="180" height="66" rx="10"/>
+      <text x="1146" y="170" text-anchor="middle" class="m">Pod mirrors</text>
+      <text x="1146" y="187" text-anchor="middle" class="n">releases/278e17c</text>
+      <text x="1146" y="201" text-anchor="middle" class="n">146 objects</text>
+
+      <path class="ln" d="M817 179 H843" marker-end="url(#ar)"/>
+      <path class="ln" d="M1027 179 H1053" marker-end="url(#ar)"/>
+      <text x="636" y="240" class="n">maxSurge 1 · maxUnavailable 0 — the old pod is terminated only after the new one passes /healthz.</text>
+
+      <!-- panel B -->
+      <rect class="panel" x="620" y="320" width="640" height="170" rx="12"/>
+      <text x="636" y="344" class="h tb">When prefix = releases/1c9ca2950…</text>
+
+      <rect class="a-gw" x="636" y="376" width="180" height="66" rx="10"/>
+      <text x="726" y="400" text-anchor="middle" class="m">ConfigMap</text>
+      <text x="726" y="417" text-anchor="middle" class="n">quanianitis-site-s3-</text>
+      <text x="726" y="431" text-anchor="middle" class="n tp">96847hfcbg</text>
+
+      <rect class="a-pod" x="846" y="376" width="180" height="66" rx="10"/>
+      <text x="936" y="400" text-anchor="middle" class="m">new pod template</text>
+      <text x="936" y="417" text-anchor="middle" class="n">content hash changed</text>
+      <text x="936" y="431" text-anchor="middle" class="n">→ new ReplicaSet</text>
+
+      <rect class="a-bucket" x="1056" y="376" width="180" height="66" rx="10"/>
+      <text x="1146" y="400" text-anchor="middle" class="m">Pod mirrors</text>
+      <text x="1146" y="417" text-anchor="middle" class="n">releases/1c9ca2950…</text>
+      <text x="1146" y="431" text-anchor="middle" class="n">146 objects</text>
+
+      <path class="ln" d="M817 409 H843" marker-end="url(#ar)"/>
+      <path class="ln" d="M1027 409 H1053" marker-end="url(#ar)"/>
+      <text x="636" y="470" class="n">same mechanics, other direction: a rollback is commit A applied again.</text>
+
+      <!-- rollback arrow -->
+      <path class="ln ln-c" d="M940 262 V316" marker-end="url(#ar-c)"/>
+      <text x="948" y="294" class="lbl-c">rollback: flip the prefix back &amp; push</text>
+    </svg>
+    </div>
+    <figcaption>
+      <span class="fig-n">FIG 3</span>
+      <span class="fig-t">The pointer chain. One line changes → the ConfigMap's content hash changes → the Deployment spec changes → Kubernetes performs an ordinary rolling update.</span>
+      <span class="legend">
+        <span><i style="background:#38bdf8"></i>bucket</span>
+        <span><i style="background:#fbbf24"></i>git pointer</span>
+        <span><i style="background:#22d3ee"></i>pod / rollout</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="split">
+    <pre class="code"><span class="c"># infra/charts/quanianitis-site/release.conf</span>
+<span class="p">prefix</span>=releases/1c9ca29506948658217219138a36a85d0d962b5e
+<span class="p">endpoint</span>=http://rook-ceph-rgw-site.rook-ceph.svc:80
+<span class="p">bucket</span>=quanianitis-site
+
+<span class="c"># kustomization.yaml — the two content-hashed ConfigMaps</span>
+configMapGenerator:
+  - name: quanianitis-site-s3
+    envs: [release.conf]
+  - name: quanianitis-site-nginx
+    files:
+      - default.conf=nginx/default.conf
+      - security-headers.conf=nginx/security-headers.conf</pre>
+    <pre class="code"><span class="c"># the pod template references the generated names</span>
+<span class="c"># (kustomize rewrites the name to name-&lt;hash&gt;)</span>
+envFrom:
+  - configMapRef:
+      name: quanianitis-site-s3
+volumes:
+  - name: nginx-conf
+    configMap:
+      name: quanianitis-site-nginx
+
+<span class="c"># manual rollback / roll-forward, same workflow</span>
+gh workflow run rollback-staging.yaml \
+  -R ianqchan/quanianitis.com \
+  -f release=278e17c
+
+<span class="c"># the workflow first proves the prefix is non-empty,</span>
+<span class="c"># then runs the same sed + commit + push as upload.yaml.</span></pre>
+  </div>
+
+  <div class="prose">
+    <p><strong>Why a hash and not a restart?</strong> Because editing <code>release.conf</code> would otherwise change the contents of a ConfigMap that running pods never re-read. <code>configMapGenerator</code> appends a hash of the content to the ConfigMap's name; the Deployment references the generated name in an <code>envFrom</code> and a volume, so a pointer change <em>is</em> a pod template change, and Kubernetes does what it always does: a new ReplicaSet, a rolling update. No custom controller, no webhook, no watch loop.</p>
+    <p><strong>The same trick rolls the pod when nginx config changes.</strong> <code>quanianitis-site-nginx-&lt;hash&gt;</code> covers both <code>default.conf</code> and <code>security-headers.conf</code>, so a config edit ships through git like a release would.</p>
+    <p><strong>Rollback is a pointer flip, not a rebuild.</strong> The old prefix is still in the bucket (90-day prune excludes the live sha, and old prefixes are never modified). <code>rollback-staging.yaml</code> takes a <code>release</code> sha, checks that <code>releases/&lt;sha&gt;/</code> actually has objects, and runs the same <code>sed</code> + commit + push. It was exercised end to end in both directions during the final checks: ArgoCD synced within a couple of minutes and the new pod mirrored the older 146 objects.</p>
+  </div>
+</section>
+
+<!-- ======================= 04 POD & NGINX ======================= -->
+<section id="pod">
+  <div class="sec-head"><span class="sec-n">04</span><h2>Inside the pod: mirror, then serve</h2></div>
+  <p class="sec-sub">Two containers in sequence and three volumes. The init container's only job is to make the site exist on local disk — or refuse to let the pod start.</p>
+
+  <figure class="fig rv">
+    <div class="fig-scroll">
+    <svg class="dg" viewBox="0 0 1280 650" role="img" aria-labelledby="d4t">
+      <title id="d4t">Pod internals and nginx request handling: the mirror-release init container copies the release prefix into the /srv/site emptyDir; nginx serves it with specific location rules for hashed assets, public static files, healthz, try_files and 404 handling.</title>
+
+      <!-- pod -->
+      <rect class="podc" x="20" y="30" width="540" height="560" rx="16"/>
+      <text x="40" y="58" class="h tc">Pod quanianitis-site · replicas 1 · RollingUpdate maxUnavailable 0</text>
+
+      <rect class="a-out" x="44" y="104" width="224" height="150" rx="10"/>
+      <text x="56" y="128" class="m">init · mirror-release</text>
+      <text x="56" y="146" class="n">rclone:1.67.0</text>
+      <text x="56" y="166" class="n">1. rclone lsf &lt;prefix&gt;</text>
+      <text x="56" y="182" class="n">     empty → exit 1</text>
+      <text x="56" y="202" class="n">2. rclone copy → /srv/site</text>
+      <text x="56" y="218" class="n">     --exclude CACHEDIR.TAG</text>
+      <text x="56" y="236" class="n">3. exit 0 → nginx starts</text>
+
+      <rect class="a-pod" x="44" y="314" width="224" height="172" rx="10"/>
+      <text x="56" y="340" class="m">nginx :8080</text>
+      <text x="56" y="360" class="n">nginx-unprivileged 1.27.4</text>
+      <text x="56" y="376" class="n">non-root · uid 101</text>
+      <text x="56" y="392" class="n">root /srv/site</text>
+      <text x="56" y="408" class="n">probes → /healthz</text>
+      <text x="56" y="428" class="n">config: default.conf +</text>
+      <text x="56" y="444" class="n">security-headers.conf</text>
+      <text x="56" y="460" class="n">(hashed ConfigMap)</text>
+      <text x="56" y="476" class="n">no reloads: pods roll</text>
+
+      <!-- volumes -->
+      <rect class="vol" x="316" y="104" width="220" height="62" rx="10"/>
+      <text x="426" y="128" text-anchor="middle" class="m">emptyDir · rclone-tmp 64Mi</text>
+      <text x="426" y="148" text-anchor="middle" class="n">rclone scratch / config</text>
+
+      <rect class="vol" x="316" y="196" width="220" height="78" rx="10"/>
+      <text x="426" y="220" text-anchor="middle" class="m">/srv/site · emptyDir 256Mi</text>
+      <text x="426" y="238" text-anchor="middle" class="n">the whole release, on disk</text>
+      <text x="426" y="254" text-anchor="middle" class="n">written by init, read by nginx</text>
+
+      <rect class="vol" x="316" y="314" width="220" height="104" rx="10"/>
+      <text x="426" y="338" text-anchor="middle" class="m">ConfigMap (hashed)</text>
+      <text x="426" y="356" text-anchor="middle" class="n">quanianitis-site-nginx-&lt;h&gt;</text>
+      <text x="426" y="374" text-anchor="middle" class="n">default.conf + security-headers</text>
+      <text x="426" y="392" text-anchor="middle" class="n">mounted via subPath</text>
+
+      <!-- volume edges -->
+      <path class="ln ln-c" d="M268 135 H312" marker-end="url(#ar-c)"/>
+      <text class="lbl" x="290" y="127" text-anchor="middle">scratch</text>
+      <path class="ln ln-c" d="M268 230 H312" marker-end="url(#ar-c)"/>
+      <text class="lbl" x="290" y="222" text-anchor="middle">writes</text>
+      <path class="ln ln-c" d="M360 274 V296 H156 V312" marker-end="url(#ar-c)"/>
+      <text class="lbl" x="258" y="291" text-anchor="middle">read-only</text>
+      <path class="ln ln-c" d="M316 366 H272" marker-end="url(#ar-c)"/>
+      <text class="lbl" x="294" y="358" text-anchor="middle">config</text>
+
+      <text x="40" y="520" class="n">no PVC — the release is re-derived from Ceph on every pod start</text>
+      <text x="40" y="538" class="n">images pinned: nginxinc/nginx-unprivileged:1.27.4-alpine · rclone:1.67.0</text>
+      <text x="40" y="556" class="n">uid 101 · non-root · emptyDir never persisted</text>
+
+      <!-- right: nginx flow -->
+      <rect class="bx" x="600" y="56" width="320" height="40" rx="20"/>
+      <text x="760" y="81" text-anchor="middle" class="m">GET /blog/ · Host: staging.quanianitis.com</text>
+      <path class="ln" d="M750 96 V128" marker-end="url(#ar)"/>
+
+      <rect class="a-git" x="600" y="130" width="300" height="56" rx="10"/>
+      <text x="612" y="154" class="m">rewrite ^(.+)/$ $1 permanent</text>
+      <text x="612" y="172" class="n">301 · relative Location: /blog</text>
+      <path class="ln" d="M750 186 V212" marker-end="url(#ar)"/>
+
+      <rect class="a-pod" x="600" y="214" width="300" height="48" rx="10"/>
+      <text x="612" y="236" class="m">location match</text>
+      <text x="612" y="252" class="n">longest prefix wins · regex locations last</text>
+
+      <!-- fan-out -->
+      <path class="ln" d="M750 262 L675 284" marker-end="url(#ar)"/>
+      <path class="ln" d="M750 262 L835 284" marker-end="url(#ar)"/>
+      <path class="ln" d="M750 262 L995 284" marker-end="url(#ar)"/>
+      <path class="ln" d="M750 262 L1155 284" marker-end="url(#ar)"/>
+
+      <rect class="bx" x="600" y="286" width="150" height="56" rx="10"/>
+      <text x="675" y="310" text-anchor="middle" class="m">/_next/static/</text>
+      <text x="675" y="328" text-anchor="middle" class="n">immutable · 1y · gzip</text>
+
+      <rect class="bx" x="760" y="286" width="150" height="56" rx="10"/>
+      <text x="835" y="310" text-anchor="middle" class="m">/static/</text>
+      <text x="835" y="328" text-anchor="middle" class="n">7 days · gzip</text>
+
+      <rect class="bx" x="920" y="286" width="150" height="56" rx="10"/>
+      <text x="995" y="310" text-anchor="middle" class="m">= /healthz</text>
+      <text x="995" y="328" text-anchor="middle" class="n">200 ok · no log</text>
+
+      <rect class="bx" x="1080" y="286" width="150" height="56" rx="10"/>
+      <text x="1155" y="310" text-anchor="middle" class="m">/</text>
+      <text x="1155" y="328" text-anchor="middle" class="n">try_files → page</text>
+
+      <!-- try_files callout -->
+      <rect class="callout" x="580" y="372" width="680" height="120" rx="12"/>
+      <text x="596" y="396" class="n tc">location / → try_files $uri $uri/index.html $uri.html =404</text>
+
+      <rect class="bx" x="596" y="414" width="150" height="58" rx="10"/>
+      <text x="671" y="438" text-anchor="middle" class="m">$uri</text>
+      <text x="671" y="456" text-anchor="middle" class="n">real file</text>
+
+      <rect class="bx" x="766" y="414" width="150" height="58" rx="10"/>
+      <text x="841" y="438" text-anchor="middle" class="m">$uri/index.html</text>
+      <text x="841" y="456" text-anchor="middle" class="n">directory</text>
+
+      <rect class="bx" x="936" y="414" width="150" height="58" rx="10"/>
+      <text x="1011" y="438" text-anchor="middle" class="m">$uri.html</text>
+      <text x="1011" y="456" text-anchor="middle" class="n">flat Next export</text>
+
+      <rect class="bx" x="1106" y="414" width="150" height="58" rx="10"/>
+      <text x="1181" y="438" text-anchor="middle" class="m">=404</text>
+      <text x="1181" y="456" text-anchor="middle" class="n">status kept</text>
+
+      <path class="ln" d="M748 443 H762" marker-end="url(#ar)"/>
+      <path class="ln" d="M918 443 H932" marker-end="url(#ar)"/>
+      <path class="ln" d="M1088 443 H1102" marker-end="url(#ar)"/>
+
+      <text x="580" y="514" class="n">The flat export writes about.html and blog/x.html — a GCS website bucket cannot resolve /about, this server can.</text>
+
+      <rect class="callout" x="580" y="526" width="680" height="58" rx="10"/>
+      <text x="596" y="548" class="n">error_page 404 /404.html · location = /404.html { internal; }</text>
+      <text x="596" y="570" class="n">internal: the file is served only for a 404, never fetched directly at /404.html</text>
+
+      <rect class="a-red" x="580" y="596" width="420" height="38" rx="10"/>
+      <text x="596" y="620" class="n em">location ~ /\. → deny all → 403 on any dotfile</text>
+    </svg>
+    </div>
+    <figcaption>
+      <span class="fig-n">FIG 4</span>
+      <span class="fig-t">Left: what is inside the pod. Right: what nginx does with a request, location by location — every rule here exists because a bug was found in the final checks.</span>
+      <span class="legend">
+        <span><i style="background:#34d399"></i>init (rclone)</span>
+        <span><i style="background:#22d3ee"></i>nginx</span>
+        <span><i style="background:#94a3b8"></i>volumes / rules</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="prose">
+    <p><strong>Init is fail-closed in one specific way.</strong> Before copying, it runs <code>rclone lsf</code> against the prefix and exits non-zero if nothing is listed. <code>rclone copy</code> of an empty source is itself a success, so without the guard a typo in <code>prefix</code> would produce a running pod serving a 404 for the home page. With it, a bad pointer cannot become a Ready pod (FIG 7).</p>
+    <p><strong>nginx is the stock unprivileged image</strong> (<code>nginxinc/nginx-unprivileged:1.27.4-alpine</code>, uid 101, listening on 8080). The chart mounts two files into <code>/etc/nginx/conf.d</code> and <code>/etc/nginx/snippets</code> from the hashed ConfigMap.</p>
+    <p><strong>What changed after the pentest and bug hunt:</strong></p>
+  </div>
+  <div class="grid">
+    <div class="card ok"><h3>try_files $uri $uri/index.html $uri.html =404</h3><p>Next's static export is flat. GCS could not resolve <code>/about</code>; nginx tries the real file, then a directory index, then the <code>.html</code> sibling.</p></div>
+    <div class="card ok"><h3>relative 301</h3><p><code>absolute_redirect off</code>: behind Envoy, nginx would build <code>http://staging…:8080/blog</code>. The rewrite now emits <code>Location: /blog</code>.</p></div>
+    <div class="card ok"><h3>gzip everywhere</h3><p><code>gzip_proxied any</code> + <code>gzip_types</code>: a post is ~480 KB of HTML; compressed it is ~40 KB.</p></div>
+    <div class="card ok"><h3>no version leak</h3><p><code>server_tokens off</code> → <code>Server: nginx</code> instead of <code>nginx/1.27.4</code>.</p></div>
+    <div class="card ok"><h3>404 that stays a 404</h3><p><code>error_page 404 /404.html</code> with an <code>internal</code> location — dead links never look alive to crawlers.</p></div>
+    <div class="card ok"><h3>cache policy per location</h3><p>Hashed chunks 1 year <code>immutable</code>, public static 7 days, pages <code>no-cache</code> so a pointer flip is visible immediately.</p></div>
+    <div class="card ok"><h3>security headers in every location</h3><p>nginx does not inherit <code>add_header</code> into a child location that sets its own, so <code>security-headers.conf</code> is included wherever a header is set.</p></div>
+    <div class="card ok"><h3>dotfiles denied</h3><p><code>location ~ /\.</code> → 403, so a stray <code>.env</code> or <code>.git</code> in an export is never served.</p></div>
+  </div>
+</section>
+
+<!-- ======================= 05 STORAGE ======================= -->
+<section id="storage">
+  <div class="sec-head"><span class="sec-n">05</span><h2>Storage: a small Ceph, and two ways in</h2></div>
+  <p class="sec-sub">Rook runs one single-node Ceph cluster for the whole homelab. The site has its own object store, bucket and user — and the bucket is reachable through two very different doors: the in-cluster RGW service (read) and a public path-prefixed S3 API (write).</p>
+
+  <figure class="fig rv">
+    <div class="fig-scroll">
+    <svg class="dg" viewBox="0 0 1280 600" role="img" aria-labelledby="d5t">
+      <title id="d5t">Storage topology: a single-node Rook Ceph cluster with one mon, one mgr and one 3 GiB OSD backing the site object store, bucket and users; GitHub Actions writes through the public storage.api.quanianitis.com endpoint which only routes the /quanianitis-site prefix to the RGW, while the pod reads through the in-cluster RGW service.</title>
+
+      <!-- cluster -->
+      <rect class="cluster" x="20" y="30" width="560" height="550" rx="16"/>
+      <text x="36" y="56" class="cl">homelab node quanianitis · rook-ceph · single node</text>
+
+      <rect class="a-ceph" x="36" y="76" width="264" height="136" rx="12"/>
+      <text x="48" y="100" class="h tg">rgw · site</text>
+      <text x="48" y="120" class="m">rook-ceph-rgw-site.rook-ceph.svc</text>
+      <text x="48" y="138" class="n">:80 · object store: quanianitis-site</text>
+      <text x="48" y="156" class="n">realm site · zonegroup site · zone site</text>
+      <text x="48" y="174" class="n">metadata pool + data pool</text>
+      <text x="48" y="192" class="n">1 replica · 3 GiB OSD</text>
+
+      <rect class="a-bucket" x="328" y="76" width="236" height="136" rx="12"/>
+      <text x="342" y="100" class="h tb">bucket quanianitis-site</text>
+      <text x="342" y="120" class="n">owner: site-publisher</text>
+      <text x="342" y="138" class="n">releases/&lt;sha&gt;/ · 146 objs · 15.5 MiB</text>
+      <text x="342" y="156" class="n">2 releases kept · 286 objs</text>
+      <text x="342" y="174" class="n">written by CI · read by pods</text>
+      <text x="342" y="192" class="n">no backup: derived from git</text>
+
+      <rect class="a-git" x="36" y="246" width="264" height="92" rx="12"/>
+      <text x="48" y="270" class="h ta">user site-publisher</text>
+      <text x="48" y="290" class="n">no admin caps · owns the bucket</text>
+      <text x="48" y="306" class="n">key lives in Secret …site-site-publisher</text>
+      <text x="48" y="322" class="n">also in GitHub environment `staging`</text>
+
+      <rect class="a-red" x="328" y="246" width="236" height="92" rx="12"/>
+      <text x="342" y="270" class="h em">user site-uploader</text>
+      <text x="342" y="290" class="n">admin caps (user:* bucket:*)</text>
+      <text x="342" y="306" class="n">toolbox only · not mounted</text>
+      <text x="342" y="322" class="n">never leaves rook-ceph</text>
+
+      <path class="ln ln-g" d="M300 262 H314 V144 H324" marker-end="url(#ar-g)"/>
+      <path class="ln ln-r" d="M446 246 V216" marker-end="url(#ar-r)"/>
+
+      <rect class="bx" x="40" y="380" width="128" height="78" rx="10"/>
+      <text x="104" y="406" text-anchor="middle" class="m">mon · 1</text>
+      <text x="104" y="424" text-anchor="middle" class="n">hostPath</text>
+      <text x="104" y="440" text-anchor="middle" class="n">/var/lib/rook</text>
+
+      <rect class="bx" x="184" y="380" width="128" height="78" rx="10"/>
+      <text x="248" y="406" text-anchor="middle" class="m">mgr · 1</text>
+      <text x="248" y="424" text-anchor="middle" class="n">dashboard off</text>
+
+      <rect class="a-ceph" x="328" y="380" width="128" height="78" rx="10"/>
+      <text x="392" y="406" text-anchor="middle" class="m">osd · 1</text>
+      <text x="392" y="424" text-anchor="middle" class="n">bluestore</text>
+      <text x="392" y="440" text-anchor="middle" class="n">3 GiB LV</text>
+
+      <rect class="vol" x="40" y="480" width="520" height="76" rx="10"/>
+      <text x="56" y="506" class="m">/dev/mapper/quanianitis--vg-ceph--osd</text>
+      <text x="56" y="526" class="n">LVM LV · 3 GiB · bluestore · 1 OSD · replica 1 · osd_memory_target 896Mi (floor)</text>
+      <text x="56" y="544" class="n">single OSD + replica 1 → HEALTH_WARN is expected and benign, HEALTH_ERR is not</text>
+
+      <path class="ln ln-g" d="M392 478 V462" marker-end="url(#ar-g)"/>
+      <text x="36" y="574" class="n">bucket + users come from values-cluster.yaml · OSD is the only real capacity limit</text>
+
+      <!-- right: public endpoint -->
+      <rect class="a-ci" x="620" y="76" width="200" height="66" rx="10"/>
+      <text x="632" y="102" class="h tp">GitHub Actions</text>
+      <text x="632" y="120" class="n">environment: staging</text>
+      <text x="632" y="134" class="n">rclone → S3 API</text>
+      <path class="ln ln-m" d="M820 109 H846" marker-end="url(#ar-m)"/>
+
+      <rect class="a-gw" x="850" y="76" width="250" height="66" rx="10"/>
+      <text x="862" y="100" class="h tb">storage.api.quanianitis.com</text>
+      <text x="862" y="118" class="n">listener api-https · *.api cert</text>
+      <text x="862" y="134" class="n">route-scoped no-auth policy</text>
+      <path class="ln" d="M975 142 V186" marker-end="url(#ar)"/>
+
+      <rect class="a-gw" x="850" y="190" width="250" height="78" rx="10"/>
+      <text x="862" y="214" class="m">HTTPRoute site-storage</text>
+      <text x="862" y="232" class="n">prefix /quanianitis-site only</text>
+      <text x="862" y="248" class="n">→ rgw site :80</text>
+      <text x="862" y="262" class="n">requestTimeout 10m (rclone PUT)</text>
+
+      <text x="1124" y="182" class="n em">unroutable</text>
+      <rect class="a-red" x="1120" y="190" width="140" height="32" rx="8"/>
+      <text x="1128" y="210" class="n">✗ / · ListBuckets</text>
+      <rect class="a-red" x="1120" y="228" width="140" height="32" rx="8"/>
+      <text x="1128" y="248" class="n">✗ /admin/*</text>
+      <rect class="a-red" x="1120" y="266" width="140" height="32" rx="8"/>
+      <text x="1128" y="286" class="n">✗ other buckets</text>
+      <rect class="a-red" x="1120" y="304" width="140" height="32" rx="8"/>
+      <text x="1128" y="324" class="n">✗ virtual-host style</text>
+
+      <path class="ln" d="M975 268 V314" marker-end="url(#ar)"/>
+
+      <rect class="a-ceph" x="850" y="316" width="250" height="60" rx="10"/>
+      <text x="862" y="340" class="h tg">rgw site · :80</text>
+      <text x="862" y="360" class="n">serves the one bucket over HTTP</text>
+
+      <!-- write path corridor -->
+      <path class="ln ln-g" d="M850 346 H836 V144 H568" marker-end="url(#ar-g)"/>
+      <text x="700" y="136" text-anchor="middle" class="lbl-g">writes releases/&lt;sha&gt;/</text>
+
+      <!-- mirror read -->
+      <path class="ln ln-g" d="M620 448 H592 V196 H568" marker-end="url(#ar-g)"/>
+      <text x="598" y="282" class="lbl-g">mirror read</text>
+
+      <rect class="a-pod" x="620" y="420" width="330" height="92" rx="10"/>
+      <text x="632" y="446" class="h tc">init mirror-release · in-cluster read</text>
+      <text x="632" y="466" class="n">http://rook-ceph-rgw-site.rook-ceph.svc:80</text>
+      <text x="632" y="482" class="n">bucket + prefix from ConfigMap quanianitis-site-s3</text>
+      <text x="632" y="498" class="n">rclone lsf guard → rclone copy → /srv/site</text>
+
+      <rect class="callout" x="980" y="420" width="280" height="96" rx="12"/>
+      <text x="994" y="442" class="n tc">public S3 surface</text>
+      <text x="994" y="462" class="n">anonymous → 403 AccessDenied XML</text>
+      <text x="994" y="478" class="n">SigV4 list / get / put / delete ok</text>
+      <text x="994" y="494" class="n">only /quanianitis-site is routable</text>
+      <text x="994" y="508" class="n">TLS ends at Envoy (api-https)</text>
+
+      <text x="620" y="552" class="n">Bucket reads on the request path: none. Only pod starts talk to Ceph.</text>
+      <text x="620" y="570" class="n">The publisher key can PUT/DELETE via the public endpoint; it lives only in GitHub + the cluster.</text>
+      <text x="620" y="588" class="n">radosgw-admin needs --rgw-realm=site --rgw-zonegroup=site --rgw-zone=site (toolbox only).</text>
+    </svg>
+    </div>
+    <figcaption>
+      <span class="fig-n">FIG 5</span>
+      <span class="fig-t">Left: the Ceph cluster and the bucket's two users. Right: the public S3 door is a path-prefixed route on Envoy to the same RGW; the pod's door is the RGW Service inside the cluster.</span>
+      <span class="legend">
+        <span><i style="background:#34d399"></i>Ceph / RGW</span>
+        <span><i style="background:#38bdf8"></i>bucket + routes</span>
+        <span><i style="background:#e879f9"></i>CI writer</span>
+        <span><i style="background:#22d3ee"></i>pod reader</span>
+        <span><i style="background:#f87171"></i>not exposed</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="prose">
+    <p><strong>Why Ceph and not a folder on the node?</strong> Because the point of the exercise was to serve from the homelab's Ceph S3, and Rook was already running. The cost is that the whole store shares one 3 GiB OSD with the rest of the cluster's object data, which is why releases are pruned and why <code>osd_memory_target</code> is held at its 896 MiB floor on this small node.</p>
+    <p><strong>The bucket is not the source of truth.</strong> Every byte in <code>quanianitis-site</code> can be regenerated by re-running the blog workflow; the deletion of the bucket is handled in the DR table of the README (§8) as a one-time bring-up plus a <code>workflow_dispatch</code>. There is deliberately no backup of it.</p>
+    <p><strong>The public endpoint is narrow on purpose.</strong> <code>storage.api.quanianitis.com</code> is a listener on the shared Envoy gateway with a wildcard <code>*.api</code> certificate; the route matches only the path prefix <code>/quanianitis-site</code> and forwards to the <code>site</code> RGW. Requests for <code>/</code>, <code>/admin/*</code>, other buckets or virtual-host style never reach it. A route-scoped empty SecurityPolicy strips the gateway's default auth for this path, because rclone speaks SigV4, not OIDC. Anonymous requests still get a proper 403 XML from RGW; <code>requestTimeout 10m</code> exists because a 146-file PUT from a GitHub runner is not fast.</p>
+    <p><strong>Bucket bring-up is one-time and manual</strong> (create with rclone <code>mkdir</code>, <code>bucket chown --uid=site-publisher</code>, annotate the Secret — README §3.5). Everything after that is the workflow. Useful recipes need the realm flags: <code>radosgw-admin</code> in the toolbox must be told <code>--rgw-realm=site --rgw-zonegroup=site --rgw-zone=site</code> because the store is not the default.</p>
+  </div>
+</section>
+
+<!-- ======================= 06 SECRETS ======================= -->
+<section id="secrets">
+  <div class="sec-head"><span class="sec-n">06</span><h2>Secrets: one key pair, copied, never in git</h2></div>
+  <p class="sec-sub">The publisher key is created by Rook, lives in one Secret, and reaches the pod's init container through an annotation-driven reflector. GitHub holds the same pair in the <code>staging</code> environment.</p>
+
+  <figure class="fig rv">
+    <div class="fig-scroll">
+    <svg class="dg" viewBox="0 0 1280 570" role="img" aria-labelledby="d6t">
+      <title id="d6t">Credential flow: the Rook-managed CephObjectStoreUser creates a Secret in rook-ceph holding the site-publisher access and secret keys; emberstack reflector copies it into the quanianitis-site namespace using annotations; the pod init container reads it via secretKeyRef; GitHub Actions holds the same pair plus HOMELAB_REPO_TOKEN; other credentials are Cloudflare API token, Cloudflare Access and the site-uploader admin key which stays in rook-ceph.</title>
+
+      <text x="20" y="34" class="cl">1 · ceph identity</text>
+      <text x="360" y="34" class="cl">2 · reflector copies it</text>
+      <text x="700" y="34" class="cl">3 · who consumes it</text>
+      <text x="1020" y="34" class="cl">4 · other credentials</text>
+
+      <!-- col 1 -->
+      <rect class="a-ceph" x="20" y="60" width="280" height="84" rx="10"/>
+      <text x="32" y="86" class="h tg">CephObjectStoreUser · site</text>
+      <text x="32" y="106" class="n">radosgw user: site-publisher</text>
+      <text x="32" y="122" class="n">owns bucket quanianitis-site · caps: none</text>
+      <path class="ln ln-g" d="M160 144 V176" marker-end="url(#ar-g)"/>
+
+      <rect class="a-git" x="20" y="180" width="280" height="84" rx="10"/>
+      <text x="32" y="206" class="h ta">Secret rook-ceph-object-user-…</text>
+      <text x="32" y="224" class="n">…-site-site-publisher · ns rook-ceph</text>
+      <text x="32" y="240" class="n">keys AccessKey · SecretKey (publisher pair)</text>
+      <text x="32" y="292" class="n em">⚠ the only in-cluster copy of these keys</text>
+      <text x="32" y="308" class="n">Rook recreates the Secret if deleted;</text>
+      <text x="32" y="324" class="n">never print it — rotate instead (§4.1)</text>
+
+      <!-- col 2 -->
+      <rect class="a-gw" x="360" y="60" width="280" height="84" rx="10"/>
+      <text x="372" y="86" class="h tb">emberstack/reflector</text>
+      <text x="372" y="106" class="n">watches Secrets carrying the</text>
+      <text x="372" y="122" class="n">reflection-allowed annotation</text>
+
+      <path class="ln ln-g" d="M300 200 H330 V102 H356" marker-end="url(#ar-g)"/>
+      <text x="334" y="94" class="lbl-g">watches</text>
+
+      <rect class="callout" x="360" y="170" width="280" height="104" rx="10"/>
+      <text x="372" y="190" class="n tc">annotations on the Secret</text>
+      <text x="372" y="208" class="n">reflection-allowed: "true"</text>
+      <text x="372" y="222" class="n">reflection-allowed-namespaces:</text>
+      <text x="372" y="236" class="n">  quanianitis-site</text>
+      <text x="372" y="250" class="n">reflection-auto-enabled: "true"</text>
+      <text x="372" y="264" class="n">reflection-auto-namespaces: quanianitis-site</text>
+
+      <path class="ln ln-g" d="M500 274 V306" marker-end="url(#ar-g)"/>
+
+      <rect class="a-git" x="360" y="310" width="280" height="78" rx="10"/>
+      <text x="372" y="336" class="h ta">Secret (same name) in quanianitis-site</text>
+      <text x="372" y="356" class="n">the mirrored copy the pod mounts</text>
+      <text x="372" y="372" class="n">no copy-paste, no manual sync</text>
+
+      <text x="360" y="416" class="n tc">rotation (README §4.1)</text>
+      <text x="360" y="436" class="n">1  delete the Rook Secret</text>
+      <text x="360" y="452" class="n">2  Rook recreates it with new keys</text>
+      <text x="360" y="468" class="n">3  re-add the 4 reflector annotations</text>
+      <text x="360" y="484" class="n">4  update the GitHub staging secrets</text>
+      <text x="360" y="500" class="n">5  kubectl rollout restart deploy</text>
+
+      <!-- col 3 -->
+      <rect class="a-pod" x="700" y="60" width="280" height="96" rx="10"/>
+      <text x="712" y="86" class="h tc">init · mirror-release</text>
+      <text x="712" y="106" class="n">env AWS_ACCESS_KEY_ID</text>
+      <text x="712" y="122" class="n">    AWS_SECRET_ACCESS_KEY</text>
+      <text x="712" y="138" class="n">from secretKeyRef → mirrored Secret</text>
+      <text x="712" y="152" class="n">nginx never sees them</text>
+
+      <path class="ln ln-g" d="M640 330 H664 V120 H696" marker-end="url(#ar-g)"/>
+      <text x="672" y="190" class="lbl-g">secretKeyRef</text>
+
+      <rect class="a-ci" x="700" y="220" width="280" height="116" rx="10"/>
+      <text x="712" y="244" class="h tp">GitHub Actions · env staging</text>
+      <text x="712" y="262" class="n">HOMELAB_S3_ENDPOINT</text>
+      <text x="712" y="277" class="n">  https://storage.api.quanianitis.com</text>
+      <text x="712" y="294" class="n">HOMELAB_S3_ACCESS_KEY</text>
+      <text x="712" y="309" class="n">HOMELAB_S3_SECRET_KEY</text>
+      <text x="712" y="324" class="n">  = the site-publisher key pair</text>
+
+      <rect class="a-ci" x="700" y="380" width="280" height="84" rx="10"/>
+      <text x="712" y="404" class="h tp">HOMELAB_REPO_TOKEN</text>
+      <text x="712" y="422" class="n">push access to ian-cq/homelab</text>
+      <text x="712" y="438" class="n">now: maintainer gh OAuth token</text>
+      <text x="712" y="454" class="n">ideal: fine-grained PAT, contents RW</text>
+
+      <path class="ln ln-m" d="M280 264 V540 H690 V300 H696" marker-end="url(#ar-m)"/>
+      <text x="485" y="534" text-anchor="middle" class="lbl-m">the same publisher key pair, set once as GitHub staging secrets</text>
+
+      <!-- col 4 -->
+      <rect class="a-red" x="1020" y="60" width="240" height="76" rx="10"/>
+      <text x="1032" y="86" class="h em">user site-uploader</text>
+      <text x="1032" y="106" class="n">admin caps · radosgw-admin</text>
+      <text x="1032" y="122" class="n">toolbox only · not mounted</text>
+
+      <rect class="a-cf" x="1020" y="156" width="240" height="76" rx="10"/>
+      <text x="1032" y="182" class="h ta">Cloudflare API token</text>
+      <text x="1032" y="202" class="n">DNS-01 for the site cert</text>
+      <text x="1032" y="218" class="n">Secret in ns cert-manager</text>
+
+      <rect class="a-cf" x="1020" y="252" width="240" height="76" rx="10"/>
+      <text x="1032" y="278" class="h ta">Cloudflare Access</text>
+      <text x="1032" y="298" class="n">app staging_quanianitis_com</text>
+      <text x="1032" y="314" class="n">the login gate for staging</text>
+
+      <rect class="callout" x="1020" y="400" width="240" height="96" rx="12"/>
+      <text x="1034" y="424" class="n tc">nothing in this path is in git</text>
+      <text x="1034" y="444" class="n">git holds names and pointers only:</text>
+      <text x="1034" y="460" class="n">Secret objects, ConfigMaps and</text>
+      <text x="1034" y="476" class="n">GitHub environment secrets are</text>
+      <text x="1034" y="492" class="n">where credentials actually live.</text>
+    </svg>
+    </div>
+    <figcaption>
+      <span class="fig-n">FIG 6</span>
+      <span class="fig-t">Credentials: one Rook-managed key pair, reflected into the site namespace for the init container and set as GitHub secrets for CI. Everything else stays where it already was.</span>
+      <span class="legend">
+        <span><i style="background:#34d399"></i>Ceph</span>
+        <span><i style="background:#fbbf24"></i>Secrets</span>
+        <span><i style="background:#e879f9"></i>GitHub</span>
+        <span><i style="background:#f59e0b"></i>Cloudflare</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="prose">
+    <p><strong>The pod never reads a Secret from another namespace.</strong> Kubernetes does not allow it. Rather than duplicate the credential by hand, the Rook-managed Secret in <code>rook-ceph</code> carries four <code>reflector</code> annotations; the reflector controller copies it into <code>quanianitis-site</code> under the same name, and the init container references it via <code>secretKeyRef</code> for <code>AWS_ACCESS_KEY_ID</code> / <code>AWS_SECRET_ACCESS_KEY</code>. The nginx container has no credentials at all.</p>
+    <p><strong>The annotations live on the Secret, so they vanish if Rook recreates it.</strong> That is the one manual step after a key rotation (or after any Rook change that re-reconciles the Secret). The README §4.1 gives the exact <code>kubectl annotate</code> command; the rotation order — delete, re-annotate, update GitHub, restart the deployment — is what keeps the pod and CI on the same key.</p>
+    <p><strong>GitHub Actions pushes the pointer with <code>HOMELAB_REPO_TOKEN</code>.</strong> Today that secret holds the maintainer's <code>gh</code> OAuth token (scopes include <code>repo</code> and <code>workflow</code>), which is broader than needed; swapping it for a fine-grained PAT limited to <code>ian-cq/homelab</code> with contents read/write is the recommended tightening and requires no workflow change.</p>
+    <p><strong>Everything else is unchanged by this design:</strong> the Cloudflare API token for DNS-01 lives in <code>cert-manager</code> (secret <code>62a-quanianitis-com-cloudflare-api</code>), Access is configured in <code>personal-infra</code>, and the admin <code>site-uploader</code> key stays inside <code>rook-ceph</code> for toolbox use only.</p>
+  </div>
+</section>
+
+<!-- ======================= 07 FAILURE ======================= -->
+<section id="failure">
+  <div class="sec-head"><span class="sec-n">07</span><h2>Failure modes: what breaks, and what doesn't</h2></div>
+  <p class="sec-sub">The design's one strong promise: a wrong pointer, a failed mirror or a dead bucket produces a <em>stuck rollout</em>, never a broken site. Three scenarios, in the order they occur.</p>
+
+  <figure class="fig rv">
+    <div class="fig-scroll">
+    <svg class="dg" viewBox="0 0 1280 500" role="img" aria-labelledby="d7t">
+      <title id="d7t">Three failure panels: a bad pointer makes the new pod exit in init and never become Ready, so the Service keeps routing to the old pod; a failed mirror behaves the same way (fail closed); and the operator procedure is to watch the rollout, read the init logs, then fix forward or roll the pointer back.</title>
+
+      <!-- panel 1 -->
+      <rect class="panel" x="20" y="30" width="380" height="440" rx="14"/>
+      <text x="36" y="56" class="h tc">1 · bad pointer (empty / missing prefix)</text>
+
+      <rect class="a-gw" x="36" y="150" width="86" height="56" rx="10"/>
+      <text x="79" y="174" text-anchor="middle" class="m">Service</text>
+      <text x="79" y="190" text-anchor="middle" class="n">:80</text>
+      <text x="36" y="246" class="n em">no endpoint</text>
+
+      <rect class="a-pod" x="170" y="90" width="214" height="86" rx="10"/>
+      <text x="184" y="114" class="h">old pod · Ready</text>
+      <text x="184" y="132" class="n">serves previous release</text>
+      <text x="184" y="148" class="n">stays in endpoints</text>
+      <text x="184" y="164" class="n">maxUnavailable 0 parks it here</text>
+
+      <rect class="a-out" x="170" y="230" width="214" height="94" rx="10" style="stroke-dasharray:6 4"/>
+      <text x="184" y="256" class="h">new pod</text>
+      <text x="184" y="274" class="n">mirror-release: rclone lsf → 0</text>
+      <text x="184" y="290" class="n">guard exits 1 → Init:Error</text>
+      <text x="184" y="306" class="n">never Ready → not in endpoints</text>
+
+      <path class="ln ln-c" d="M122 170 H150 V132 H168" marker-end="url(#ar-c)"/>
+      <path class="ln ln-d ln-r" d="M170 282 H128 V210" marker-end="url(#ar-r)"/>
+
+      <text x="36" y="366" class="h good">result: readers notice nothing</text>
+      <text x="36" y="388" class="n">The rollout stalls at the new pod.</text>
+      <text x="36" y="404" class="n">The old pod is never terminated while</text>
+      <text x="36" y="420" class="n">the new one is not Ready — the site</text>
+      <text x="36" y="436" class="n">keeps serving the previous release.</text>
+
+      <!-- panel 2 -->
+      <rect class="panel" x="440" y="30" width="380" height="440" rx="14"/>
+      <text x="456" y="56" class="h tc">2 · mirror fails (RGW down, auth, empty)</text>
+
+      <rect class="a-gw" x="456" y="150" width="86" height="56" rx="10"/>
+      <text x="499" y="174" text-anchor="middle" class="m">Service</text>
+      <text x="499" y="190" text-anchor="middle" class="n">:80</text>
+
+      <rect class="a-pod" x="590" y="90" width="214" height="86" rx="10"/>
+      <text x="604" y="114" class="h">old pod · Ready</text>
+      <text x="604" y="132" class="n">keeps serving</text>
+      <text x="604" y="148" class="n">stays in endpoints</text>
+      <text x="604" y="164" class="n">same as scenario 1</text>
+
+      <rect class="a-red" x="590" y="230" width="214" height="112" rx="10" style="stroke-dasharray:6 4"/>
+      <text x="604" y="256" class="h em">new pod · Init:Error</text>
+      <text x="604" y="274" class="n">rclone copy fails / guard sees 0</text>
+      <text x="604" y="290" class="n">container exits 1 · pod restarts</text>
+      <text x="604" y="306" class="n">never Ready → not in endpoints</text>
+      <text x="604" y="322" class="n">old pod still answering</text>
+
+      <path class="ln ln-c" d="M542 170 H570 V132 H588" marker-end="url(#ar-c)"/>
+      <path class="ln ln-d ln-r" d="M590 286 H548 V210" marker-end="url(#ar-r)"/>
+
+      <text x="456" y="366" class="h warn">fail closed — the point of the guard</text>
+      <text x="456" y="388" class="n">A wrong prefix or an unreachable bucket</text>
+      <text x="456" y="404" class="n">cannot produce an empty site: the pod</text>
+      <text x="456" y="420" class="n">refuses to become Ready and the old</text>
+      <text x="456" y="436" class="n">replica keeps answering.</text>
+
+      <path class="ln" d="M400 250 H436" marker-end="url(#ar)"/>
+      <path class="ln" d="M820 250 H856" marker-end="url(#ar)"/>
+
+      <!-- panel 3 -->
+      <rect class="panel" x="860" y="30" width="400" height="440" rx="14"/>
+      <text x="878" y="56" class="h tc">3 · what an operator does</text>
+
+      <rect class="bx" x="880" y="78" width="364" height="58" rx="10"/>
+      <text x="894" y="102" class="m">1 · watch the rollout</text>
+      <text x="894" y="122" class="n">new pod Init:Error · old pod still Ready</text>
+
+      <rect class="bx" x="880" y="144" width="364" height="58" rx="10"/>
+      <text x="894" y="168" class="m">2 · read the init log</text>
+      <text x="894" y="188" class="n">kubectl logs &lt;pod&gt; -c mirror-release</text>
+
+      <rect class="bx" x="880" y="210" width="364" height="58" rx="10"/>
+      <text x="894" y="234" class="m">3 · fix forward or roll back</text>
+      <text x="894" y="254" class="n">pointer flip → push (rollback-staging.yaml)</text>
+
+      <rect class="bx" x="880" y="276" width="364" height="58" rx="10"/>
+      <text x="894" y="300" class="m">4 · confirm ArgoCD Synced / Healthy</text>
+      <text x="894" y="320" class="n">app …services.quanianitis-site</text>
+
+      <rect class="callout" x="878" y="350" width="364" height="104" rx="12"/>
+      <text x="894" y="372" class="n tg">the invariant</text>
+      <text x="894" y="392" class="n">Publishing moves a pointer; it never</text>
+      <text x="894" y="408" class="n">mutates what is being served. A release</text>
+      <text x="894" y="424" class="n">reaches readers only after a pod has</text>
+      <text x="894" y="440" class="n">mirrored it and passed /healthz.</text>
+    </svg>
+    </div>
+    <figcaption>
+      <span class="fig-n">FIG 7</span>
+      <span class="fig-t">Fail-closed by construction: the Service only ever sees Ready pods, and a new pod is Ready only after its init container has fully mirrored the release.</span>
+      <span class="legend">
+        <span><i style="background:#34d399"></i>serving</span>
+        <span><i style="background:#f87171"></i>failed pod</span>
+        <span><i style="background:#94a3b8"></i>stuck, never in endpoints</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="grid">
+    <div class="card bad"><h3>CI fails mid-upload</h3><p>The prefix may be partial, but no pointer moved. The next successful run overwrites nothing (new sha → new prefix) and the partial one is pruned after 90 days.</p></div>
+    <div class="card bad"><h3>ArgoCD is slow</h3><p>Auto-sync polls (~3 min). The site simply stays on the previous release a little longer; nothing is half-applied.</p></div>
+    <div class="card warn"><h3>RGW down at request time</h3><p>Nothing. nginx serves from local <code>emptyDir</code>. Only a pod restart during the outage would hang in init — and the old pod keeps serving meanwhile.</p></div>
+    <div class="card warn"><h3>Bucket deleted or OSD lost</h3><p>Running pod still serves. New pods cannot start. Recovery: bucket bring-up (README §3.5) + <code>workflow_dispatch</code> of the blog workflow re-uploads and re-points.</p></div>
+    <div class="card warn"><h3>Cloudflare Access misconfigured</h3><p>The preview becomes public (if DNS stays proxied) or unreachable (if DNS is changed). Source of truth is <code>personal-infra/cloudflare</code>; TLS mode stays Full (strict).</p></div>
+    <div class="card bad"><h3>Certificate fails to renew</h3><p>Cert-manager DNS-01 is the only path. Check the Certificate in ns gateway and the Cloudflare API token secret in ns cert-manager (README §6).</p></div>
+  </div>
+</section>
+
+<!-- ======================= 08 CUTOVER ======================= -->
+<section id="cutover">
+  <div class="sec-head"><span class="sec-n">08</span><h2>Production: today, and the cutover you have not decided yet</h2></div>
+  <p class="sec-sub">The completion criterion of this project is <em>staging only</em>. <code>quanianitis.com</code> is still served by Google Cloud Storage; nothing here touches it. The diagram below is the map of the boundary and the shape a future cutover would take.</p>
+
+  <figure class="fig rv">
+    <div class="fig-scroll">
+    <svg class="dg" viewBox="0 0 1280 500" role="img" aria-labelledby="d8t">
+      <title id="d8t">Two side-by-side stacks today: staging on the homelab Ceph bucket with the upload workflow, production on GCS with the release-triggered deploy-production job. Later, a cutover would be five independent steps: add a site-production listener, add a production route or app, change Cloudflare DNS to the VPS, switch the release trigger to upload plus pointer, and keep GCS as fallback.</title>
+
+      <!-- TODAY -->
+      <rect class="panel" x="20" y="20" width="600" height="460" rx="14"/>
+      <text x="36" y="48" class="h tc">TODAY · two independent stacks</text>
+
+      <text x="36" y="78" class="n">staging.quanianitis.com</text>
+
+      <rect class="a-pod" x="36" y="90" width="160" height="66" rx="10"/>
+      <text x="116" y="118" text-anchor="middle" class="h">blog repo</text>
+      <text x="116" y="136" text-anchor="middle" class="n">main branch</text>
+
+      <rect class="a-ci" x="222" y="90" width="112" height="66" rx="10"/>
+      <text x="278" y="118" text-anchor="middle" class="h tp">Actions</text>
+      <text x="278" y="136" text-anchor="middle" class="n">upload.yaml</text>
+
+      <rect class="a-ceph" x="358" y="90" width="120" height="66" rx="10"/>
+      <text x="418" y="118" text-anchor="middle" class="h tg">Ceph S3</text>
+      <text x="418" y="136" text-anchor="middle" class="n">homelab bucket</text>
+
+      <rect class="a-gw" x="506" y="90" width="112" height="66" rx="10"/>
+      <text x="562" y="118" text-anchor="middle" class="h tb">Envoy</text>
+      <text x="562" y="136" text-anchor="middle" class="n">staging pod</text>
+
+      <path class="ln ln-g" d="M198 123 H219" marker-end="url(#ar-g)"/>
+      <path class="ln ln-g" d="M336 123 H355" marker-end="url(#ar-g)"/>
+      <path class="ln ln-g" d="M480 123 H503" marker-end="url(#ar-g)"/>
+
+      <text x="36" y="176" class="n">quanianitis.com (production — leave alone)</text>
+
+      <rect class="a-pod" x="36" y="188" width="160" height="66" rx="10"/>
+      <text x="116" y="216" text-anchor="middle" class="h">blog repo</text>
+      <text x="116" y="234" text-anchor="middle" class="n">GitHub release</text>
+
+      <rect class="a-ci" x="222" y="188" width="112" height="66" rx="10"/>
+      <text x="278" y="216" text-anchor="middle" class="h tp">Actions</text>
+      <text x="278" y="234" text-anchor="middle" class="n">deploy-prod</text>
+
+      <rect class="bx" x="358" y="188" width="120" height="66" rx="10"/>
+      <text x="418" y="216" text-anchor="middle" class="h">GCS bucket</text>
+      <text x="418" y="234" text-anchor="middle" class="n">quanianitis.com</text>
+
+      <rect class="bx" x="506" y="188" width="112" height="66" rx="10"/>
+      <text x="562" y="216" text-anchor="middle" class="h">GCS web</text>
+      <text x="562" y="234" text-anchor="middle" class="n">public site</text>
+
+      <path class="ln ln-d" d="M198 221 H219" marker-end="url(#ar)"/>
+      <path class="ln ln-d" d="M336 221 H355" marker-end="url(#ar)"/>
+      <path class="ln ln-d" d="M480 221 H503" marker-end="url(#ar)"/>
+
+      <text x="36" y="276" class="n em">A GitHub release event is the only thing that touches production today.</text>
+
+      <rect class="callout" x="36" y="292" width="560" height="112" rx="12"/>
+      <text x="52" y="316" class="n ta">the boundary that must hold</text>
+      <text x="52" y="338" class="n">· staging.quanianitis.com serves only from homelab Ceph S3</text>
+      <text x="52" y="356" class="n">· quanianitis.com stays on GCS + Workload Identity, not migrated</text>
+      <text x="52" y="374" class="n">· staging never reads the GCS bucket, production never reads Ceph</text>
+      <text x="52" y="392" class="n">· both publish the same export — they differ only in where it lands</text>
+
+      <text x="36" y="434" class="n">Rollback stays per stack: the rollback workflow flips the staging pointer only.</text>
+      <text x="36" y="452" class="n">Nothing in this project touches production DNS, the release job, or GCS.</text>
+
+      <!-- LATER -->
+      <rect class="panel" x="650" y="20" width="610" height="460" rx="14"/>
+      <text x="666" y="48" class="h tc">WHEN YOU DECIDE TO CUT OVER · 5 steps (README §9)</text>
+
+      <rect class="bx" x="670" y="76" width="250" height="58" rx="10"/>
+      <text x="684" y="100" class="m">1 · add site-production listener</text>
+      <text x="684" y="122" class="n">apex cert + no-auth policy</text>
+
+      <rect class="bx" x="670" y="154" width="250" height="58" rx="10"/>
+      <text x="684" y="178" class="m">2 · add a production route/app</text>
+      <text x="684" y="200" class="n">same nginx or own release.conf</text>
+
+      <rect class="bx" x="670" y="232" width="250" height="58" rx="10"/>
+      <text x="684" y="256" class="m">3 · Cloudflare DNS → VPS</text>
+      <text x="684" y="278" class="n">after origin verified with curl</text>
+
+      <rect class="bx" x="670" y="310" width="250" height="58" rx="10"/>
+      <text x="684" y="334" class="m">4 · CI release → upload+pointer</text>
+      <text x="684" y="356" class="n">own prefix, e.g. releases/prod/</text>
+
+      <rect class="bx" x="980" y="310" width="250" height="58" rx="10"/>
+      <text x="994" y="334" class="m">5 · keep GCS as fallback</text>
+      <text x="994" y="356" class="n">revert DNS until proven</text>
+
+      <path class="ln ln-a" d="M795 138 V150" marker-end="url(#ar-a)"/>
+      <path class="ln ln-a" d="M795 216 V228" marker-end="url(#ar-a)"/>
+      <path class="ln ln-a" d="M795 294 V306" marker-end="url(#ar-a)"/>
+      <path class="ln ln-a" d="M920 339 H976" marker-end="url(#ar-a)"/>
+
+      <rect class="callout" x="980" y="76" width="250" height="170" rx="12"/>
+      <text x="994" y="100" class="n ta">rollback &amp; abort</text>
+      <text x="994" y="122" class="n">Each step is an independent</text>
+      <text x="994" y="138" class="n">decision; none has been done.</text>
+      <text x="994" y="160" class="n">Until step 3 the public site</text>
+      <text x="994" y="176" class="n">still comes from GCS.</text>
+      <text x="994" y="198" class="n">If the origin looks wrong,</text>
+      <text x="994" y="214" class="n">revert the DNS record —</text>
+      <text x="994" y="230" class="n">GCS is intact the whole time.</text>
+
+      <text x="670" y="430" class="n">No step changes staging, the bucket layout, or the staging pointer.</text>
+      <text x="670" y="448" class="n">Runbook: infra/charts/quanianitis-site/README.md §9.</text>
+      <text x="670" y="466" class="n">Never touch MX / DKIM / SPF / DMARC or cloudflare/base/access.tf.</text>
+    </svg>
+    </div>
+    <figcaption>
+      <span class="fig-n">FIG 8</span>
+      <span class="fig-t">Left: the boundary as it stands. Right: the future cutover, deliberately drawn as five separate decisions rather than a migration plan — nothing is scheduled.</span>
+      <span class="legend">
+        <span><i style="background:#34d399"></i>homelab path</span>
+        <span><i style="background:#94a3b8"></i>GCS path (untouched)</span>
+        <span><i style="background:#38bdf8"></i>future steps</span>
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="prose">
+    <p><strong>Why production was not migrated:</strong> the explicit goal was to prove staging serves from homelab Ceph S3. Production carries email records (MX/SPF/DKIM/DMARC), a Cloudflare base Access policy and a GCS bucket — migrating it is a separate decision with a separate risk surface, and the cutover runbook is written so that it can be done later without touching staging.</p>
+  </div>
+</section>
+
+<!-- ======================= 09 OPS ======================= -->
+<section id="ops">
+  <div class="sec-head"><span class="sec-n">09</span><h2>Operating it: where to look, what not to break</h2></div>
+  <p class="sec-sub">The source of truth is <code>infra/charts/quanianitis-site/README.md</code> — 11 sections of maintenance detail (deploy, rollback, rotation, capacity, troubleshooting, DR, invariants, checklist). This section is the one-screen version.</p>
+
+  <div class="split">
+    <div>
+      <h3 style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 6px">Repository map</h3>
+      <table class="tbl">
+        <tr><th>Path</th><th>What it is</th></tr>
+        <tr><td><code>infra/charts/quanianitis-site/</code></td><td>kustomize chart: release.conf, deployment, service, HTTPRoute, ConfigMaps, nginx config</td></tr>
+        <tr><td><code>…/deployment.yaml</code></td><td>init mirror + nginx, rolling update settings, probes, volumes</td></tr>
+        <tr><td><code>…/nginx/default.conf</code></td><td>the serving rules (FIG 4)</td></tr>
+        <tr><td><code>infra/kustomize/gateway/gateway.yaml</code></td><td>listener <code>site-staging</code> (+ api-https for storage.api)</td></tr>
+        <tr><td><code>infra/kustomize/gateway/securitypolicy-site.yaml</code></td><td>listener-scoped <code>site-noauth</code> override</td></tr>
+        <tr><td><code>infra/kustomize/rook-ceph/publish-route.yaml</code></td><td>HTTPRoute <code>site-storage</code>, no-auth policy, 10m timeout</td></tr>
+        <tr><td><code>deployments/applications/services/quanianitis-site.yaml</code></td><td>ArgoCD Application (auto-sync, prune, self-heal)</td></tr>
+        <tr><td><code>quanianitis.com/.github/workflows/upload.yaml</code></td><td>build → upload → check → pointer → prune</td></tr>
+        <tr><td><code>quanianitis.com/.github/workflows/rollback-staging.yaml</code></td><td>workflow_dispatch pointer flip</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3 style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:0 0 6px">Cheat sheet</h3>
+      <pre class="code"><span class="c"># ArgoCD app state</span>
+kubectl -n argocd get app quanianitis.in-cluster.services.quanianitis-site
+
+<span class="c"># pods, and why a new pod is not Ready</span>
+kubectl -n quanianitis-site get pods -w
+kubectl -n quanianitis-site logs &lt;new-pod&gt; -c mirror-release
+
+<span class="c"># what is deployed right now (the hashed ConfigMaps)</span>
+kubectl -n quanianitis-site get cm
+
+<span class="c"># origin directly — bypasses Cloudflare and Access</span>
+curl -sS -o /dev/null -w '%{http_code}\n' \
+  --resolve staging.quanianitis.com:443:47.250.55.24 \
+  https://staging.quanianitis.com/
+
+<span class="c"># roll back (or forward) the pointer</span>
+gh workflow run rollback-staging.yaml \
+  -R ianqchan/quanianitis.com -f release=&lt;sha&gt;
+
+<span class="c"># bucket size / releases / ownership: rclone recipes in README §3.5</span>
+<span class="c"># Ceph health: kubectl -n rook-ceph exec deploy/rook-ceph-tools -- ceph -s</span></pre>
+    </div>
+  </div>
+
+  <h3 style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:30px 0 0">Invariants worth not breaking</h3>
+  <div class="grid">
+    <div class="card ok"><h3>pointer changes only through CI</h3><p><code>release.conf</code> stays committed (not <code>*.env</code> — gitignored). A hand edit is allowed only during an incident.</p></div>
+    <div class="card ok"><h3>prefixes are immutable</h3><p>Never <code>rclone sync</code> over an existing <code>releases/&lt;sha&gt;/</code>. Never let prune lose the live sha.</p></div>
+    <div class="card ok"><h3>hashed ConfigMaps are the rollout trigger</h3><p>Keep <code>configMapGenerator</code>; a plain ConfigMap edit would roll nothing.</p></div>
+    <div class="card ok"><h3>mirror stays fail-closed</h3><p>The <code>rclone lsf</code> guard before copy is what turns a bad pointer into a stuck rollout instead of an empty site.</p></div>
+    <div class="card ok"><h3>the public S3 route stays narrow</h3><p><code>/quanianitis-site</code> only. That prefix plus the cap-less publisher key is the blast-radius control.</p></div>
+    <div class="card ok"><h3>rclone versions stay equal</h3><p>Workflow rclone version = init container image tag (1.67.0) — same behaviour on both ends of a copy.</p></div>
+    <div class="card ok"><h3>admin key never leaves rook-ceph</h3><p><code>site-uploader</code> is toolbox-only; nothing in <code>quanianitis-site</code> references it.</p></div>
+    <div class="card m"><h3>production is out of scope</h3><p>No DNS change, no GCS change, no email records — until a cutover is explicitly decided (README §9).</p></div>
+  </div>
+
+  <h3 style="font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:30px 0 0">Maintenance cadence</h3>
+  <table class="tbl">
+    <tr><th>When</th><th>Check</th></tr>
+    <tr><td>Every deploy (automatic)</td><td>CI green · ArgoCD Synced/Healthy · spot-check <code>/</code>, a post, <code>/feed.xml</code></td></tr>
+    <tr><td>Monthly</td><td><code>ceph -s</code> (HEALTH_ERR? OSD up?) · bucket size vs 3 GiB OSD · pod restarts</td></tr>
+    <tr><td>Quarterly</td><td>certificate renewed · old releases pruned · only current ConfigMap hashes · image/rclone/Ceph versions · <code>gh secret list -e staging</code> still has all four</td></tr>
+    <tr><td>After cluster rebuild / Rook change</td><td>re-annotate the reflector Secret · verify bucket ownership · verify CI endpoint answers 403 XML</td></tr>
+    <tr><td>After token rotation</td><td>update <code>HOMELAB_REPO_TOKEN</code> (README §4.2)</td></tr>
+  </table>
+
+  <div class="prose">
+    <p>Full detail for every item above — including the 90-day prune, OSD capacity, benign <code>HEALTH_WARN</code>, the troubleshooting table and the disaster-recovery table — is in <strong><code>infra/charts/quanianitis-site/README.md</code></strong>. This page is the diagram-first companion to it.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="in">
+    <span>source of truth: <code>ian-cq/homelab · infra/charts/quanianitis-site/</code> · README.md</span>
+    <span>verified live against staging.quanianitis.com · 2027-01-02</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var nav = document.getElementById('nav');
+  var links = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var ids = links.map(function(a){ return a.getAttribute('href').slice(1); });
+  var secs = ids.map(function(id){ return document.getElementById(id); }).filter(Boolean);
+  function spy(){
+    var y = window.scrollY + 110, cur = null;
+    secs.forEach(function(s){ if (s.offsetTop <= y) cur = s.id; });
+    links.forEach(function(a){ a.classList.toggle('act', a.getAttribute('href') === '#' + cur); });
+  }
+  window.addEventListener('scroll', spy, {passive:true}); spy();
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:.05});
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.rv').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
